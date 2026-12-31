@@ -37,8 +37,11 @@ form{display:grid;gap:12px}.q{display:block;font-weight:600;margin-bottom:7px}.e
 .li li+li{border-top:1px solid var(--ring)}.li button{width:100%;border:0;background:none;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:13px 0;color:inherit;text-decoration:none}.li h3{font-size:17px}.li .num{font-size:21px;font-weight:800;text-align:right}
 .sal{background:var(--fill);border-radius:22px;padding:18px}.sal .v{font-size:36px;font-weight:800;letter-spacing:-.03em}.sal li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--ring);padding:4px 0}.sal button{border:0;background:none;color:var(--hot);min-height:44px;font-weight:600}
 .inf{display:grid;gap:4px;border-top:1px solid var(--ring);padding-top:12px}.inf summary{color:var(--ink);font-weight:600}.inf p{color:var(--soft);padding-bottom:10px}.inf a{color:var(--hot)}
-.pin{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;background:#fff;color:#111114;border-radius:99px;padding:5px 10px;font:600 13px Figtree,sans-serif;box-shadow:0 2px 7px #0005}.pin.c{background:#d9e2ff}.pin.b{background:#2450f5;color:#fff;font-size:17px;font-weight:800;padding:8px 14px}
-.dot{width:12px;height:12px;border-radius:9px;background:#5c5c66;border:2px solid #fff;box-shadow:0 1px 4px #0006}.me{width:20px;height:20px;border-radius:99px;background:#111114;border:4px solid #fff;box-shadow:0 0 0 7px #2450f544}
+.fin{position:absolute;--c:#d3263f}.fin.ve{--c:#3fa52b}.fin.ar{--c:#ee8a1d}.fin i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:99px;background:radial-gradient(circle,var(--c) 0 4px,#fff 4.500px 6.500px,var(--c) 7px);box-shadow:0 1px 4px #0006}
+.fb{position:absolute;bottom:15px;left:0;transform:translateX(-50%);width:78px;background:#fff;color:#17171a;border-radius:8px;border-top:6px solid var(--c);padding:3px 5px 5px;text-align:center;box-shadow:0 2px 8px #0006;font-family:Figtree,sans-serif;line-height:1.15}.fb::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;margin-left:-6px;background:#fff;transform:rotate(45deg)}
+.fb span{display:block;font-size:12px;color:#55555e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fb b{position:relative;z-index:1;font-size:16px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.fb sup{font-size:.62em;line-height:0;vertical-align:.5em}
+.sc .fb{width:104px;border-top-width:9px;border-radius:12px;padding:5px 6px 8px;bottom:19px;outline:3px solid #2450f5}.sc .fb span{font-size:14px}.sc .fb b{font-size:23px;font-weight:800}.sc i{transform:scale(1.35)}
+.me{width:20px;height:20px;border-radius:99px;background:#111114;border:4px solid #fff;box-shadow:0 0 0 7px #2450f544}
 .leaflet-container{font:inherit}.leaflet-popup-content{font-size:15px;color:#111114}.leaflet-popup-content a{color:#2450f5;font-weight:600}
 @media(prefers-color-scheme:dark){.leaflet-tile-pane{filter:invert(.92) hue-rotate(180deg) brightness(.95) contrast(.88) saturate(.7)}}
 @media(max-width:899px){.ok h1,.ok .seg,.ok .tr,.ok #fm,.ok form details{display:none}}#cam{border:0;background:var(--fill);border-radius:99px;min-height:44px;padding:0 16px;font-weight:600;color:var(--hot);white-space:nowrap}.pan:not(.ok) #cam{display:none}
@@ -47,7 +50,7 @@ form{display:grid;gap:12px}.q{display:block;font-weight:600;margin-bottom:7px}.e
 dialog{border:0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));width:100%;max-width:480px;margin:auto auto 0;border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}
 dialog h2{font-size:25px;padding-right:44px}#dx{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:99px;background:var(--fill);font-size:22px;line-height:1}#dp{font-size:30px;font-weight:800;margin-top:12px}
 .nav{display:grid;gap:8px;margin-top:18px}.nav .due{margin:0}.nav .due a,#dm{display:flex;align-items:center;justify-content:center;min-height:52px;border:0;border-radius:16px;background:var(--fill);color:inherit;font-weight:600;text-decoration:none}
-.pin.s{background:#111114;color:#fff;border:2px solid #fff;font-size:16px;padding:7px 13px}
+
 @media(min-width:900px){dialog{margin:auto;border-radius:26px}}
 #rt{position:absolute;z-index:600;left:14px;right:14px;bottom:40px;max-width:460px;margin:auto;background:var(--bg);border-radius:20px;padding:10px 10px 10px 16px;display:flex;gap:8px;align-items:center;box-shadow:0 4px 20px #0005}#rt div{flex:1;display:grid;line-height:1.3}#rt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rt span{font-size:15px;color:var(--soft)}#rt button{border:0;border-radius:14px;min-height:46px;font-weight:600}#rv{background:#2450f5;color:#fff;padding:0 18px}#rx{width:44px;background:var(--fill);font-size:20px}
 .sf button[aria-pressed=true]{background:#2450f5;color:#fff;box-shadow:0 0 0 3px light-dark(#2450f540,#8ba4ff80)}.sf [aria-pressed=true] .s{color:#e3e9ff}.sf [aria-pressed=true]::after,.li [aria-pressed=true]::after{border-color:currentColor}
@@ -80,7 +83,7 @@ dialog h2{font-size:25px;padding-right:44px}#dx{position:absolute;top:12px;right
 <section id="prs" hidden><h2>I tuoi preferiti</h2><ul class="li" id="pl"></ul></section>
 <section class="sal"><h2>Il tuo salvadanaio</h2><p class="v num" id="st"></p><p class="s" id="sd"></p><ul id="sl"></ul></section>
 <section class="inf">
-<details><summary>Come funziona</summary><p>Scegli quanti euro vuoi mettere. Per ogni distributore calcoliamo quanti litri ti danno e togliamo quelli che consumi per arrivarci: vince quello che ti lascia più carburante nel serbatoio. Se però il vantaggio è sotto i 50 centesimi, ti consigliamo il più vicino. Per il viaggio usiamo un consumo medio ogni 100 km: 6,5 litri a benzina, 5,5 diesel e HVO, 8,5 GPL, 4,5 kg a metano. I distributori in autostrada compaiono in elenco ma non vengono consigliati, se ce n’è un altro.</p></details>
+<details><summary>Come funziona</summary><p>Scegli quanti euro vuoi mettere. Per ogni distributore calcoliamo quanti litri ti danno e togliamo quelli che consumi per arrivarci: vince quello che ti lascia più carburante nel serbatoio. Se però il vantaggio è sotto i 50 centesimi, ti consigliamo il più vicino. Per il viaggio usiamo un consumo medio ogni 100 km: 6,5 litri a benzina, 5,5 diesel e HVO, 8,5 GPL, 4,5 kg a metano. Sulla mappa il verde indica i prezzi più bassi della tua ricerca, l’arancione quelli medi e il rosso i più alti. Se ci sono troppi distributori vicini vedi solo il cerchietto: ingrandisci e si apre la finestrina. I distributori in autostrada compaiono in elenco ma non vengono consigliati, se ce n’è un altro.</p></details>
 <details><summary>Quanto sono precisi i prezzi?</summary><p><span id="fd"></span> Possono essere cambiati: controlla sempre il cartello. Le distanze sono stimate in linea d’aria e aumentate del 30%. Fonte: <a href="https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti">Ministero delle Imprese e del Made in Italy</a>, licenza <a href="https://www.dati.gov.it/iodl/2.0/">IODL 2.0</a>.</p></details>
 <details><summary>I tuoi dati</summary><p>Preferiti, salvadanaio e impostazioni restano solo su questo dispositivo. La posizione non viene salvata. Quando scegli un distributore, partenza e arrivo vengono inviati al server dei percorsi di FOSSGIS, un’associazione tedesca, che li registra nei suoi log. La mappa arriva da OpenStreetMap, che riceve il tuo indirizzo IP e la zona visualizzata; caratteri e mappa arrivano anche da Google Fonts e unpkg.</p></details>
 </section>
@@ -108,16 +111,18 @@ const SOGLIA=.5; // euro: sotto questo risparmio si consiglia il piu' vicino
 let map=null,strato,rotta;
 try{map=L.map('map',{zoomControl:false}).setView([42.3,12.3],5);L.control.zoom({position:'topright'}).addTo(map);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, percorsi <a href="https://routing.openstreetmap.de/about.html">FOSSGIS</a>'}).addTo(map);rotta=L.layerGroup().addTo(map);strato=L.layerGroup().addTo(map);map.on('zoomend',()=>pin())}catch(e){map=null;console.warn('Mappa non disponibile',e)}
-const ico=(c,t='')=>L.divIcon({className:'',html:t?`<span class="${c}">${t}</span>`:`<div class="${c}"></div>`,iconSize:t?[0,0]:c==='me'?[20,20]:[12,12]});
+const ico=c=>L.divIcon({className:'',html:`<div class="${c}"></div>`,iconSize:[20,20]}),esc=t=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const corto=s=>({'AGIP ENI':'Eni','API-IP':'IP'})[s.ban?.toUpperCase()]||nm(s);
+const fin=(s,c,aperta)=>{const t=pr(s.p);return L.divIcon({className:'',iconSize:[0,0],html:`<div class="fin ${c}">${aperta?`<div class="fb"><span>${esc(corto(s))}</span><b>${t.slice(0,-1)}<sup>${t.slice(-1)}</sup> €</b></div>`:''}<i></i></div>`})};
 function pin(){if(!map)return;strato.clearLayers();if(!ris.length)return;
   if(arr&&$('rt').hidden)L.polyline([[pos.la,pos.lo],[arr.la,arr.lo]],{color:'#2450f5',weight:4,opacity:.5,dashArray:'8 10',interactive:false}).addTo(strato);
   for(const x of arr?[pos,arr]:[pos])L.marker([x.la,x.lo],{icon:ico('me'),interactive:false}).addTo(strato);
-  const pp=ris.map(s=>s.p),lo=Math.min(...pp),soglia=lo+(Math.max(...pp)-lo)/4,box=[];
-  for(const s of [best,...(scelto&&scelto!==best?[scelto]:[]),...ris.filter(x=>x!==best&&x!==scelto).sort((a,b)=>a.t-b.t)].slice(0,250)){const S=s===scelto,B=s===best||S,q=map.latLngToLayerPoint([s.la,s.lo]),w=B?38:30,h=B?40:30,c=[q.x-w,q.y-h,q.x+w,q.y];
-    const libero=B||!box.some(z=>c[0]<z[2]&&c[2]>z[0]&&c[1]<z[3]&&c[3]>z[1]);if(libero)box.push(c);
-    const m=L.marker([s.la,s.lo],{icon:libero?ico('pin'+(S?' b':B?' s':s.p<=soglia?' c':''),pr(s.p)):ico('dot'),zIndexOffset:B?2000:libero?1000:0,title:nm(s),alt:`${nm(s)}, ${pr(s.p)} euro`});
+  const pp=ris.map(s=>s.p).sort((a,b)=>a-b),q1=pp[Math.floor((pp.length-1)/3)],q2=pp[Math.floor((pp.length-1)*2/3)],box=[],tutte=map.getZoom()>=15;
+  for(const s of [scelto,...(best!==scelto?[best]:[]),...ris.filter(x=>x!==best&&x!==scelto)].slice(0,400)){const S=s===scelto,q=map.latLngToLayerPoint([s.la,s.lo]),w=S?55:41,h=S?90:68,c=[q.x-w,q.y-h,q.x+w,q.y+10];
+    const libero=S||tutte||!box.some(z=>c[0]<z[2]&&c[2]>z[0]&&c[1]<z[3]&&c[3]>z[1]);if(libero)box.push(c);
+    const m=L.marker([s.la,s.lo],{icon:fin(s,(s.p<=q1?'ve':s.p<=q2?'ar':'ro')+(S?' sc':''),libero),zIndexOffset:S?3000:libero?1000:0,title:nm(s),alt:`${nm(s)}, ${pr(s.p)} euro`});
     m.on('click',()=>scegli(s));m.addTo(strato)}}
-function inquadra(){if(!map)return;const v=[best,...[...ris].sort((a,b)=>a.t-b.t).slice(0,12)].map(s=>[s.la,s.lo]).concat([[pos.la,pos.lo]],arr?[[arr.la,arr.lo]]:[]);map.fitBounds(v,{paddingTopLeft:[45,70],paddingBottomRight:[45,innerWidth<900?50:40],maxZoom:15,animate:false});pin()}
+function inquadra(){if(!map)return;const v=[best,...[...ris].sort((a,b)=>a.t-b.t).slice(0,12)].map(s=>[s.la,s.lo]).concat([[pos.la,pos.lo]],arr?[[arr.la,arr.lo]]:[]);map.fitBounds(v,{paddingTopLeft:[60,115],paddingBottomRight:[45,innerWidth<900?50:40],maxZoom:15,animate:false});pin()}
 
 const strada=s=>tr?(s.d<.1?'sulla strada':`${km(s.d)} km in più`):`circa ${km(s.d)} km`;
 let sc=null,scelto=null;
@@ -132,7 +137,7 @@ function senza(){turno++;$('rt').hidden=true;if(map)rotta.clearLayers()}
 function disegna(g){if(!map)return;rotta.clearLayers();const o={interactive:false,lineJoin:'round',lineCap:'round'};
   if(g){L.polyline(g,{...o,color:'#fff',weight:10,opacity:.95}).addTo(rotta);L.polyline(g,{...o,color:'#2450f5',weight:6}).addTo(rotta)}
   else L.polyline([[pos.la,pos.lo],[scelto.la,scelto.lo],...(arr?[[arr.la,arr.lo]]:[])],{...o,color:'#2450f5',weight:4,dashArray:'8 10',opacity:.7}).addTo(rotta);
-  map.fitBounds(g||[[pos.la,pos.lo],[scelto.la,scelto.lo],...(arr?[[arr.la,arr.lo]]:[])],{paddingTopLeft:[40,80],paddingBottomRight:[40,125],maxZoom:16,animate:false});pin()}
+  map.fitBounds(g||[[pos.la,pos.lo],[scelto.la,scelto.lo],...(arr?[[arr.la,arr.lo]]:[])],{paddingTopLeft:[60,120],paddingBottomRight:[40,125],maxZoom:16,animate:false});pin()}
 async function scegli(s){senza();const io=turno;scelto=s;carta();segna();$('rn').textContent=nm(s);$('ri').textContent='Calcolo il percorso…';$('rt').hidden=false;if(innerWidth<900)scrollTo({top:0,behavior:'smooth'});disegna();
   const pt=[pos,s,...(arr?[arr]:[])].map(x=>`${x.lo.toFixed(5)},${x.la.toFixed(5)}`).join(';');
   try{let q=strade[pt];if(!q){const att=ultima+1100-Date.now();if(att>0)await new Promise(f=>setTimeout(f,att));if(io!==turno)return;ultima=Date.now();
