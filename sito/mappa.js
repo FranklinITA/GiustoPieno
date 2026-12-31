@@ -100,18 +100,28 @@
     map(id) {
       ml = new maplibregl.Map({ container: id, style: stile(), center: [12.3, 42.3], zoom: 2, minZoom: .5, maxZoom: 18, maxPitch: 70, attributionControl: false });
       sfondo(); ml.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: 'percorsi <a href="https://routing.openstreetmap.de/about.html">FOSSGIS</a>' }), 'bottom-right');
-      ml.on('style.load', () => { pronto = true; linee.forEach(traccia) });
+      ml.on('style.load', () => { pronto = true; linee.forEach(x => x.traccia()) });
       ml.on('moveend', () => { suona('zoomend'); suona('moveend') });
       // se le strade nuove non arrivano restano le strade classiche di OpenStreetMap
       let arrivate = false, manca = false;
-      const ripiego = () => { if (arrivate || !manca || !pronto || ml.getSource('osm')) return; ml.addSource('osm', { type: 'raster', tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }); ml.addLayer({ id: 'osm', type: 'raster', source: 'osm', minzoom: 6 }, 'nomi_strade'); linee.forEach(traccia) };
+      const ripiego = () => { if (arrivate || !manca || !pronto || ml.getSource('osm')) return; ml.addSource('osm', { type: 'raster', tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }); ml.addLayer({ id: 'osm', type: 'raster', source: 'osm', minzoom: 6 }, 'nomi_strade'); linee.forEach(x => x.traccia()) };
       ml.on('data', e => { if (e.sourceId === 'ofm' && e.tile) arrivate = true });
       ml.on('error', e => { console.warn('Mappa:', e.error?.message); if (e.sourceId === 'ofm') { manca = true; ripiego() } }); ml.on('style.load', ripiego);
       return mappa;
     },
     control: { zoom: () => ({ addTo() { ml.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right'); ml.addControl(new Pulsanti, 'top-right') } }) },
     tileLayer: () => ({ addTo() {} }), layerGroup: gruppo, divIcon: x => x,
-    polyline: (g, o) => { const l = { id: 'linea' + ++n, g, o, metti() { linee.add(l); traccia(l) }, leva() { linee.delete(l); togli(l) }, addTo(gr) { gr.piu(l); return l } }; return l },
+    // colonne in 3D, una per provincia: [{la, lo, alta (da 0 a 1), colore, dato}]
+    colonne(v, tocca) {
+      const id = 'colonne', tappo = e => { const f = e.features?.[0]; if (f) tocca(v[f.properties.i].dato) }, mano = () => { ml.getCanvas().style.cursor = 'pointer' }, via = () => { ml.getCanvas().style.cursor = '' };
+      const c = { id, traccia() { if (!pronto) return; togli(c);
+          ml.addSource(id, { type: 'geojson', data: { type: 'FeatureCollection', features: v.map((x, i) => { const g = []; for (let k = 0; k <= 6; k++) { const a = k * Math.PI / 3; g.push([x.lo + Math.cos(a) * .13 / Math.cos(x.la * Math.PI / 180), x.la + Math.sin(a) * .13]) } return { type: 'Feature', properties: { i, h: 12000 + x.alta * 130000, c: x.colore }, geometry: { type: 'Polygon', coordinates: [g] } } }) } });
+          ml.addLayer({ id, type: 'fill-extrusion', source: id, paint: { 'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': .92 } }) },
+        addTo() { linee.add(c); c.traccia(); ml.on('click', id, tappo); ml.on('mouseenter', id, mano); ml.on('mouseleave', id, via); chiesto = true; ml.flyTo({ center: [12.4, 41.4], zoom: ml.getContainer().clientHeight < 460 ? 3.9 : 4.8, pitch: 50, bearing: -12, duration: 2600 }); return c },
+        remove() { linee.delete(c); togli(c); ml.off('click', id, tappo); ml.off('mouseenter', id, mano); ml.off('mouseleave', id, via); via() } };
+      return c;
+    },
+    polyline: (g, o) => { const l = { id: 'linea' + ++n, g, o, traccia: () => traccia(l), metti() { linee.add(l); traccia(l) }, leva() { linee.delete(l); togli(l) }, addTo(gr) { gr.piu(l); return l } }; return l },
     marker([la, lo], o) {
       const e = document.createElement('div'), [w, h] = o.icon.iconSize; e.innerHTML = o.icon.html; e.style.cssText = `width:${w}px;height:${h}px`;
       const f = document.createElement('div'); f.style.zIndex = Math.round((o.zIndexOffset || 0) + (90 - la) * 15); f.append(e);
