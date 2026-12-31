@@ -24,12 +24,12 @@ h2{font-size:22px}button,input,select{font:inherit;font-size:16px;color:inherit}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--fill);border-radius:16px;padding:4px}.seg button{border:0;background:none;border-radius:13px;min-height:44px;font-weight:600;color:var(--soft)}.seg [aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 5px #0002}
 .fu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;border:0;margin:0;padding:0}.fu label{position:relative}.fu input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
 .fu span{display:grid;place-content:center;text-align:center;min-height:62px;border-radius:16px;background:var(--fill);font-weight:600;font-size:14px}.fu b{font-size:16px;font-weight:800}.fu input:checked+span{background:var(--ink);color:var(--bg)}.fu input:focus-visible+span{outline:3px solid var(--hot);outline-offset:2px}
-form{display:grid;gap:12px}.big{border:0;border-radius:18px;min-height:58px;background:#2450f5;color:#fff;font-size:18px;font-weight:600;display:flex;justify-content:center;align-items:center;gap:10px;width:100%;text-decoration:none}
+form{display:grid;gap:12px}.q{display:block;font-weight:600;margin-bottom:7px}.eu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.35fr);gap:6px}.eu button,.eu span{border:0;border-radius:16px;background:var(--fill);min-height:50px;font-weight:600;padding:0}.eu span{color:var(--soft)}.eu [aria-pressed=true]{background:var(--ink);color:var(--bg)}.eu span{display:flex;align-items:center;padding-right:12px}.eu input{width:100%;border:0;background:none;padding:0 2px 0 10px;min-height:50px;text-align:right;border-radius:16px;appearance:textfield;-moz-appearance:textfield}.eu input::-webkit-inner-spin-button{appearance:none}.eu i{font-style:normal}.eu input::placeholder{color:var(--soft);opacity:1}.big{border:0;border-radius:18px;min-height:58px;background:#2450f5;color:#fff;font-size:18px;font-weight:600;display:flex;justify-content:center;align-items:center;gap:10px;width:100%;text-decoration:none}
 .ci{display:flex;background:var(--fill);border-radius:18px;padding:5px}.ci input{flex:1;border:0;background:none;padding:0 14px;min-height:46px;border-radius:14px}.ci button{border:0;border-radius:14px;padding:0 18px;background:var(--bg);font-weight:600}
 .tr{display:grid;gap:10px}summary{list-style:none;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--soft)}summary::-webkit-details-marker{display:none}summary b{color:var(--hot)}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g label{font-size:14px;color:var(--soft);display:block;margin-bottom:4px}.g input,.g select{width:100%;min-height:48px;border:0;border-radius:14px;background:var(--fill);padding:0 12px}option{background:var(--bg)}
 #msg{color:var(--soft)}#ris{display:grid;gap:28px}
-.card{background:#2450f5;color:#fff;border-radius:24px;padding:20px}.card .r{display:flex;justify-content:space-between;gap:12px;align-items:start}.card h2{font-size:25px}.card .p{font-size:42px;font-weight:800;line-height:1;letter-spacing:-.03em;text-align:right}
+.card{background:#2450f5;color:#fff;border-radius:24px;padding:20px}.card .r{display:flex;justify-content:space-between;gap:12px;align-items:start}.card h2{font-size:25px;overflow-wrap:anywhere}.card .r>div{flex:none}.card .p{font-size:42px;font-weight:800;line-height:1;letter-spacing:-.03em;text-align:right}
 .card .v{font-size:20px;font-weight:800;margin:16px 0 2px}.card a{background:#fff;color:#111114;margin-top:16px}.due{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.due button{border:0;min-height:48px;border-radius:14px;background:#ffffff26;color:#fff;font-weight:600}
 .sf{display:grid;gap:8px;margin-top:14px}.sf div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.sf div{background:var(--fill);border-radius:18px;padding:13px 15px}.sf .w{background:var(--tint)}.sf b{font-weight:800}
 .zo{background:var(--tint);border-radius:22px;padding:18px}.zo .v{font-size:26px;font-weight:800;margin:6px 0 2px}.zo svg{display:block;width:100%;height:64px;margin-top:12px;overflow:visible}
@@ -52,27 +52,26 @@ form{display:grid;gap:12px}.big{border:0;border-radius:18px;min-height:58px;back
 <div class="seg"><button type="button" id="m0" aria-pressed="true">Vicino a me</button><button type="button" id="m1" aria-pressed="false">Sul tragitto</button></div>
 <form id="f">
 <div><fieldset class="fu" id="fu"></fieldset><p class="s" id="fm" style="margin-top:6px"></p></div>
+<div><label for="al" class="q">Quanto vuoi mettere?</label><div class="eu"><button type="button" data-e="10">10 €</button><button type="button" data-e="20">20 €</button><button type="button" data-e="30">30 €</button><button type="button" data-e="50">50 €</button><span><input id="eu" type="hidden" value="20"><input id="al" type="number" inputmode="decimal" min="5" max="300" placeholder="Altro" aria-describedby="eus"><i id="eus">€</i></span></div></div>
 <div id="vic" class="tr"><button type="button" class="big" id="gps"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M18 2 11.500 18 9 11 2 8.500z" fill="currentColor"/></svg>Trova vicino a me</button>
 <div class="ci"><label for="com" class="vh">Comune</label><input id="com" list="lc" autocomplete="off" placeholder="Oppure scrivi un comune"><button id="vai">Cerca</button></div></div>
 <div id="tra" class="tr" hidden><div class="ci"><label for="da" class="vh">Partenza</label><input id="da" list="lc" autocomplete="off" placeholder="Parto da (comune)"></div><div class="ci"><label for="aa" class="vh">Arrivo</label><input id="aa" list="lc" autocomplete="off" placeholder="Arrivo a (comune)"></div><button class="big" id="vat">Trova lungo la strada</button></div>
 <datalist id="lc"></datalist>
 <details><summary><span id="sm"></span><b>Modifica</b></summary><div class="g">
-<div><label for="lit" id="ll">Litri</label><input id="lit" type="number" inputmode="decimal" min="1" max="200" value="40"></div>
-<div><label for="con" id="cl">Consumo</label><input id="con" type="number" inputmode="decimal" min="1" max="30" step="0.1" value="6.5"></div>
 <div><label for="rag" id="rl">Distanza massima</label><select id="rag"><option value="3">3 km</option><option value="5">5 km</option><option value="10" selected>10 km</option><option value="20">20 km</option></select></div>
 <div><label for="mod">Servizio</label><select id="mod"><option value="">Tutti</option><option value="1">Solo self</option><option value="0">Solo servito</option></select></div>
 </div></details></form>
 <div class="hd"><p id="msg" role="status"></p><button type="button" id="cam">Cambia ricerca</button></div>
 <div id="ris" hidden>
-<section class="card"><div class="r"><h2 id="bn"></h2><div><p class="p num" id="bp"></p><p id="bf" style="text-align:right;font-size:14px"></p></div></div><p id="bi" style="margin-top:8px"></p><p class="v" id="br"></p><p id="bc"></p><a class="big" id="bg" target="_blank" rel="noopener">Portami lì</a><div class="due"><button id="fat">Ho fatto il pieno</button><button id="pre"></button></div></section>
-<section id="sfs"><h2>Conviene spostarsi?</h2><p class="s">Spesa totale, carburante per arrivarci compreso</p><div class="sf" id="sf"></div></section>
+<section class="card"><div class="r"><h2 id="bn"></h2><div><p class="p num" id="bp"></p><p id="bf" style="text-align:right;font-size:14px"></p></div></div><p id="bi" style="margin-top:8px"></p><p class="v num" id="bv"></p><p class="num" id="br"></p><a class="big" id="bg" target="_blank" rel="noopener">Portami lì</a><div class="due"><button id="fat">Ho fatto benzina</button><button id="pre"></button></div></section>
+<section id="sfs"><h2>Conviene spostarsi?</h2><p class="s" id="sft"></p><div class="sf" id="sf"></div></section>
 <section class="zo" id="zo" hidden><h2 id="zt"></h2><p class="v num" id="zv"></p><p id="zd"></p><svg id="zs" role="img"></svg><p class="s" id="zn"></p></section>
 <section id="als"><div class="hd"><h2>Alternative</h2><select id="ord" aria-label="Ordina per"><option value="t">Convenienza</option><option value="p">Prezzo</option><option value="d">Strada in più</option></select></div><ol class="li" id="ol"></ol></section>
 </div>
 <section id="prs" hidden><h2>I tuoi preferiti</h2><ul class="li" id="pl"></ul></section>
 <section class="sal"><h2>Il tuo salvadanaio</h2><p class="v num" id="st"></p><p class="s" id="sd"></p><ul id="sl"></ul></section>
 <section class="inf">
-<details><summary>Come funziona</summary><p>Prendiamo i prezzi che i gestori comunicano al Ministero e sommiamo il costo del carburante che usi per arrivare al distributore. Il primo in classifica è quello che ti fa spendere meno in tutto, non quello con il prezzo più basso. I distributori in autostrada compaiono in elenco ma non vengono consigliati, se ce n’è un altro.</p></details>
+<details><summary>Come funziona</summary><p>Scegli quanti euro vuoi mettere. Per ogni distributore calcoliamo quanti litri ti danno e togliamo quelli che consumi per arrivarci: vince quello che ti lascia più carburante nel serbatoio. Per il viaggio usiamo un consumo medio ogni 100 km: 6,5 litri a benzina, 5,5 diesel e HVO, 8,5 GPL, 4,5 kg a metano. I distributori in autostrada compaiono in elenco ma non vengono consigliati, se ce n’è un altro.</p></details>
 <details><summary>Quanto sono precisi i prezzi?</summary><p><span id="fd"></span> Possono essere cambiati: controlla sempre il cartello. Le distanze sono stimate in linea d’aria e aumentate del 30%. Fonte: <a href="https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti">Ministero delle Imprese e del Made in Italy</a>, licenza <a href="https://www.dati.gov.it/iodl/2.0/">IODL 2.0</a>.</p></details>
 <details><summary>I tuoi dati</summary><p>Preferiti, salvadanaio e impostazioni restano solo su questo dispositivo. La posizione esatta non viene salvata né inviata a noi. La mappa arriva da OpenStreetMap, che riceve il tuo indirizzo IP e la zona visualizzata; caratteri e mappa arrivano anche da Google Fonts e unpkg.</p></details>
 </section>
@@ -92,7 +91,7 @@ const cache={},carica=n=>cache[n]??=fetch(`dati/${n}.json`,{cache:'no-cache'}).t
 const dist=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 const vai=s=>`https://www.google.com/maps/dir/?api=1&destination=${s.la},${s.lo}`,link=(s,t)=>{const a=el('a',t);a.href=vai(s);a.target='_blank';a.rel='noopener';return a};
 const nm=s=>s.ban&&!/pompe bianche/i.test(s.ban)?s.ban:tit(s.nome),dove=s=>`${tit(s.ind)}, ${tit(s.com)}`;
-let tr=false,pos=null,arr=null,giro=0,tocco=false,ris=[],best=null,media=0;
+let tr=false,pos=null,arr=null,giro=0,tocco=false,ris=[],best=null,risp=0;
 
 let map=null,strato;
 try{map=L.map('map',{zoomControl:false}).setView([42.3,12.3],5);L.control.zoom({position:'topright'}).addTo(map);
@@ -105,19 +104,19 @@ function pin(){if(!map)return;strato.clearLayers();if(!ris.length)return;
   for(const s of [best,...ris.filter(x=>x!==best).sort((a,b)=>a.t-b.t)].slice(0,250)){const B=s===best,q=map.latLngToLayerPoint([s.la,s.lo]),w=B?38:30,h=B?40:30,c=[q.x-w,q.y-h,q.x+w,q.y];
     const libero=B||!box.some(z=>c[0]<z[2]&&c[2]>z[0]&&c[1]<z[3]&&c[3]>z[1]);if(libero)box.push(c);
     const m=L.marker([s.la,s.lo],{icon:libero?ico('pin'+(B?' b':s.p<=soglia?' c':''),pr(s.p)):ico('dot'),zIndexOffset:B?2000:libero?1000:0,title:nm(s),alt:`${nm(s)}, ${pr(s.p)} euro`});
-    const d=el('div');d.append(el('b',nm(s)),el('br'),el('span',`${dove(s)}. ${pr(s.p)} €, ${s.self?'self':'servito'}. Spesa totale ${eur(s.t)}. `),el('br'),link(s,'Portami lì'));m.bindPopup(d).addTo(strato)}}
+    const d=el('div');d.append(el('b',nm(s)),el('br'),el('span',`${dove(s)}. ${pr(s.p)} €, ${s.self?'self':'servito'}. Ti restano ${utili(s)}, viaggio tolto. `),el('br'),link(s,'Portami lì'));m.bindPopup(d).addTo(strato)}}
 function inquadra(){if(!map)return;const v=[best,...[...ris].sort((a,b)=>a.t-b.t).slice(0,12)].map(s=>[s.la,s.lo]).concat([[pos.la,pos.lo]],arr?[[arr.la,arr.lo]]:[]);map.fitBounds(v,{paddingTopLeft:[45,70],paddingBottomRight:[45,innerWidth<900?50:40],maxZoom:15,animate:false});pin()}
 
-const etich=()=>{const k=kg(),u=k?'kg':'l';$('ll').textContent=k?'Chili':'Litri';$('cl').textContent=`Consumo (${u}/100 km)`;$('rl').textContent=tr?'Strada in più':'Distanza massima';$('sm').textContent=`${$('lit').value} ${k?'kg':'litri'}, ${tr?'al massimo':'entro'} ${$('rag').value} km${tr?' in più':''}`};
-const campi=['lit','con','rag','mod','com','da','aa'],salva=()=>scrivi('pieno',Object.fromEntries([['c',car()],...campi.map(k=>[k,$(k).value])]));
+const etich=()=>{let pre=false;for(const b of document.querySelectorAll('[data-e]')){const x=b.dataset.e===$('eu').value;pre||=x;b.setAttribute('aria-pressed',x)}$('al').value=pre?'':$('eu').value;$('al').parentNode.setAttribute('aria-pressed',!pre);$('rl').textContent=tr?'Strada in più':'Distanza massima';$('sm').textContent=`${tr?'Al massimo':'Entro'} ${$('rag').value} km${tr?' in più':''}, ${['self e servito','solo servito','solo self'][$('mod').value===''?0:+$('mod').value+1]}`};
+const campi=['eu','rag','mod','com','da','aa'],salva=()=>scrivi('pieno',Object.fromEntries([['c',car()],...campi.map(k=>[k,$(k).value])]));
 {const s=leggi('pieno',{});if(FU[s.c])$('c-'+s.c).checked=true;for(const k of campi)if(s[k]!=null)$(k).value=s[k]}etich();
 function via(){giro++;ris=[];best=null;$('ris').hidden=true;$('pan').classList.remove('ok');pin()}
 $('cam').onclick=()=>$('pan').classList.remove('ok');
 function modo(t){tr=t;$('m0').setAttribute('aria-pressed',!t);$('m1').setAttribute('aria-pressed',t);$('vic').hidden=t;$('tra').hidden=!t;pos=arr=null;via();say('');etich()}
 $('m0').onclick=()=>modo(false);$('m1').onclick=()=>modo(true);
 
-async function cerca(){if(!pos)return;via();const io=giro,f=car(),l=+$('lit').value,C=+$('con').value,R=+$('rag').value,M=$('mod').value;
-  if(!(l>0&&l<=200)||!(C>0&&C<=30)){say('Controlla litri e consumo.');return}say('Cerco i distributori…');
+async function cerca(){if(!pos)return;via();const io=giro,f=car(),E=+$('eu').value,C=FU[f][1],R=+$('rag').value,M=$('mod').value;
+  if(!(E>=5&&E<=300)){say('Scrivi una cifra tra 5 e 300 euro.');return}say('Cerco i distributori…');
   let tutti;try{const idx=await carica('indice'),nomi=new Set,passi=arr?Math.ceil(dist(pos.la,pos.lo,arr.la,arr.lo)/8)+1:0,rr=arr?R+8:R;
     for(let i=0;i<=passi;i++){const k=passi?i/passi:0,la=pos.la+(arr?(arr.la-pos.la)*k:0),lo=pos.lo+(arr?(arr.lo-pos.lo)*k:0),x=rr/111,y=rr/(111*Math.cos(la*Math.PI/180));
       for(let a=Math.floor((la-x)/CELLA);a<=Math.floor((la+x)/CELLA);a++)for(let b=Math.floor((lo-y)/CELLA);b<=Math.floor((lo+y)/CELLA);b++)if(idx.celle.includes(a+'_'+b))nomi.add(a+'_'+b)}
@@ -125,21 +124,22 @@ async function cerca(){if(!pos)return;via();const io=giro,f=car(),l=+$('lit').va
   if(io!==giro)return;const base=arr?dist(pos.la,pos.lo,arr.la,arr.lo):0,r=[];
   for(const [nome,ban,ind,com,prov,la,lo,aut,pp] of tutti){const d0=dist(pos.la,pos.lo,la,lo),d=arr?Math.max(0,d0+dist(la,lo,arr.la,arr.lo)-base)*1.3:d0*1.3;if(arr?d>R:d0>R)continue;
     const q=pp.filter(x=>x[0]===f&&(M===''||x[2]===+M)).sort((a,b)=>a[1]-b[1])[0];if(!q)continue;
-    r.push({nome,ban,ind,com,prov,la,lo,aut,p:q[1],self:q[2],g:Math.floor((Date.now()-new Date(q[3]+'T12:00'))/864e5),d,d0,t:q[1]*l+(arr?1:2)*d*C/100*q[1]})}
+    r.push({nome,ban,ind,com,prov,la,lo,aut,p:q[1],self:q[2],g:Math.floor((Date.now()-new Date(q[3]+'T12:00'))/864e5),d,d0,l:E/q[1],t:(arr?1:2)*d*C/100-E/q[1]})}
   if(!r.length){say(`Nessun distributore con ${FU[f][0]} ${tr?'su questo tragitto':`entro ${R} km`}. Prova ad allargare la distanza.`);return}
-  ris=r;const fuori=r.filter(x=>!x.aut);best=(fuori.length?fuori:r).reduce((a,x)=>x.t<a.t?x:a);media=r.reduce((a,x)=>a+x.t,0)/r.length;
-  say(tr?`${r.length} distributori tra ${pos.n} e ${arr.n}.`:`${r.length} distributori vicino a ${pos.n}.`);$('ris').hidden=false;$('pan').classList.add('ok');mostra(l);inquadra();zona();
+  ris=r;const fuori=r.filter(x=>!x.aut);best=(fuori.length?fuori:r).reduce((a,x)=>x.t<a.t?x:a);
+  say(tr?`${r.length} distributori tra ${pos.n} e ${arr.n}.`:`${r.length} distributori vicino a ${pos.n}.`);$('ris').hidden=false;$('pan').classList.add('ok');mostra(E);inquadra();zona();
   if(tocco&&innerWidth<900)scrollTo({top:0,behavior:'smooth'});tocco=false}
 const strada=s=>tr?(s.d<.1?'sulla strada':`${km(s.d)} km in più`):`circa ${km(s.d)} km`;
-function mostra(l){const b=best,u=kg()?'kg':'litri',rsp=media-b.t;
+const un=()=>kg()?'kg':'litri',utili=s=>`${nf(2)(-s.t)} ${un()}`,perde=s=>(s.t-best.t)*best.p,persi=s=>perde(s)>=.005?`perdi ${eur(perde(s))}`:perde(s)<=-.005?`guadagni ${eur(-perde(s))}`:'stessa resa';
+function mostra(E){const b=best,acc=ris.filter(x=>!x.aut||x===b),vic=acc.reduce((a,x)=>(tr?x.d<a.d:x.d0<a.d0)?x:a),bas=acc.reduce((a,x)=>x.p<a.p||x.p===a.p&&x.t<a.t?x:a),pv=tr?'più comodo':'più vicino';risp=vic===b?0:Math.max(0,perde(vic));
   $('bn').textContent=nm(b);$('bp').textContent=pr(b.p);$('bf').textContent=`€/${kg()?'kg':'l'} ${b.self?'self':'servito'}`;
   $('bi').textContent=`${dove(b)}, ${strada(b)}${b.aut?'. In autostrada: verifica di poterci arrivare':''}${b.g>8?`. Prezzo comunicato ${b.g} giorni fa`:''}`;
-  $('br').textContent=ris.length>1&&rsp>=.01?`${eur(rsp)} meno della media`:'';$('bc').textContent=`Spesa ${eur(b.t)} per ${l.toLocaleString('it-IT')} ${u}, viaggio compreso`;$('bg').href=vai(b);$('fat').disabled=false;$('fat').textContent='Ho fatto il pieno';stella();
-  const acc=ris.filter(x=>!x.aut||x===b),vic=acc.reduce((a,x)=>(tr?x.d<a.d:x.d0<a.d0)?x:a),bas=acc.reduce((a,x)=>x.p<a.p||x.p===a.p&&x.t<a.t?x:a),righe=[['Il più conveniente',b]];
-  if(vic!==b)righe.push([tr?'Il più comodo':'Il più vicino',vic]);if(bas!==b&&bas!==vic)righe.push(['Prezzo più basso',bas]);
-  $('sfs').hidden=righe.length<2;
-  $('sf').replaceChildren(...righe.map(([t,s])=>{const d=el('div',null,s===b?'w':''),x=el('span');x.append(el('b',t),el('br'),el('span',`${nm(s)}, ${pr(s.p)} €, ${strada(s)}`,'s'));const y=el('span',null,'num');y.style.textAlign='right';y.append(el('b',eur(s.t)),el('br'),el('span',s===b?'':`+${eur(s.t-b.t)}`,'s'));d.append(x,y);return d}));elenco()}
-function elenco(){const o=$('ord').value,v=ris.filter(x=>x!==best).sort((a,c)=>a[o]-c[o]).slice(0,15);$('als').hidden=!v.length;$('ol').replaceChildren(...v.map(s=>riga(s,`${strada(s)}, ${s.self?'self':'servito'}${s.aut?', in autostrada':''}${s.g>8?`, prezzo di ${s.g} giorni fa`:''}. Totale ${eur(s.t)}`)))}
+  $('bv').textContent=`Con ${eur(E).replace(',00','')} metti ${nf(2)(b.l)} ${un()}`;$('br').textContent=vic===b?`È anche il ${pv}: non serve spostarsi`:risp>=.01?`Risparmi ${eur(risp)} rispetto al ${pv}`:`Rende come il ${pv}`;
+  $('bg').href=vai(b);$('fat').disabled=false;$('fat').textContent='Ho fatto benzina';stella();
+  const righe=[['Il più conveniente',b]];if(vic!==b)righe.push([tr?'Il più comodo':'Il più vicino',vic]);if(bas!==b&&bas!==vic)righe.push(['Prezzo più basso',bas]);
+  $('sfs').hidden=righe.length<2;$('sft').textContent=`${kg()?'Chili':'Litri'} che ti restano con ${eur(E).replace(',00','')}, tolti quelli usati per il viaggio`;
+  $('sf').replaceChildren(...righe.map(([t,s])=>{const d=el('div',null,s===b?'w':''),x=el('span');x.append(el('b',t),el('br'),el('span',`${nm(s)}, ${pr(s.p)} €, ${strada(s)}`,'s'));const y=el('span',null,'num');y.style.textAlign='right';y.append(el('b',utili(s)),el('br'),el('span',s===b?'':persi(s),'s'));d.append(x,y);return d}));elenco()}
+function elenco(){const o=$('ord').value,v=ris.filter(x=>x!==best).sort((a,c)=>a[o]-c[o]).slice(0,15);$('als').hidden=!v.length;$('ol').replaceChildren(...v.map(s=>riga(s,`${strada(s)}, ${s.self?'self':'servito'}${s.aut?', in autostrada':''}${s.g>8?`, prezzo di ${s.g} giorni fa`:''}. Rispetto al migliore ${persi(s)}`)))}
 function riga(s,sotto){const li=el('li'),a=link(s),x=el('div');x.append(el('h3',nm(s)),el('p',dove(s),'s'),el('p',sotto,'s'));a.append(x,el('span',s.p?pr(s.p):'–','num'));li.append(a);return li}
 $('ord').onchange=()=>best&&elenco();
 
@@ -157,9 +157,9 @@ $('pre').onclick=()=>{let p=leggi('preferiti',[]);const k=chiave(best);p=p.some(
 let gp=0;async function preferiti(){const io=++gp,p=leggi('preferiti',[]),f=car();$('prs').hidden=!p.length;if(!p.length){$('pl').replaceChildren();return}
   const v=await Promise.all(p.map(async s=>{try{const t=await carica(Math.floor(s.la/CELLA)+'_'+Math.floor(s.lo/CELLA)),x=t.find(y=>y[5]===s.la&&y[6]===s.lo),q=x?.[8].filter(y=>y[0]===f).sort((a,b)=>a[1]-b[1])[0];return{...s,p:q?.[1],self:q?.[2]}}catch{return s}}));
   if(io===gp)$('pl').replaceChildren(...v.map(s=>riga(s,s.p?`${FU[f][0]}, ${s.self?'self':'servito'}`:`${FU[f][0]}: prezzo non disponibile`)))}
-function salvadanaio(){const p=leggi('pieni',[]);$('st').textContent=eur(p.reduce((a,x)=>a+x.r,0));$('sd').textContent=p.length?`Risparmio stimato in ${p.length===1?'un pieno':p.length+' pieni'}, rispetto alla media della zona`:'Dopo il rifornimento tocca “Ho fatto il pieno”: qui sommi quanto risparmi.';
-  $('sl').replaceChildren(...p.slice(-5).reverse().map(x=>{const li=el('li'),b=el('button','Elimina');b.setAttribute('aria-label',`Elimina il pieno del ${data(x.g)}`);b.onclick=()=>{scrivi('pieni',leggi('pieni',[]).filter(y=>y.id!==x.id));salvadanaio()};li.append(el('span',`${data(x.g)}, ${x.n}: ${eur(x.r)}`),b);return li}))}
-$('fat').onclick=()=>{const o=new Date,g=[o.getFullYear(),String(o.getMonth()+1).padStart(2,'0'),String(o.getDate()).padStart(2,'0')].join('-');if(!scrivi('pieni',[...leggi('pieni',[]),{id:+o,g,n:nm(best),r:Math.max(0,media-best.t)}])){say('Questo browser non permette di salvare.');return}$('fat').disabled=true;$('fat').textContent='Aggiunto';salvadanaio()};
+function salvadanaio(){const p=leggi('soste',[]);$('st').textContent=eur(p.reduce((a,x)=>a+x.r,0));$('sd').textContent=p.length?`Risparmio stimato in ${p.length===1?'una sosta':p.length+' soste'}, rispetto al distributore più vicino`:'Dopo il rifornimento tocca “Ho fatto benzina”: qui sommi quanto risparmi.';
+  $('sl').replaceChildren(...p.slice(-5).reverse().map(x=>{const li=el('li'),b=el('button','Elimina');b.setAttribute('aria-label',`Elimina la sosta del ${data(x.g)}`);b.onclick=()=>{scrivi('soste',leggi('soste',[]).filter(y=>y.id!==x.id));salvadanaio()};li.append(el('span',`${data(x.g)}, ${x.n}: ${eur(x.r)}`),b);return li}))}
+$('fat').onclick=()=>{const o=new Date,g=[o.getFullYear(),String(o.getMonth()+1).padStart(2,'0'),String(o.getDate()).padStart(2,'0')].join('-');if(!scrivi('soste',[...leggi('soste',[]),{id:+o,g,n:nm(best),r:risp}])){say('Questo browser non permette di salvare.');return}$('fat').disabled=true;$('fat').textContent='Aggiunto';salvadanaio()};
 
 $('gps').onclick=()=>{tocco=true;if(!navigator.geolocation){say('Questo browser non dà la posizione: scrivi il comune.');return}say('Cerco la tua posizione…');navigator.geolocation.getCurrentPosition(p=>{if(tr)return;pos={la:p.coords.latitude,lo:p.coords.longitude,n:'te'};cerca()},e=>say(e.code===1?'Posizione non autorizzata: scrivi il comune.':'Posizione non trovata: scrivi il comune.'),{enableHighAccuracy:true,timeout:12000,maximumAge:60000})};
 async function trova(t){const q=norm(t);if(!q)return null;const i=await carica('indice'),c=i.comuni.find(x=>norm(x[0]+' '+x[1])===q)||i.comuni.find(x=>norm(x[0])===q)||i.comuni.find(x=>norm(x[0]).startsWith(q));return c&&{la:c[2],lo:c[3],n:tit(c[0])}}
@@ -167,8 +167,9 @@ $('f').onsubmit=async e=>{e.preventDefault();document.activeElement?.blur();salv
   if(!t){const c=await trova($('com').value);if(tr!==t)return;if(!c){pos=null;via();say('Comune non trovato, o senza distributori. Prova con uno vicino.');return}pos=c;arr=null}
   else{const [a,b]=await Promise.all([trova($('da').value),trova($('aa').value)]);if(tr!==t)return;const no=x=>{pos=arr=null;via();say(x)};if(!a)return no('Controlla il comune di partenza.');if(!b)return no('Controlla il comune di arrivo.');const D=dist(a.la,a.lo,b.la,b.lo);if(D<1)return no('Partenza e arrivo coincidono: usa “Vicino a me”.');if(D>150)return no('Tragitto troppo lungo per una stima seria: resta entro 150 km.');pos=a;arr=b}
   tocco=true;cerca()}catch{say('Non riesco a caricare i prezzi. Riprova tra poco.')}};
-$('f').addEventListener('change',e=>{if(e.target.name==='c'){$('con').value=FU[car()][1];preferiti()}etich();salva();if(!['com','da','aa'].includes(e.target.id))cerca()});
+$('f').addEventListener('change',e=>{if(e.target.id==='al')$('eu').value=e.target.value||'20';if(e.target.name==='c')preferiti();etich();salva();if(!['com','da','aa'].includes(e.target.id))cerca()});
 carica('indice').then(i=>{for(const f in FU)$('a-'+f).textContent=i.medie[f]?nf(2)(i.medie[f]):'–';$('fm').textContent=`Media italiana, dati del ${data(i.data)}`;$('fd').textContent=`${i.n.toLocaleString('it-IT')} distributori, prezzi estratti il ${data(i.data)}.`;$('lc').append(...i.comuni.map(c=>{const o=el('option');o.value=`${tit(c[0])} (${c[1]})`;return o}))}).catch(()=>say('Non riesco a caricare i prezzi. Riprova tra poco.'));
+for(const b of document.querySelectorAll('[data-e]'))b.onclick=()=>{$('eu').value=b.dataset.e;etich();salva();cerca()};
 preferiti();salvadanaio();
 }
 </script>
