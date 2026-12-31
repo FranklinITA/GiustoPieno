@@ -44,7 +44,7 @@ form{display:grid;gap:12px}.q{display:block;font-weight:600;margin-bottom:7px}.e
 .me{width:20px;height:20px;border-radius:99px;background:#111114;border:4px solid #fff;box-shadow:0 0 0 7px #2450f544}
 .leaflet-container{font:inherit}.leaflet-popup-content{font-size:15px;color:#111114}.leaflet-popup-content a{color:#2450f5;font-weight:600}
 @media(prefers-color-scheme:dark){.leaflet-tile-pane{filter:invert(.92) hue-rotate(180deg) brightness(.95) contrast(.88) saturate(.7)}}
-@media(max-width:899px){.ok h1,.ok .seg,.ok .tr,.ok #fm,.ok form details{display:none}}#cam{border:0;background:var(--fill);border-radius:99px;min-height:44px;padding:0 16px;font-weight:600;color:var(--hot);white-space:nowrap}.pan:not(.ok) #cam{display:none}
+@media(max-width:899px){.ok h1,.ok .seg,.ok .tr,.ok #fm,.ok form details{display:none}}#cam{flex:none;border:0;background:var(--fill);border-radius:99px;min-height:44px;padding:0 16px;font-weight:600;color:var(--hot);white-space:nowrap}.pan:not(.ok) #cam{display:none}
 @media(min-width:900px){#cam{display:none}body{display:grid;grid-template-columns:440px minmax(0,1fr)}#mw{grid-column:2;grid-row:1;position:sticky;top:0;height:100vh}.pan{grid-column:1;grid-row:1;border-radius:0;margin:0;padding:30px 26px 50px}}
 .fr::after{content:"";width:9px;height:9px;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg)}
 dialog{border:0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));width:100%;max-width:480px;margin:auto auto 0;border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}
@@ -55,6 +55,11 @@ dialog h2{font-size:25px;padding-right:44px}#dx{position:absolute;top:12px;right
 #rt{position:absolute;z-index:600;left:14px;right:14px;bottom:40px;max-width:460px;margin:auto;background:var(--bg);border-radius:20px;padding:10px 10px 10px 16px;display:flex;gap:8px;align-items:center;box-shadow:0 4px 20px #0005}#rt div{flex:1;display:grid;line-height:1.3}#rt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rt span{font-size:15px;color:var(--soft)}#rt button{border:0;border-radius:14px;min-height:46px;font-weight:600}#rv{background:#2450f5;color:#fff;padding:0 18px}#rx{width:44px;background:var(--fill);font-size:20px}
 .sf button[aria-pressed=true]{background:#2450f5;color:#fff;box-shadow:0 0 0 3px light-dark(#2450f540,#8ba4ff80)}.sf [aria-pressed=true] .s{color:#e3e9ff}.sf [aria-pressed=true]::after,.li [aria-pressed=true]::after{border-color:currentColor}
 .li button[aria-pressed=true]{background:#2450f5;color:#fff;border-radius:16px;padding:13px 12px}.li [aria-pressed=true] .s{color:#e3e9ff}.et{display:inline-block;background:#ffffff2b;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600;margin-bottom:12px}
+.sm{border:0;background:none;color:inherit;min-height:44px;width:100%;margin-top:4px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+#tg{display:flex;flex-wrap:wrap;gap:8px}#tg div{display:flex;background:var(--tint);border-radius:99px;max-width:100%}#tg button{border:0;background:none;min-height:46px;font-weight:600;border-radius:99px}#tg button:first-child{padding:0 4px 0 16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tg button:last-child{width:44px;color:var(--soft);flex:none;font-size:18px}
+#sv,#inv{border:0;border-radius:16px;min-height:50px;background:var(--tint);color:var(--hot);font-weight:600;width:100%}#inv{background:var(--fill);min-height:44px}
+.ma{border:0;margin:14px 0 8px;padding:0}.ma legend{font-size:14px;color:var(--soft);margin-bottom:6px;padding:0}.ma div{display:flex;flex-wrap:wrap;gap:6px}.ma button{border:0;border-radius:99px;min-height:44px;padding:0 15px;background:var(--fill);font-weight:600;font-size:15px}.ma [aria-pressed=true]{background:var(--ink);color:var(--bg)}#ns{border:0;background:none;color:var(--hot);font-weight:600;min-height:44px;padding:0}
+@media(max-width:899px){.ok #tg{display:none}}
 </style>
 </head>
 <body>
@@ -62,20 +67,22 @@ dialog h2{font-size:25px;padding-right:44px}#dx{position:absolute;top:12px;right
 <main class="pan" id="pan">
 <h1>Dove conviene fare il pieno?</h1>
 <div class="seg"><button type="button" id="m0" aria-pressed="true">Vicino a me</button><button type="button" id="m1" aria-pressed="false">Sul tragitto</button></div>
+<div id="tg" hidden></div>
 <form id="f">
 <div><fieldset class="fu" id="fu"></fieldset><p class="s" id="fm" style="margin-top:6px"></p></div>
 <div><label for="al" class="q">Quanto vuoi mettere?</label><div class="eu"><button type="button" data-e="10">10 €</button><button type="button" data-e="20">20 €</button><button type="button" data-e="30">30 €</button><button type="button" data-e="50">50 €</button><span><input id="eu" type="hidden" value="20"><input id="al" type="number" inputmode="decimal" min="5" max="300" placeholder="Altro" aria-describedby="eus"><i id="eus">€</i></span></div></div>
 <div id="vic" class="tr"><button type="button" class="big" id="gps"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M18 2 11.500 18 9 11 2 8.500z" fill="currentColor"/></svg>Trova vicino a me</button>
 <div class="ci"><label for="com" class="vh">Comune</label><input id="com" list="lc" autocomplete="off" placeholder="Oppure scrivi un comune"><button id="vai">Cerca</button></div></div>
-<div id="tra" class="tr" hidden><div class="ci"><label for="da" class="vh">Partenza</label><input id="da" list="lc" autocomplete="off" placeholder="Parto da (comune)"></div><div class="ci"><label for="aa" class="vh">Arrivo</label><input id="aa" list="lc" autocomplete="off" placeholder="Arrivo a (comune)"></div><button class="big" id="vat">Trova lungo la strada</button></div>
+<div id="tra" class="tr" hidden><div class="ci"><label for="da" class="vh">Partenza</label><input id="da" list="lc" autocomplete="off" placeholder="Parto da (comune)"></div><div class="ci"><label for="aa" class="vh">Arrivo</label><input id="aa" list="lc" autocomplete="off" placeholder="Arrivo a (comune)"></div><button type="button" id="inv">Inverti andata e ritorno</button><button class="big" id="vat">Trova lungo la strada</button></div>
 <datalist id="lc"></datalist>
 <details><summary><span id="sm"></span><b>Modifica</b></summary><div class="g">
 <div><label for="rag" id="rl">Distanza massima</label><select id="rag"><option value="3">3 km</option><option value="5">5 km</option><option value="10" selected>10 km</option><option value="20">20 km</option></select></div>
 <div><label for="mod">Servizio</label><select id="mod"><option value="">Tutti</option><option value="1">Solo self</option><option value="0">Solo servito</option></select></div>
-</div></details></form>
+</div><fieldset class="ma"><legend>Solo questi marchi (nessuno scelto: tutti)</legend><div id="mk"></div></fieldset><button type="button" id="ns" hidden></button></details></form>
 <div class="hd"><p id="msg" role="status"></p><button type="button" id="cam">Cambia ricerca</button></div>
 <div id="ris" hidden>
-<section class="card"><p class="et" id="be"></p><div class="r"><h2 id="bn"></h2><div><p class="p num" id="bp"></p><p id="bf" style="text-align:right;font-size:14px"></p></div></div><p id="bi" style="margin-top:8px"></p><p class="v num" id="bv"></p><p class="num" id="br"></p><button class="big" id="bg">Portami lì</button><div class="due"><button id="fat">Ho fatto benzina</button><button id="pre"></button></div></section>
+<section class="card"><p class="et" id="be"></p><div class="r"><h2 id="bn"></h2><div><p class="p num" id="bp"></p><p id="bf" style="text-align:right;font-size:14px"></p></div></div><p id="bi" style="margin-top:8px"></p><p class="v num" id="bv"></p><p class="num" id="bk"></p><p class="num" id="br" style="margin-top:8px"></p><button class="big" id="bg">Portami lì</button><div class="due"><button id="fat">Ho fatto benzina</button><button id="pre"></button></div><button type="button" class="sm" id="nas">Non mostrarmi più questo distributore</button></section>
+<button type="button" id="sv" hidden>Salva questo tragitto</button>
 <section id="sfs"><h2>Conviene spostarsi?</h2><p class="s" id="sft"></p><div class="sf" id="sf"></div></section>
 <section class="zo" id="zo" hidden><h2 id="zt"></h2><p class="v num" id="zv"></p><p id="zd"></p><svg id="zs" role="img"></svg><p class="s" id="zn"></p></section>
 <section id="als"><div class="hd"><h2>Alternative</h2><select id="ord" aria-label="Ordina per"><option value="t">Convenienza</option><option value="p">Prezzo</option><option value="d">Strada in più</option></select></div><ol class="li" id="ol"></ol></section>
@@ -85,7 +92,7 @@ dialog h2{font-size:25px;padding-right:44px}#dx{position:absolute;top:12px;right
 <section class="inf">
 <details><summary>Come funziona</summary><p>Scegli quanti euro vuoi mettere. Per ogni distributore calcoliamo quanti litri ti danno e togliamo quelli che consumi per arrivarci: vince quello che ti lascia più carburante nel serbatoio. Se però per andarci fai più di un chilometro in più e il vantaggio è sotto i 50 centesimi, ti consigliamo il più vicino. Per il viaggio usiamo un consumo medio ogni 100 km: 6,5 litri a benzina, 5,5 diesel e HVO, 8,5 GPL, 4,5 kg a metano. Sulla mappa il verde indica i prezzi più bassi della tua ricerca, l’arancione quelli medi e il rosso i più alti. Se ci sono troppi distributori vicini vedi solo il cerchietto: ingrandisci e si apre la finestrina. I distributori in autostrada compaiono in elenco ma non vengono consigliati, se ce n’è un altro.</p></details>
 <details><summary>Quanto sono precisi i prezzi?</summary><p><span id="fd"></span> Possono essere cambiati: controlla sempre il cartello. Le distanze sono stimate in linea d’aria e aumentate del 30%. Fonte: <a href="https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti">Ministero delle Imprese e del Made in Italy</a>, licenza <a href="https://www.dati.gov.it/iodl/2.0/">IODL 2.0</a>.</p></details>
-<details><summary>I tuoi dati</summary><p>Preferiti, salvadanaio e impostazioni restano solo su questo dispositivo. La posizione non viene salvata. Quando scegli un distributore, partenza e arrivo vengono inviati al server dei percorsi di FOSSGIS, un’associazione tedesca, che li registra nei suoi log. La mappa arriva da OpenStreetMap, che riceve il tuo indirizzo IP e la zona visualizzata; caratteri e mappa arrivano anche da Google Fonts e unpkg.</p></details>
+<details><summary>I tuoi dati</summary><p>Preferiti, tragitti, salvadanaio e impostazioni restano solo su questo dispositivo. La posizione non viene salvata. Quando scegli un distributore, partenza e arrivo vengono inviati al server dei percorsi di FOSSGIS, un’associazione tedesca, che li registra nei suoi log. La mappa arriva da OpenStreetMap, che riceve il tuo indirizzo IP e la zona visualizzata; caratteri e mappa arrivano anche da Google Fonts e unpkg.</p></details>
 </section>
 </main>
 <dialog id="dl" aria-labelledby="dn"><button id="dx" aria-label="Chiudi">×</button><h2 id="dn"></h2><p id="di" style="margin-top:6px"></p><p class="num" id="dp"></p><p class="s" id="ds"></p>
@@ -109,6 +116,12 @@ let tr=false,pos=null,arr=null,giro=0,tocco=false,ris=[],best=null,ott=null,risp
 
 const POCO=1; // km: se la strada in piu' e' cosi' poca, si consiglia comunque il piu' conveniente
 const SOGLIA=.5; // euro: sotto questo risparmio si consiglia il piu' vicino
+const MK={eni:'Eni',ip:'IP',q8:'Q8',esso:'Esso',tamoil:'Tamoil',bianche:'Pompe bianche',altri:'Altri'};
+const marca=b=>{b=(b||'').toUpperCase();return/\bENI\b|AGIP/.test(b)?'eni':/^(API-?IP|IP|API)\b/.test(b)?'ip':/^Q8/.test(b)?'q8':/^ESSO/.test(b)?'esso':/^TAMOIL/.test(b)?'tamoil':/BIANCHE/.test(b)?'bianche':'altri'};
+let marche=leggi('marchi',[]).filter(x=>MK[x]);
+$('mk').replaceChildren(...Object.entries(MK).map(([k,v])=>{const b=el('button',v);b.type='button';b.setAttribute('aria-pressed',marche.includes(k));b.onclick=()=>{marche=marche.includes(k)?marche.filter(x=>x!==k):[...marche,k];b.setAttribute('aria-pressed',marche.includes(k));scrivi('marchi',marche);etich();cerca()};return b}));
+function nascosti(){const n=leggi('nascosti',[]);$('ns').hidden=!n.length;$('ns').textContent=n.length===1?'1 distributore nascosto: mostralo di nuovo':`${n.length} distributori nascosti: mostrali di nuovo`}
+$('ns').onclick=()=>{scrivi('nascosti',[]);nascosti();cerca()};
 let map=null,strato,rotta;
 try{map=L.map('map',{zoomControl:false}).setView([42.3,12.3],5);L.control.zoom({position:'topright'}).addTo(map);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, percorsi <a href="https://routing.openstreetmap.de/about.html">FOSSGIS</a>'}).addTo(map);rotta=L.layerGroup().addTo(map);strato=L.layerGroup().addTo(map);map.on('zoomend',()=>pin())}catch(e){map=null;console.warn('Mappa non disponibile',e)}
@@ -131,6 +144,7 @@ function scheda(s){sc=s;$('dn').textContent=nm(s);$('di').textContent=dove(s);$(
   $('ds').textContent=[s.p&&(s.self?'self':'servito'),s.d!=null&&strada(s),s.aut&&'in autostrada: verifica di poterci arrivare',s.g>8&&`prezzo comunicato ${s.g} giorni fa`].filter(Boolean).join(', ');
   $('dg').href=vai(s);$('dw').href=`https://waze.com/ul?ll=${s.la},${s.lo}&navigate=yes`;$('da2').href=`https://maps.apple.com/?daddr=${s.la},${s.lo}&dirflg=d`;$('dl').showModal()}
 $('dx').onclick=()=>$('dl').close();$('dl').onclick=e=>{if(e.target===$('dl'))$('dl').close()};
+$('nas').onclick=()=>{if(!scrivi('nascosti',[...new Set([...leggi('nascosti',[]),chiave(scelto)])])){say('Questo browser non permette di salvare.');return}nascosti();cerca()};
 $('bg').onclick=()=>$('rt').hidden?scegli(scelto):scheda(scelto);$('rv').onclick=()=>scheda(scelto);$('rx').onclick=()=>{senza();if(best){scelto=best;carta();segna();inquadra()}};
 // percorso sulle strade vere: server FOSSGIS, una richiesta alla volta e solo quando si sceglie
 const strade={};let ultima=0,turno=0;
@@ -147,7 +161,7 @@ async function scegli(s){senza();const io=turno;scelto=s;carta();segna();$('rn')
     if(io!==turno)return;disegna(q.g);const h=Math.floor(q.m/60);$('ri').textContent=`${km(q.k)} km, ${h?`${h} h ${q.m%60} min`:`${q.m} min`}${arr?' in tutto':' di strada'}`}
   catch{if(io===turno)$('ri').textContent='Percorso non disponibile ora: usa Naviga.'}}
 function segna(){for(const b of document.querySelectorAll('#sf button,#ol button'))b.setAttribute('aria-pressed',b.st===scelto)}
-const etich=()=>{let pre=false;for(const b of document.querySelectorAll('[data-e]')){const x=b.dataset.e===$('eu').value;pre||=x;b.setAttribute('aria-pressed',x)}$('al').value=pre?'':$('eu').value;$('al').parentNode.setAttribute('aria-pressed',!pre);$('rl').textContent=tr?'Strada in più':'Distanza massima';$('sm').textContent=`${tr?'Al massimo':'Entro'} ${$('rag').value} km${tr?' in più':''}, ${['self e servito','solo servito','solo self'][$('mod').value===''?0:+$('mod').value+1]}`};
+const etich=()=>{let pre=false;for(const b of document.querySelectorAll('[data-e]')){const x=b.dataset.e===$('eu').value;pre||=x;b.setAttribute('aria-pressed',x)}$('al').value=pre?'':$('eu').value;$('al').parentNode.setAttribute('aria-pressed',!pre);$('rl').textContent=tr?'Strada in più':'Distanza massima';$('sm').textContent=`${tr?'Al massimo':'Entro'} ${$('rag').value} km${tr?' in più':''}, ${marche.length?'solo '+marche.map(x=>MK[x]).join(', ')+', ':''}${['self e servito','solo servito','solo self'][$('mod').value===''?0:+$('mod').value+1]}`};
 const campi=['eu','rag','mod','com','da','aa'],salva=()=>scrivi('pieno',Object.fromEntries([['c',car()],...campi.map(k=>[k,$(k).value])]));
 {const s=leggi('pieno',{});if(FU[s.c])$('c-'+s.c).checked=true;for(const k of campi)if(s[k]!=null)$(k).value=s[k]}etich();
 function via(){giro++;senza();ris=[];best=ott=scelto=null;$('ris').hidden=true;$('pan').classList.remove('ok');pin()}
@@ -161,13 +175,13 @@ async function cerca(){if(!pos)return;via();const io=giro,f=car(),E=+$('eu').val
     for(let i=0;i<=passi;i++){const k=passi?i/passi:0,la=pos.la+(arr?(arr.la-pos.la)*k:0),lo=pos.lo+(arr?(arr.lo-pos.lo)*k:0),x=rr/111,y=rr/(111*Math.cos(la*Math.PI/180));
       for(let a=Math.floor((la-x)/CELLA);a<=Math.floor((la+x)/CELLA);a++)for(let b=Math.floor((lo-y)/CELLA);b<=Math.floor((lo+y)/CELLA);b++)if(idx.celle.includes(a+'_'+b))nomi.add(a+'_'+b)}
     tutti=(await Promise.all([...nomi].map(carica))).flat()}catch{if(io===giro)say('Non riesco a caricare i prezzi. Riprova tra poco.');return}
-  if(io!==giro)return;const base=arr?dist(pos.la,pos.lo,arr.la,arr.lo):0,r=[];
-  for(const [nome,ban,ind,com,prov,la,lo,aut,pp] of tutti){const d0=dist(pos.la,pos.lo,la,lo),d=arr?Math.max(0,d0+dist(la,lo,arr.la,arr.lo)-base)*1.3:d0*1.3;if(arr?d>R:d0>R)continue;
+  if(io!==giro)return;const nas=new Set(leggi('nascosti',[])),base=arr?dist(pos.la,pos.lo,arr.la,arr.lo):0,r=[];
+  for(const [nome,ban,ind,com,prov,la,lo,aut,pp] of tutti){if(nas.has(la+'_'+lo)||marche.length&&!marche.includes(marca(ban)))continue;const d0=dist(pos.la,pos.lo,la,lo),d=arr?Math.max(0,d0+dist(la,lo,arr.la,arr.lo)-base)*1.3:d0*1.3;if(arr?d>R:d0>R)continue;
     const q=pp.filter(x=>x[0]===f&&(M===''||x[2]===+M)).sort((a,b)=>a[1]-b[1])[0];if(!q)continue;
     r.push({nome,ban,ind,com,prov,la,lo,aut,p:q[1],self:q[2],g:Math.floor((Date.now()-new Date(q[3]+'T12:00'))/864e5),d,d0,l:E/q[1],t:(arr?1:2)*d*C/100-E/q[1]})}
-  if(!r.length){say(`Nessun distributore con ${FU[f][0]} ${tr?'su questo tragitto':`entro ${R} km`}. Prova ad allargare la distanza.`);return}
+  if(!r.length){say(`Nessun distributore con ${FU[f][0]} ${tr?'su questo tragitto':`entro ${R} km`}. ${marche.length?'Prova ad aggiungere altri marchi o ad':'Prova ad'} allargare la distanza.`);return}
   ris=r;const fuori=r.filter(x=>!x.aut);ott=(fuori.length?fuori:r).reduce((a,x)=>x.t<a.t?x:a);const viz=(fuori.length?fuori:r).reduce((a,x)=>(tr?x.d<a.d:x.d0<a.d0)?x:a);best=scelto=ott.d-viz.d>POCO&&(viz.t-ott.t)*ott.p<SOGLIA?viz:ott;
-  say(tr?`${r.length} distributori tra ${pos.n} e ${arr.n}.`:`${r.length} distributori vicino a ${pos.n}.`);$('ris').hidden=false;$('pan').classList.add('ok');mostra(E);inquadra();zona();
+  say(tr?`${r.length} distributori tra ${pos.n} e ${arr.n}.`:`${r.length} distributori vicino a ${pos.n}.`);$('sv').hidden=!tr||salvato();$('ris').hidden=false;$('pan').classList.add('ok');mostra(E);inquadra();zona();
   if(tocco&&innerWidth<900)scrollTo({top:0,behavior:'smooth'});tocco=false}
 const un=()=>kg()?'kg':'litri',utili=s=>`${nf(2)(-s.t)} ${un()}`,perde=s=>(s.t-best.t)*best.p,persi=s=>perde(s)>=.005?`perdi ${eur(perde(s))}`:perde(s)<=-.005?`guadagni ${eur(-perde(s))}`:'stessa resa';
 let vic=null;
@@ -175,6 +189,7 @@ function carta(){const b=scelto,E=+$('eu').value,pv=tr?'più comodo':'più vicin
   $('be').textContent=b===best?'Consigliato':'La tua scelta';$('bn').textContent=nm(b);$('bp').textContent=pr(b.p);$('bf').textContent=`€/${kg()?'kg':'l'} ${b.self?'self':'servito'}`;
   $('bi').textContent=`${dove(b)}, ${strada(b)}${b.aut?'. In autostrada: verifica di poterci arrivare':''}${b.g>8?`. Prezzo comunicato ${b.g} giorni fa`:''}`;
   $('bv').textContent=`Con ${eur(E).replace(',00','')} metti ${nf(2)(b.l)} ${un()}`;
+  $('bk').textContent=`Ci fai circa ${(Math.round(b.l/FU[car()][1]*10)*10).toLocaleString('it-IT')} km`;
   $('br').textContent=b!==best?`Rispetto al consigliato ${persi(b)}, viaggio compreso`:vic!==b?`Risparmi ${eur(risp)} rispetto al ${pv}`:alt>=.005?`È il ${pv}. Altrove risparmi solo ${eur(alt)}: non conviene spostarsi`:`È anche il ${pv}: non serve spostarsi`;
   $('fat').disabled=false;$('fat').textContent='Ho fatto benzina';stella()}
 function mostra(E){const b=best,acc=ris.filter(x=>!x.aut||x===b),bas=acc.reduce((a,x)=>x.p<a.p||x.p===a.p&&x.t<a.t?x:a);vic=acc.reduce((a,x)=>(tr?x.d<a.d:x.d0<a.d0)?x:a);carta();
@@ -203,6 +218,12 @@ function salvadanaio(){const p=leggi('soste',[]);$('st').textContent=eur(p.reduc
   $('sl').replaceChildren(...p.slice(-5).reverse().map(x=>{const li=el('li'),b=el('button','Elimina');b.setAttribute('aria-label',`Elimina la sosta del ${data(x.g)}`);b.onclick=()=>{scrivi('soste',leggi('soste',[]).filter(y=>y.id!==x.id));salvadanaio()};li.append(el('span',`${data(x.g)}, ${x.n}: ${eur(x.r)}`),b);return li}))}
 $('fat').onclick=()=>{const o=new Date,g=[o.getFullYear(),String(o.getMonth()+1).padStart(2,'0'),String(o.getDate()).padStart(2,'0')].join('-');if(!scrivi('soste',[...leggi('soste',[]),{id:+o,g,n:nm(scelto),r:risp}])){say('Questo browser non permette di salvare.');return}$('fat').disabled=true;$('fat').textContent='Aggiunto';salvadanaio()};
 
+const salvato=()=>leggi('tragitti',[]).some(t=>norm(t.da)===norm($('da').value)&&norm(t.aa)===norm($('aa').value));
+function tragitti(){const t=leggi('tragitti',[]);$('tg').hidden=!t.length;$('tg').replaceChildren(...t.map((x,i)=>{const d=el('div'),a=el('button',`${x.da.replace(/ \(.*/,'')} → ${x.aa.replace(/ \(.*/,'')}`),b=el('button','×');a.type=b.type='button';b.setAttribute('aria-label',`Elimina il tragitto ${x.da}, ${x.aa}`);
+  a.onclick=()=>{modo(true);$('da').value=x.da;$('aa').value=x.aa;$('f').requestSubmit()};b.onclick=()=>{scrivi('tragitti',leggi('tragitti',[]).filter((_,j)=>j!==i));tragitti();if(best)$('sv').hidden=!tr||salvato()};d.append(a,b);return d}))}
+$('sv').onclick=()=>{if(!scrivi('tragitti',[...leggi('tragitti',[]),{da:$('da').value.trim(),aa:$('aa').value.trim()}].slice(-4))){say('Questo browser non permette di salvare.');return}$('sv').hidden=true;tragitti()};
+$('inv').onclick=()=>{[$('da').value,$('aa').value]=[$('aa').value,$('da').value];salva();if($('da').value&&$('aa').value)$('f').requestSubmit()};
+tragitti();nascosti();
 $('gps').onclick=()=>{tocco=true;if(!navigator.geolocation){say('Questo browser non dà la posizione: scrivi il comune.');return}say('Cerco la tua posizione…');navigator.geolocation.getCurrentPosition(p=>{if(tr)return;pos={la:p.coords.latitude,lo:p.coords.longitude,n:'te'};cerca()},e=>say(e.code===1?'Posizione non autorizzata: scrivi il comune.':'Posizione non trovata: scrivi il comune.'),{enableHighAccuracy:true,timeout:12000,maximumAge:60000})};
 async function trova(t){const q=norm(t);if(!q)return null;const i=await carica('indice'),c=i.comuni.find(x=>norm(x[0]+' '+x[1])===q)||i.comuni.find(x=>norm(x[0])===q)||i.comuni.find(x=>norm(x[0]).startsWith(q));return c&&{la:c[2],lo:c[3],n:tit(c[0])}}
 $('f').onsubmit=async e=>{e.preventDefault();document.activeElement?.blur();salva();const t=tr;try{
