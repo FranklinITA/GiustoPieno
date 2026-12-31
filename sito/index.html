@@ -31,7 +31,7 @@ form{display:grid;gap:12px}.q{display:block;font-weight:600;margin-bottom:7px}.e
 #msg{color:var(--soft)}#ris{display:grid;gap:28px}
 .card{background:#2450f5;color:#fff;border-radius:24px;padding:20px}.card .r{display:flex;justify-content:space-between;gap:12px;align-items:start}.card h2{font-size:25px;overflow-wrap:anywhere}.card .r>div{flex:none}.card .p{font-size:42px;font-weight:800;line-height:1;letter-spacing:-.03em;text-align:right}
 .card .v{font-size:20px;font-weight:800;margin:16px 0 2px}.card .big{background:#fff;color:#111114;margin-top:16px}.due{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.due button{border:0;min-height:48px;border-radius:14px;background:#ffffff26;color:#fff;font-weight:600}
-.sf{display:grid;gap:8px;margin-top:14px}.sf button{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 12px;align-items:center;width:100%;text-align:left;border:0;background:var(--fill);border-radius:18px;padding:13px 15px}.sf .w{background:var(--tint)}.sf b{font-weight:800}
+.sf{display:grid;gap:8px;margin-top:14px}.sf button{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 12px;align-items:center;width:100%;text-align:left;border:0;background:var(--fill);border-radius:18px;padding:13px 15px}.sf b{font-weight:800}
 .zo{background:var(--tint);border-radius:22px;padding:18px}.zo .v{font-size:26px;font-weight:800;margin:6px 0 2px}.zo svg{display:block;width:100%;height:64px;margin-top:12px;overflow:visible}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}.hd select{border:0;background:var(--fill);border-radius:99px;min-height:44px;padding:0 12px}
 .li li+li{border-top:1px solid var(--ring)}.li button{width:100%;border:0;background:none;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:13px 0;color:inherit;text-decoration:none}.li h3{font-size:17px}.li .num{font-size:21px;font-weight:800;text-align:right}
@@ -49,10 +49,13 @@ dialog h2{font-size:25px;padding-right:44px}#dx{position:absolute;top:12px;right
 .nav{display:grid;gap:8px;margin-top:18px}.nav .due{margin:0}.nav .due a,#dm{display:flex;align-items:center;justify-content:center;min-height:52px;border:0;border-radius:16px;background:var(--fill);color:inherit;font-weight:600;text-decoration:none}
 .pin.s{background:#111114;color:#fff;border:2px solid #fff;font-size:16px;padding:7px 13px}
 @media(min-width:900px){dialog{margin:auto;border-radius:26px}}
+#rt{position:absolute;z-index:600;left:14px;right:14px;bottom:40px;max-width:460px;margin:auto;background:var(--bg);border-radius:20px;padding:10px 10px 10px 16px;display:flex;gap:8px;align-items:center;box-shadow:0 4px 20px #0005}#rt div{flex:1;display:grid;line-height:1.3}#rt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rt span{font-size:15px;color:var(--soft)}#rt button{border:0;border-radius:14px;min-height:46px;font-weight:600}#rv{background:#2450f5;color:#fff;padding:0 18px}#rx{width:44px;background:var(--fill);font-size:20px}
+.sf button[aria-pressed=true]{background:#2450f5;color:#fff;box-shadow:0 0 0 3px light-dark(#2450f540,#8ba4ff80)}.sf [aria-pressed=true] .s{color:#e3e9ff}.sf [aria-pressed=true]::after,.li [aria-pressed=true]::after{border-color:currentColor}
+.li button[aria-pressed=true]{background:#2450f5;color:#fff;border-radius:16px;padding:13px 12px}.li [aria-pressed=true] .s{color:#e3e9ff}.et{display:inline-block;background:#ffffff2b;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600;margin-bottom:12px}
 </style>
 </head>
 <body>
-<div id="mw"><div id="map" role="region" aria-label="Mappa dei distributori"></div><p class="logo"><img src="icona.svg" alt="">GiustoPieno</p></div>
+<div id="mw"><div id="map" role="region" aria-label="Mappa dei distributori"></div><p class="logo"><img src="icona.svg" alt="">GiustoPieno</p><div id="rt" hidden><div><b id="rn"></b><span id="ri" class="num" role="status"></span></div><button type="button" id="rv">Naviga</button><button type="button" id="rx" aria-label="Togli il percorso">×</button></div></div>
 <main class="pan" id="pan">
 <h1>Dove conviene fare il pieno?</h1>
 <div class="seg"><button type="button" id="m0" aria-pressed="true">Vicino a me</button><button type="button" id="m1" aria-pressed="false">Sul tragitto</button></div>
@@ -69,7 +72,7 @@ dialog h2{font-size:25px;padding-right:44px}#dx{position:absolute;top:12px;right
 </div></details></form>
 <div class="hd"><p id="msg" role="status"></p><button type="button" id="cam">Cambia ricerca</button></div>
 <div id="ris" hidden>
-<section class="card"><div class="r"><h2 id="bn"></h2><div><p class="p num" id="bp"></p><p id="bf" style="text-align:right;font-size:14px"></p></div></div><p id="bi" style="margin-top:8px"></p><p class="v num" id="bv"></p><p class="num" id="br"></p><button class="big" id="bg">Portami lì</button><div class="due"><button id="fat">Ho fatto benzina</button><button id="pre"></button></div></section>
+<section class="card"><p class="et" id="be"></p><div class="r"><h2 id="bn"></h2><div><p class="p num" id="bp"></p><p id="bf" style="text-align:right;font-size:14px"></p></div></div><p id="bi" style="margin-top:8px"></p><p class="v num" id="bv"></p><p class="num" id="br"></p><button class="big" id="bg">Portami lì</button><div class="due"><button id="fat">Ho fatto benzina</button><button id="pre"></button></div></section>
 <section id="sfs"><h2>Conviene spostarsi?</h2><p class="s" id="sft"></p><div class="sf" id="sf"></div></section>
 <section class="zo" id="zo" hidden><h2 id="zt"></h2><p class="v num" id="zv"></p><p id="zd"></p><svg id="zs" role="img"></svg><p class="s" id="zn"></p></section>
 <section id="als"><div class="hd"><h2>Alternative</h2><select id="ord" aria-label="Ordina per"><option value="t">Convenienza</option><option value="p">Prezzo</option><option value="d">Strada in più</option></select></div><ol class="li" id="ol"></ol></section>
@@ -79,11 +82,11 @@ dialog h2{font-size:25px;padding-right:44px}#dx{position:absolute;top:12px;right
 <section class="inf">
 <details><summary>Come funziona</summary><p>Scegli quanti euro vuoi mettere. Per ogni distributore calcoliamo quanti litri ti danno e togliamo quelli che consumi per arrivarci: vince quello che ti lascia più carburante nel serbatoio. Se però il vantaggio è sotto i 50 centesimi, ti consigliamo il più vicino. Per il viaggio usiamo un consumo medio ogni 100 km: 6,5 litri a benzina, 5,5 diesel e HVO, 8,5 GPL, 4,5 kg a metano. I distributori in autostrada compaiono in elenco ma non vengono consigliati, se ce n’è un altro.</p></details>
 <details><summary>Quanto sono precisi i prezzi?</summary><p><span id="fd"></span> Possono essere cambiati: controlla sempre il cartello. Le distanze sono stimate in linea d’aria e aumentate del 30%. Fonte: <a href="https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti">Ministero delle Imprese e del Made in Italy</a>, licenza <a href="https://www.dati.gov.it/iodl/2.0/">IODL 2.0</a>.</p></details>
-<details><summary>I tuoi dati</summary><p>Preferiti, salvadanaio e impostazioni restano solo su questo dispositivo. La posizione esatta non viene salvata né inviata a noi. La mappa arriva da OpenStreetMap, che riceve il tuo indirizzo IP e la zona visualizzata; caratteri e mappa arrivano anche da Google Fonts e unpkg.</p></details>
+<details><summary>I tuoi dati</summary><p>Preferiti, salvadanaio e impostazioni restano solo su questo dispositivo. La posizione non viene salvata. Quando scegli un distributore, partenza e arrivo vengono inviati al server dei percorsi di FOSSGIS, un’associazione tedesca, che li registra nei suoi log. La mappa arriva da OpenStreetMap, che riceve il tuo indirizzo IP e la zona visualizzata; caratteri e mappa arrivano anche da Google Fonts e unpkg.</p></details>
 </section>
 </main>
 <dialog id="dl" aria-labelledby="dn"><button id="dx" aria-label="Chiudi">×</button><h2 id="dn"></h2><p id="di" style="margin-top:6px"></p><p class="num" id="dp"></p><p class="s" id="ds"></p>
-<div class="nav"><a class="big" id="dg" target="_blank" rel="noopener">Portami con Google Maps</a><div class="due"><a id="dw" target="_blank" rel="noopener">Waze</a><a id="da2" target="_blank" rel="noopener">Mappe Apple</a></div><button id="dm">Vedi sulla mappa</button></div></dialog>
+<div class="nav"><a class="big" id="dg" target="_blank" rel="noopener">Portami con Google Maps</a><div class="due"><a id="dw" target="_blank" rel="noopener">Waze</a><a id="da2" target="_blank" rel="noopener">Mappe Apple</a></div></div></dialog>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 {
@@ -102,32 +105,46 @@ const nm=s=>s.ban&&!/pompe bianche/i.test(s.ban)?s.ban:tit(s.nome),dove=s=>`${ti
 let tr=false,pos=null,arr=null,giro=0,tocco=false,ris=[],best=null,ott=null,risp=0;
 
 const SOGLIA=.5; // euro: sotto questo risparmio si consiglia il piu' vicino
-let map=null,strato;
+let map=null,strato,rotta;
 try{map=L.map('map',{zoomControl:false}).setView([42.3,12.3],5);L.control.zoom({position:'topright'}).addTo(map);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);strato=L.layerGroup().addTo(map);map.on('zoomend',()=>pin())}catch(e){map=null;console.warn('Mappa non disponibile',e)}
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, percorsi <a href="https://routing.openstreetmap.de/about.html">FOSSGIS</a>'}).addTo(map);rotta=L.layerGroup().addTo(map);strato=L.layerGroup().addTo(map);map.on('zoomend',()=>pin())}catch(e){map=null;console.warn('Mappa non disponibile',e)}
 const ico=(c,t='')=>L.divIcon({className:'',html:t?`<span class="${c}">${t}</span>`:`<div class="${c}"></div>`,iconSize:t?[0,0]:c==='me'?[20,20]:[12,12]});
 function pin(){if(!map)return;strato.clearLayers();if(!ris.length)return;
-  if(arr)L.polyline([[pos.la,pos.lo],[arr.la,arr.lo]],{color:'#2450f5',weight:4,opacity:.5,dashArray:'8 10'}).addTo(strato);
+  if(arr&&$('rt').hidden)L.polyline([[pos.la,pos.lo],[arr.la,arr.lo]],{color:'#2450f5',weight:4,opacity:.5,dashArray:'8 10',interactive:false}).addTo(strato);
   for(const x of arr?[pos,arr]:[pos])L.marker([x.la,x.lo],{icon:ico('me'),interactive:false}).addTo(strato);
   const pp=ris.map(s=>s.p),lo=Math.min(...pp),soglia=lo+(Math.max(...pp)-lo)/4,box=[];
   for(const s of [best,...(scelto&&scelto!==best?[scelto]:[]),...ris.filter(x=>x!==best&&x!==scelto).sort((a,b)=>a.t-b.t)].slice(0,250)){const S=s===scelto,B=s===best||S,q=map.latLngToLayerPoint([s.la,s.lo]),w=B?38:30,h=B?40:30,c=[q.x-w,q.y-h,q.x+w,q.y];
     const libero=B||!box.some(z=>c[0]<z[2]&&c[2]>z[0]&&c[1]<z[3]&&c[3]>z[1]);if(libero)box.push(c);
-    const m=L.marker([s.la,s.lo],{icon:libero?ico('pin'+(S?' s':B?' b':s.p<=soglia?' c':''),pr(s.p)):ico('dot'),zIndexOffset:B?2000:libero?1000:0,title:nm(s),alt:`${nm(s)}, ${pr(s.p)} euro`});
-    m.on('click',()=>scheda(s));m.addTo(strato)}}
+    const m=L.marker([s.la,s.lo],{icon:libero?ico('pin'+(S?' b':B?' s':s.p<=soglia?' c':''),pr(s.p)):ico('dot'),zIndexOffset:B?2000:libero?1000:0,title:nm(s),alt:`${nm(s)}, ${pr(s.p)} euro`});
+    m.on('click',()=>scegli(s));m.addTo(strato)}}
 function inquadra(){if(!map)return;const v=[best,...[...ris].sort((a,b)=>a.t-b.t).slice(0,12)].map(s=>[s.la,s.lo]).concat([[pos.la,pos.lo]],arr?[[arr.la,arr.lo]]:[]);map.fitBounds(v,{paddingTopLeft:[45,70],paddingBottomRight:[45,innerWidth<900?50:40],maxZoom:15,animate:false});pin()}
 
 const strada=s=>tr?(s.d<.1?'sulla strada':`${km(s.d)} km in più`):`circa ${km(s.d)} km`;
 let sc=null,scelto=null;
 function scheda(s){sc=s;$('dn').textContent=nm(s);$('di').textContent=dove(s);$('dp').textContent=s.p?`${pr(s.p)} €/${kg()?'kg':'l'}`:'';
   $('ds').textContent=[s.p&&(s.self?'self':'servito'),s.d!=null&&strada(s),s.aut&&'in autostrada: verifica di poterci arrivare',s.g>8&&`prezzo comunicato ${s.g} giorni fa`].filter(Boolean).join(', ');
-  $('dg').href=vai(s);$('dw').href=`https://waze.com/ul?ll=${s.la},${s.lo}&navigate=yes`;$('da2').href=`https://maps.apple.com/?daddr=${s.la},${s.lo}&dirflg=d`;$('dm').hidden=!map||!ris.includes(s);$('dl').showModal()}
+  $('dg').href=vai(s);$('dw').href=`https://waze.com/ul?ll=${s.la},${s.lo}&navigate=yes`;$('da2').href=`https://maps.apple.com/?daddr=${s.la},${s.lo}&dirflg=d`;$('dl').showModal()}
 $('dx').onclick=()=>$('dl').close();$('dl').onclick=e=>{if(e.target===$('dl'))$('dl').close()};
-$('dm').onclick=()=>{$('dl').close();scelto=sc;map.setView([sc.la,sc.lo],16,{animate:false});pin();if(innerWidth<900)scrollTo({top:0,behavior:'smooth'})};
-$('bg').onclick=()=>scheda(best);
+$('bg').onclick=()=>$('rt').hidden?scegli(scelto):scheda(scelto);$('rv').onclick=()=>scheda(scelto);$('rx').onclick=()=>{senza();if(best){scelto=best;carta();segna();inquadra()}};
+// percorso sulle strade vere: server FOSSGIS, una richiesta alla volta e solo quando si sceglie
+const strade={};let ultima=0,turno=0;
+function senza(){turno++;$('rt').hidden=true;if(map)rotta.clearLayers()}
+function disegna(g){if(!map)return;rotta.clearLayers();const o={interactive:false,lineJoin:'round',lineCap:'round'};
+  if(g){L.polyline(g,{...o,color:'#fff',weight:10,opacity:.95}).addTo(rotta);L.polyline(g,{...o,color:'#2450f5',weight:6}).addTo(rotta)}
+  else L.polyline([[pos.la,pos.lo],[scelto.la,scelto.lo],...(arr?[[arr.la,arr.lo]]:[])],{...o,color:'#2450f5',weight:4,dashArray:'8 10',opacity:.7}).addTo(rotta);
+  map.fitBounds(g||[[pos.la,pos.lo],[scelto.la,scelto.lo],...(arr?[[arr.la,arr.lo]]:[])],{paddingTopLeft:[40,80],paddingBottomRight:[40,125],maxZoom:16,animate:false});pin()}
+async function scegli(s){senza();const io=turno;scelto=s;carta();segna();$('rn').textContent=nm(s);$('ri').textContent='Calcolo il percorso…';$('rt').hidden=false;if(innerWidth<900)scrollTo({top:0,behavior:'smooth'});disegna();
+  const pt=[pos,s,...(arr?[arr]:[])].map(x=>`${x.lo.toFixed(5)},${x.la.toFixed(5)}`).join(';');
+  try{let q=strade[pt];if(!q){const att=ultima+1100-Date.now();if(att>0)await new Promise(f=>setTimeout(f,att));if(io!==turno)return;ultima=Date.now();
+      const x=await fetch(`https://routing.openstreetmap.de/routed-car/route/v1/driving/${pt}?overview=full&geometries=geojson`,{signal:AbortSignal.timeout?.(12000)});if(!x.ok)throw Error(x.status);const j=await x.json();if(j.code!=='Ok')throw Error(j.code);
+      q=strade[pt]={g:j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]),k:j.routes[0].distance/1000,m:Math.max(1,Math.round(j.routes[0].duration/60))}}
+    if(io!==turno)return;disegna(q.g);const h=Math.floor(q.m/60);$('ri').textContent=`${km(q.k)} km, ${h?`${h} h ${q.m%60} min`:`${q.m} min`}${arr?' in tutto':' di strada'}`}
+  catch{if(io===turno)$('ri').textContent='Percorso non disponibile ora: usa Naviga.'}}
+function segna(){for(const b of document.querySelectorAll('#sf button,#ol button'))b.setAttribute('aria-pressed',b.st===scelto)}
 const etich=()=>{let pre=false;for(const b of document.querySelectorAll('[data-e]')){const x=b.dataset.e===$('eu').value;pre||=x;b.setAttribute('aria-pressed',x)}$('al').value=pre?'':$('eu').value;$('al').parentNode.setAttribute('aria-pressed',!pre);$('rl').textContent=tr?'Strada in più':'Distanza massima';$('sm').textContent=`${tr?'Al massimo':'Entro'} ${$('rag').value} km${tr?' in più':''}, ${['self e servito','solo servito','solo self'][$('mod').value===''?0:+$('mod').value+1]}`};
 const campi=['eu','rag','mod','com','da','aa'],salva=()=>scrivi('pieno',Object.fromEntries([['c',car()],...campi.map(k=>[k,$(k).value])]));
 {const s=leggi('pieno',{});if(FU[s.c])$('c-'+s.c).checked=true;for(const k of campi)if(s[k]!=null)$(k).value=s[k]}etich();
-function via(){giro++;ris=[];best=ott=scelto=null;$('ris').hidden=true;$('pan').classList.remove('ok');pin()}
+function via(){giro++;senza();ris=[];best=ott=scelto=null;$('ris').hidden=true;$('pan').classList.remove('ok');pin()}
 $('cam').onclick=()=>$('pan').classList.remove('ok');
 function modo(t){tr=t;$('m0').setAttribute('aria-pressed',!t);$('m1').setAttribute('aria-pressed',t);$('vic').hidden=t;$('tra').hidden=!t;pos=arr=null;via();say('');etich()}
 $('m0').onclick=()=>modo(false);$('m1').onclick=()=>modo(true);
@@ -143,20 +160,23 @@ async function cerca(){if(!pos)return;via();const io=giro,f=car(),E=+$('eu').val
     const q=pp.filter(x=>x[0]===f&&(M===''||x[2]===+M)).sort((a,b)=>a[1]-b[1])[0];if(!q)continue;
     r.push({nome,ban,ind,com,prov,la,lo,aut,p:q[1],self:q[2],g:Math.floor((Date.now()-new Date(q[3]+'T12:00'))/864e5),d,d0,l:E/q[1],t:(arr?1:2)*d*C/100-E/q[1]})}
   if(!r.length){say(`Nessun distributore con ${FU[f][0]} ${tr?'su questo tragitto':`entro ${R} km`}. Prova ad allargare la distanza.`);return}
-  ris=r;const fuori=r.filter(x=>!x.aut);ott=(fuori.length?fuori:r).reduce((a,x)=>x.t<a.t?x:a);const viz=(fuori.length?fuori:r).reduce((a,x)=>(tr?x.d<a.d:x.d0<a.d0)?x:a);best=(viz.t-ott.t)*ott.p<SOGLIA?viz:ott;
+  ris=r;const fuori=r.filter(x=>!x.aut);ott=(fuori.length?fuori:r).reduce((a,x)=>x.t<a.t?x:a);const viz=(fuori.length?fuori:r).reduce((a,x)=>(tr?x.d<a.d:x.d0<a.d0)?x:a);best=scelto=(viz.t-ott.t)*ott.p<SOGLIA?viz:ott;
   say(tr?`${r.length} distributori tra ${pos.n} e ${arr.n}.`:`${r.length} distributori vicino a ${pos.n}.`);$('ris').hidden=false;$('pan').classList.add('ok');mostra(E);inquadra();zona();
   if(tocco&&innerWidth<900)scrollTo({top:0,behavior:'smooth'});tocco=false}
 const un=()=>kg()?'kg':'litri',utili=s=>`${nf(2)(-s.t)} ${un()}`,perde=s=>(s.t-best.t)*best.p,persi=s=>perde(s)>=.005?`perdi ${eur(perde(s))}`:perde(s)<=-.005?`guadagni ${eur(-perde(s))}`:'stessa resa';
-function mostra(E){const b=best,acc=ris.filter(x=>!x.aut||x===b),vic=acc.reduce((a,x)=>(tr?x.d<a.d:x.d0<a.d0)?x:a),bas=acc.reduce((a,x)=>x.p<a.p||x.p===a.p&&x.t<a.t?x:a),pv=tr?'più comodo':'più vicino';risp=vic===b?0:Math.max(0,perde(vic));
-  $('bn').textContent=nm(b);$('bp').textContent=pr(b.p);$('bf').textContent=`€/${kg()?'kg':'l'} ${b.self?'self':'servito'}`;
+let vic=null;
+function carta(){const b=scelto,E=+$('eu').value,pv=tr?'più comodo':'più vicino',alt=-perde(ott),dv=(vic.t-b.t)*best.p;risp=Math.max(0,dv);
+  $('be').textContent=b===best?'Consigliato':'La tua scelta';$('bn').textContent=nm(b);$('bp').textContent=pr(b.p);$('bf').textContent=`€/${kg()?'kg':'l'} ${b.self?'self':'servito'}`;
   $('bi').textContent=`${dove(b)}, ${strada(b)}${b.aut?'. In autostrada: verifica di poterci arrivare':''}${b.g>8?`. Prezzo comunicato ${b.g} giorni fa`:''}`;
-  $('bv').textContent=`Con ${eur(E).replace(',00','')} metti ${nf(2)(b.l)} ${un()}`;const alt=-perde(ott);$('br').textContent=vic!==b?`Risparmi ${eur(risp)} rispetto al ${pv}`:alt>=.005?`È il ${pv}. Altrove risparmi solo ${eur(alt)}: non conviene spostarsi`:`È anche il ${pv}: non serve spostarsi`;
-  $('fat').disabled=false;$('fat').textContent='Ho fatto benzina';stella();
+  $('bv').textContent=`Con ${eur(E).replace(',00','')} metti ${nf(2)(b.l)} ${un()}`;
+  $('br').textContent=b!==best?`Rispetto al consigliato ${persi(b)}, viaggio compreso`:vic!==b?`Risparmi ${eur(risp)} rispetto al ${pv}`:alt>=.005?`È il ${pv}. Altrove risparmi solo ${eur(alt)}: non conviene spostarsi`:`È anche il ${pv}: non serve spostarsi`;
+  $('fat').disabled=false;$('fat').textContent='Ho fatto benzina';stella()}
+function mostra(E){const b=best,acc=ris.filter(x=>!x.aut||x===b),bas=acc.reduce((a,x)=>x.p<a.p||x.p===a.p&&x.t<a.t?x:a);vic=acc.reduce((a,x)=>(tr?x.d<a.d:x.d0<a.d0)?x:a);carta();
   const righe=[['Il consigliato',b]];if(ott!==b)righe.push(['Il più conveniente',ott]);if(vic!==b)righe.push([tr?'Il più comodo':'Il più vicino',vic]);if(bas!==b&&bas!==vic&&bas!==ott)righe.push(['Prezzo più basso',bas]);
   $('sfs').hidden=righe.length<2;$('sft').textContent=`${kg()?'Chili':'Litri'} che ti restano con ${eur(E).replace(',00','')}, tolti quelli usati per il viaggio`;
-  $('sf').replaceChildren(...righe.map(([t,s])=>{const d=el('button',null,s===b?'w fr':'fr'),x=el('span');d.type='button';d.onclick=()=>scheda(s);x.append(el('b',t),el('br'),el('span',`${nm(s)}, ${pr(s.p)} €, ${strada(s)}`,'s'));const y=el('span',null,'num');y.style.textAlign='right';y.append(el('b',utili(s)),el('br'),el('span',s===b?'':persi(s),'s'));d.append(x,y);return d}));elenco()}
-function elenco(){const o=$('ord').value,v=ris.filter(x=>x!==best).sort((a,c)=>a[o]-c[o]).slice(0,15);$('als').hidden=!v.length;$('ol').replaceChildren(...v.map(s=>riga(s,`${strada(s)}, ${s.self?'self':'servito'}${s.aut?', in autostrada':''}${s.g>8?`, prezzo di ${s.g} giorni fa`:''}. Rispetto al consigliato ${persi(s)}`)))}
-function riga(s,sotto){const li=el('li'),a=el('button',null,'fr'),x=el('div');a.type='button';a.onclick=()=>scheda(s);x.append(el('h3',nm(s)),el('p',dove(s),'s'),el('p',sotto,'s'));a.append(x,el('span',s.p?pr(s.p):'–','num'));li.append(a);return li}
+  $('sf').replaceChildren(...righe.map(([t,s])=>{const d=el('button',null,'fr'),x=el('span');d.type='button';d.st=s;d.onclick=()=>scegli(s);x.append(el('b',t),el('br'),el('span',`${nm(s)}, ${pr(s.p)} €, ${strada(s)}`,'s'));const y=el('span',null,'num');y.style.textAlign='right';y.append(el('b',utili(s)),el('br'),el('span',s===b?'':persi(s),'s'));d.append(x,y);return d}));elenco()}
+function elenco(){const o=$('ord').value,v=ris.filter(x=>x!==best).sort((a,c)=>a[o]-c[o]).slice(0,15);$('als').hidden=!v.length;$('ol').replaceChildren(...v.map(s=>riga(s,`${strada(s)}, ${s.self?'self':'servito'}${s.aut?', in autostrada':''}${s.g>8?`, prezzo di ${s.g} giorni fa`:''}. Rispetto al consigliato ${persi(s)}`)));segna()}
+function riga(s,sotto){const li=el('li'),a=el('button',null,'fr'),x=el('div');a.type='button';a.st=s;a.onclick=()=>ris.includes(s)?scegli(s):scheda(s);x.append(el('h3',nm(s)),el('p',dove(s),'s'),el('p',sotto,'s'));a.append(x,el('span',s.p?pr(s.p):'–','num'));li.append(a);return li}
 $('ord').onchange=()=>best&&elenco();
 
 async function zona(){const io=giro,f=car(),v=ris.reduce((a,x)=>x.d0<a.d0?x:a);$('zo').hidden=true;let z,it;try{[z,it]=await Promise.all([carica('zona_'+v.prov.toUpperCase().replace(/[^A-Z]/g,'')),carica('indice')])}catch{return}
@@ -168,14 +188,14 @@ async function zona(){const io=giro,f=car(),v=ris.reduce((a,x)=>x.d0<a.d0?x:a);$
     const t=`Dal ${data(g[0][0])}: ${Math.abs(k)<.1?'prezzi stabili':`${k<0?'scesi':'saliti'} di ${km(Math.abs(k))} centesimi`}.`;$('zn').textContent=t;$('zs').setAttribute('aria-label',t)}}
 
 const chiave=s=>s.la+'_'+s.lo;
-function stella(){$('pre').textContent=leggi('preferiti',[]).some(x=>chiave(x)===chiave(best))?'Togli preferito':'Salva preferito'}
-$('pre').onclick=()=>{let p=leggi('preferiti',[]);const k=chiave(best);p=p.some(x=>chiave(x)===k)?p.filter(x=>chiave(x)!==k):[...p,(({nome,ban,ind,com,la,lo})=>({nome,ban,ind,com,la,lo}))(best)].slice(-10);if(!scrivi('preferiti',p))say('Questo browser non permette di salvare.');stella();preferiti()};
+function stella(){$('pre').textContent=leggi('preferiti',[]).some(x=>chiave(x)===chiave(scelto))?'Togli preferito':'Salva preferito'}
+$('pre').onclick=()=>{let p=leggi('preferiti',[]);const k=chiave(scelto);p=p.some(x=>chiave(x)===k)?p.filter(x=>chiave(x)!==k):[...p,(({nome,ban,ind,com,la,lo})=>({nome,ban,ind,com,la,lo}))(scelto)].slice(-10);if(!scrivi('preferiti',p))say('Questo browser non permette di salvare.');stella();preferiti()};
 let gp=0;async function preferiti(){const io=++gp,p=leggi('preferiti',[]),f=car();$('prs').hidden=!p.length;if(!p.length){$('pl').replaceChildren();return}
   const v=await Promise.all(p.map(async s=>{try{const t=await carica(Math.floor(s.la/CELLA)+'_'+Math.floor(s.lo/CELLA)),x=t.find(y=>y[5]===s.la&&y[6]===s.lo),q=x?.[8].filter(y=>y[0]===f).sort((a,b)=>a[1]-b[1])[0];return{...s,p:q?.[1],self:q?.[2]}}catch{return s}}));
   if(io===gp)$('pl').replaceChildren(...v.map(s=>riga(s,s.p?`${FU[f][0]}, ${s.self?'self':'servito'}`:`${FU[f][0]}: prezzo non disponibile`)))}
 function salvadanaio(){const p=leggi('soste',[]);$('st').textContent=eur(p.reduce((a,x)=>a+x.r,0));$('sd').textContent=p.length?`Risparmio stimato in ${p.length===1?'una sosta':p.length+' soste'}, rispetto al distributore più vicino`:'Dopo il rifornimento tocca “Ho fatto benzina”: qui sommi quanto risparmi.';
   $('sl').replaceChildren(...p.slice(-5).reverse().map(x=>{const li=el('li'),b=el('button','Elimina');b.setAttribute('aria-label',`Elimina la sosta del ${data(x.g)}`);b.onclick=()=>{scrivi('soste',leggi('soste',[]).filter(y=>y.id!==x.id));salvadanaio()};li.append(el('span',`${data(x.g)}, ${x.n}: ${eur(x.r)}`),b);return li}))}
-$('fat').onclick=()=>{const o=new Date,g=[o.getFullYear(),String(o.getMonth()+1).padStart(2,'0'),String(o.getDate()).padStart(2,'0')].join('-');if(!scrivi('soste',[...leggi('soste',[]),{id:+o,g,n:nm(best),r:risp}])){say('Questo browser non permette di salvare.');return}$('fat').disabled=true;$('fat').textContent='Aggiunto';salvadanaio()};
+$('fat').onclick=()=>{const o=new Date,g=[o.getFullYear(),String(o.getMonth()+1).padStart(2,'0'),String(o.getDate()).padStart(2,'0')].join('-');if(!scrivi('soste',[...leggi('soste',[]),{id:+o,g,n:nm(scelto),r:risp}])){say('Questo browser non permette di salvare.');return}$('fat').disabled=true;$('fat').textContent='Aggiunto';salvadanaio()};
 
 $('gps').onclick=()=>{tocco=true;if(!navigator.geolocation){say('Questo browser non dà la posizione: scrivi il comune.');return}say('Cerco la tua posizione…');navigator.geolocation.getCurrentPosition(p=>{if(tr)return;pos={la:p.coords.latitude,lo:p.coords.longitude,n:'te'};cerca()},e=>say(e.code===1?'Posizione non autorizzata: scrivi il comune.':'Posizione non trovata: scrivi il comune.'),{enableHighAccuracy:true,timeout:12000,maximumAge:60000})};
 async function trova(t){const q=norm(t);if(!q)return null;const i=await carica('indice'),c=i.comuni.find(x=>norm(x[0]+' '+x[1])===q)||i.comuni.find(x=>norm(x[0])===q)||i.comuni.find(x=>norm(x[0]).startsWith(q));return c&&{la:c[2],lo:c[3],n:tit(c[0])}}
