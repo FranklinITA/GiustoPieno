@@ -1,10 +1,12 @@
-"""Treni Trenord verso Milano e metropolitana ATM, dagli orari pubblici in formato GTFS. Solo libreria standard.
+"""Treni di tutta Italia (Trenitalia e Trenord) e metropolitana di Milano, dagli orari pubblici in formato GTFS. Solo libreria standard.
 Se qualcosa non va restano pubblicati i dati precedenti, validi per GIORNI giorni; i carburanti non si fermano mai."""
-import csv, gzip, heapq, io, json, math, re, statistics, subprocess, tempfile, zipfile
+import csv, gzip, heapq, io, json, math, re, statistics, subprocess, tempfile, unicodedata, zipfile
 from collections import defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 
+# Orari Trenitalia del Punto di accesso nazionale (Ministero dei Trasporti), convertiti in GTFS da Clement Desouche, CC BY 4.0
+TRENITALIA = ["https://github.com/deryclem/trenitalia-gtfs/raw/main/gtfs-trenitalia.zip"]
 TRENORD = ["https://www.dati.lombardia.it/download/3z4k-mxz9/application%2Fzip"]          # Regione Lombardia, CC BY 4.0
 MILANO = ["https://dati.comune.milano.it/gtfs.zip"]                                       # Comune di Milano (AMAT), CC BY 4.0
 GIORNI = 21       # giorni di orario pubblicati
@@ -14,6 +16,15 @@ CAMBIO = 4        # minuti a piedi per cambiare linea
 TARIFFE_DEL = "2026-09-01"
 TARIFFE = [(5, 1.6), (10, 2), (15, 2.5), (20, 2.9), (25, 3.3), (30, 3.8), (35, 4.1), (40, 4.6), (50, 5.4), (60, 6.3), (70, 6.9), (80, 7.7),
            (90, 8.4), (100, 9), (120, 10.5), (140, 12), (160, 13), (180, 14.5)]
+# Altre regioni, 2a classe ordinaria: Trenitalia 39/13 Piemonte (dal 15/9/2026) e 39/14 Puglia (dall'11/2/2026). Si usa la media: e' una stima.
+PIEMONTE = [(5, 1.8), (10, 2.3), (15, 2.6), (20, 3.3), (25, 3.8), (30, 4.4), (35, 4.7), (40, 5.1), (45, 5.4), (50, 5.7), (60, 6.5), (70, 7.1), (80, 7.8), (90, 8.6),
+            (100, 9.6), (125, 10.7), (150, 11.4), (175, 13.1), (200, 14.9), (225, 16.5), (250, 18.1), (275, 19.6), (300, 21.2), (325, 22.7), (350, 24.2), (375, 25.8),
+            (400, 27.3), (425, 28.9), (450, 30.4), (475, 31.9), (500, 33.5), (525, 35), (550, 36.6), (575, 38), (600, 39.6), (625, 41.2), (650, 42.7), (675, 44.2), (700, 45.8)]
+PUGLIA = {5: 1.3, 10: 1.3, 15: 1.3, 20: 1.8, 25: 2.2, 30: 2.6, 35: 3.1, 40: 3.5, 45: 4, 50: 4.4, 60: 5.3, 70: 6.2, 80: 7, 90: 7.9, 100: 8.8, 125: 11.4, 150: 13.2, 175: 15.8,
+          200: 17.6, 225: 20.2, 250: 22, 275: 24.6, 300: 26, 325: 29, 350: 31, 375: 33, 400: 35, 425: 38, 450: 40, 475: 42, 500: 44, 525: 47, 550: 48, 575: 51, 600: 53, 625: 55, 650: 57, 675: 60, 700: 62}
+MEDIA = [(k, round((p + PUGLIA[k]) / 2, 1)) for k, p in PIEMONTE]
+LIBERI = {"FR", "FA", "FB", "IC", "ICN", "EC", "EN", "EXP"}      # treni con prezzo variabile, non stimabile
+CITTA = ("Milano", "Roma", "Torino", "Napoli", "Firenze")        # citta' con piu' stazioni usate
 METRO, METRO4 = 2.2, 2.6    # biglietti Mi1-Mi3 e Mi1-Mi4 (Rho Fiera)
 
 
@@ -66,26 +77,27 @@ def a_piedi(km):
 
 def corse(z, tipi):
     """{corsa: [(ordine, fermata, arrivo, partenza)]} delle sole linee richieste, e {corsa: (linea, servizio)}"""
-    linee = {r["route_id"]: r.get("route_short_name") or r["route_id"] for r in tabella(z, "routes.txt") if r["route_type"] in tipi}
-    info = {r["trip_id"]: (linee[r["route_id"]], r["service_id"]) for r in tabella(z, "trips.txt") if r["route_id"] in linee}
+    linee = {r["route_id"]: r.get("route_short_name") or r["route_id"] for r in tabella(z, "routes.txt") if not tipi or r["route_type"] in tipi}
+    info = {r["trip_id"]: (linee[r["route_id"]], r["service_id"], r.get("trip_short_name", "")) for r in tabella(z, "trips.txt") if r["route_id"] in linee}
     v = defaultdict(list)
     for r in tabella(z, "stop_times.txt"):
         if r["trip_id"] in info:
             a, p = minuti(r["arrival_time"]), minuti(r["departure_time"])
-            v[r["trip_id"]].append((int(r["stop_sequence"]), r["stop_id"], a if a is not None else p, p if p is not None else a))
+            f = (r.get("pickup_type") == "1") + 2 * (r.get("drop_off_type") == "1")          # 1: non si sale, 2: non si scende
+            v[r["trip_id"]].append((int(r["stop_sequence"]), r["stop_id"], a if a is not None else p, p if p is not None else a, f))
     for c, x in v.items():                    # gli orari dopo mezzanotte devono continuare a crescere
         x.sort()
         ora, y = 0, []
-        for n, s, a, p in x:
+        for n, s, a, p, f in x:
             if a is None:
-                y.append((n, s, a, p))
+                y.append((n, s, a, p, f))
                 continue
             while a < ora - 600:
                 a += 1440
             while p < a - 600:
                 p += 1440
             ora = p
-            y.append((n, s, a, p))
+            y.append((n, s, a, p, f))
         v[c] = y
     return v, info
 
@@ -111,7 +123,7 @@ def fermate(z):
     v = {}
     for r in tabella(z, "stops.txt"):
         try:
-            v[r["stop_id"]] = (r["stop_name"], coord(r["stop_lat"]), coord(r["stop_lon"], True))
+            v[r["stop_id"]] = (r["stop_name"], coord(r["stop_lat"]), coord(r["stop_lon"], True), r.get("parent_station", ""), r.get("stop_code", ""))
         except (ValueError, IndexError):
             continue
     return v
@@ -129,7 +141,7 @@ def metro(z):
         s = [x for x in s if x[1] in ff]
         for x in s:
             n = pulisci(ff[x[1]][0]).upper()
-            punti[n].add(ff[x[1]][1:])
+            punti[n].add(ff[x[1]][1:3])
             linee[n].add(l)
         for x, y in zip(s, s[1:]):
             if x[3] is not None and y[2] is not None and 0 <= y[2] - x[3] < 20:
@@ -176,98 +188,147 @@ def titolo(n):
     return re.sub(r"(^|[\s'.\-/])([a-zàèéìòù])", lambda m: m[1] + m[2].upper(), n.lower())
 
 
-def prepara(f_treni, f_metro, oggi, comuni):
-    z = zipfile.ZipFile(f_treni)
-    v, info = corse(z, {"2", "3", "100", "106", "109"})     # 3: bus sostitutivi
-    ff, att = fermate(z), servizi(z, oggi)
+def chiave(n):
+    return re.sub(r"[^A-Z0-9]+", " ", unicodedata.normalize("NFD", n).encode("ascii", "ignore").decode().upper()).strip()
+
+
+class Rete:
+    """Stazioni e corse di piu' gestori, unite in un'unica rete."""
+
+    def __init__(self):
+        self.staz, self.nomi, self.codici, self.zone = [], defaultdict(list), {}, defaultdict(list)
+        self.corse, self.passaggi = {}, defaultdict(int)
+
+    def vicine(self, p, km):
+        a, b = int(p[0] * 20), int(p[1] * 20)
+        return sorted((d, i) for x in (a - 1, a, a + 1) for y in (b - 1, b, b + 1) for i in self.zone[x, y] if (d := dist(p, self.staz[i][1:])) < km)
+
+    def stazione(self, nome, p, codice, nuova=True):
+        c = codice[-5:] if re.search(r"\d{5}$", codice) else ""
+        for i in ([self.codici[c]] if c in self.codici else []) + self.nomi[chiave(nome)]:
+            if dist(p, self.staz[i][1:]) < 2:
+                return i
+        v = self.vicine(p, .08 if nuova else .5)
+        if v or not nuova:
+            return v[0][1] if v else None
+        i = len(self.staz)
+        self.staz.append((titolo(nome) if nome.isupper() else nome, *p))
+        self.nomi[chiave(nome)].append(i)
+        self.zone[int(p[0] * 20), int(p[1] * 20)].append(i)
+        if c:
+            self.codici[c] = i
+        return i
+
+    def aggiungi(self, f, da, trenord):
+        z = zipfile.ZipFile(f)
+        v, info = corse(z, None)
+        ff, att = fermate(z), servizi(z, da)
+        bus = lambda c: "bus" in info[c][0].lower()
+        dove, prima = {}, len(self.corse)
+        for c in sorted(v, key=bus):                       # prima i treni: i bus si agganciano solo alle loro stazioni
+            linea, serv, num = info[c]
+            g = att.get(serv, 0)
+            if not g:
+                continue
+            cat = "BUS" if bus(c) else re.sub(r"^\d+_", "", linea).replace(" ", "")
+            tipo = 3 if cat == "BUS" else 2 if cat in LIBERI or re.search("mxp|malpensa", cat, re.I) else 1 if trenord else 0
+            s = []
+            for _, x, a, p, fl in v[c]:
+                if x not in ff or a is None:
+                    continue
+                if (x, cat == "BUS") not in dove:
+                    m = ff.get(ff[x][3]) or ff[x]          # la stazione, non il singolo binario
+                    dove[x, cat == "BUS"] = self.stazione(m[0], m[1:3], m[4] or x, cat != "BUS")
+                i = dove[x, cat == "BUS"]
+                if i is not None and not (s and s[-1][0] == i):
+                    s.append((i, a, p, fl))
+            if len(s) < 2:
+                continue
+            tempi = [t - u for x, y in zip(s, s[1:]) for t, u in ((y[1], x[2]), (y[2], y[1]))][:-1]
+            k = (tuple(x[0] for x in s), "".join(str(x[3]) for x in s).rstrip("0"), tuple(tempi), s[0][2], cat, tipo)
+            n = self.corse.get(k, (0, ""))
+            self.corse[k] = (n[0] | g, n[1] or ("" if trenord else num))
+            for x in s:
+                self.passaggi[x[0]] += bin(g).count("1") * (tipo != 3)
+        print(f"{'Trenord' if trenord else 'Trenitalia'}: {len(self.corse) - prima} corse, {len(self.staz)} stazioni in tutto")
+        return len(self.corse) - prima
+
+
+def prepara(files, f_metro, oggi, comuni):
+    """files: [(file, e' Trenord)]"""
+    q = Rete()
+    for f, tn in files:
+        q.aggiungi(f, oggi, tn)
     staz, archi, linee = {}, defaultdict(dict), {}
     if f_metro:
         try:
             staz, archi, linee = metro(zipfile.ZipFile(f_metro))
         except Exception as x:
             print(f"::warning::Metropolitana non letta: {type(x).__name__}: {x}")
-    usate = {q[1] for s in v.values() for q in s if q[1] in ff}
-    vicina = lambda s: any(dist(ff[s][1:], q[1:]) < .5 for q in staz.values())
-    porte = sorted((s for s in usate if ff[s][0].lower().startswith("milano ") or vicina(s)), key=lambda s: ff[s][0])
-    np = {s: i for i, s in enumerate(porte)}
-    # mete: stazioni della metro, piu' quelle dei treni in citta' che non ne hanno una vicina
-    mete = [[titolo(n), *staz[n]] for n in sorted(staz)]
-    chiavi = sorted(staz)
-    extra = [s for s in porte if not vicina(s)]
-    mete += [[ff[s][0], "treno", *ff[s][1:]] for s in extra]
-    pm = []
-    for s in porte:
-        e = percorsi(ff[s][1:], staz, archi, linee)
-        riga = [list(e[n]) if n in e else None for n in chiavi]
-        for x in extra:
-            km = dist(ff[s][1:], ff[x][1:])
-            riga.append([0, ""] if x == s else [a_piedi(km), ""] if km < 1.2 else None)
-        pm.append(riga)
-    prov = lambda p: min(comuni, key=lambda c: dist(p, (c[2], c[3])))[1] if comuni else ""
-    dati = defaultdict(lambda: {"a": {}, "r": {}, "km": {}})
-    for c, s in v.items():
-        linea, serv = info[c]
-        linea = "BUS" if "bus" in linea.lower() else linea.replace(" ", "")
-        g = att.get(serv, 0)
-        if not g:
-            continue
-        s = [x for x in s if x[1] in ff and x[2] is not None]
-        km = [0]
-        for x, y in zip(s, s[1:]):
-            km.append(km[-1] + dist(ff[x[1]][1:], ff[y[1]][1:]) * 1.02)
-        for i, x in enumerate(s):
-            if ff[x[1]][0].lower().startswith("milano "):
-                continue
-            d = dati[x[1]]
-            dopo = [(j, y) for j, y in enumerate(s) if j > i and y[1] in np]
-            prima = [(j, y) for j, y in enumerate(s) if j < i and y[1] in np]
-            for j, y in dopo + prima:
-                k = np[y[1]]
-                d["km"][k] = min(d["km"].get(k, 9e9), round(abs(km[j] - km[i]), 1))
-            if dopo:
-                k = (x[3], linea, tuple((np[y[1]], y[2]) for _, y in dopo))
-                d["a"][k] = d["a"].get(k, 0) | g
-            if prima:
-                k = (x[2], linea, tuple((np[y[1]], y[3]) for _, y in prima))
-                d["r"][k] = d["r"].get(k, 0) | g
-    file, elenco = {}, []
-    for s, d in sorted(dati.items(), key=lambda x: ff[x[0]][0]):
-        if d["a"] and d["r"]:
-            file[s] = {v_: [[*k, g] for k, g in sorted(d[v_].items())] for v_ in "ar"} | {"km": d["km"]}
-            elenco.append([s, *ff[s], int(prov(ff[s][1:]) in ("MI", "MB"))])
-    return {"da": oggi.isoformat(), "giorni": GIORNI, "tariffe": TARIFFE, "tariffe_del": TARIFFE_DEL, "metro": METRO, "metro4": METRO4, "staz": elenco,
-            "mete": mete, "porte": [ff[s][0] for s in porte], "pm": pm}, file
+    ordine = sorted(range(len(q.staz)), key=lambda i: q.staz[i][0])
+    nuovo = {i: n for n, i in enumerate(ordine)}
+    ss = [q.staz[i] for i in ordine]
+    metri = sorted(staz)
+    porte = [i for i, s in enumerate(ss) if any(dist(s[1:], staz[n][1:]) < 1.2 for n in metri)]
+    # a piedi fra stazioni vicine, in metropolitana fra le stazioni di Milano
+    piedi = {(nuovo[i], nuovo[j]): (a_piedi(d) + 2, "") for i, s in enumerate(q.staz) for d, j in q.vicine(s[1:], .7) if i != j}
+    pm = {}
+    for i in porte:
+        e = percorsi(ss[i][1:], staz, archi, linee)
+        pm[i] = [list(e[n]) if n in e else None for n in metri]
+        for j in porte:
+            for n in metri:
+                if i != j and n in e and (d := dist(staz[n][1:], ss[j][1:])) < .5:
+                    m = (e[n][0] + a_piedi(d) + 2, e[n][1])
+                    if m[1] and m[0] < piedi.get((i, j), (999,))[0]:
+                        piedi[i, j] = m
+    prov = lambda p: min(comuni, key=lambda c: (p[0] - c[2]) ** 2 + ((p[1] - c[3]) * .7) ** 2)[1] if comuni else ""
+    pat, prof, cat, cor = {}, {}, {}, []
+    n = lambda d, k: d.setdefault(k, len(d))
+    for (st, fl, tempi, dep, c, tipo), (g, num) in sorted(q.corse.items(), key=lambda x: x[0][3]):
+        cor.append([n(pat, (tuple(nuovo[i] for i in st), fl)), n(prof, tempi), dep, n(cat, (c, tipo)), num, g])
+    peso = [q.passaggi[i] for i in ordine]
+    citta = []
+    for c in CITTA:
+        v = [i for i, s in enumerate(ss) if s[0].startswith(c + " ") and peso[i]]
+        if len(v) > 1:
+            citta.append([c, max(v, key=lambda i: (bool(re.search("Centrale|Termini|Maria Novella|Porta Nuova", ss[i][0])), peso[i])), v])
+    indice = {"da": oggi.isoformat(), "giorni": GIORNI, "tariffe": TARIFFE, "media": MEDIA, "metro": METRO, "metro4": METRO4,
+              "staz": [[*s, round(p / GIORNI), int(prov(s[1:]) in ("MI", "MB"))] for s, p in zip(ss, peso)], "citta": citta,
+              "mete": [[titolo(x), *staz[x]] for x in metri], "pm": pm}
+    return indice, {"pat": [[list(a), b] if b else [list(a)] for a, b in pat], "prof": [list(x) for x in prof], "cat": [list(x) for x in cat], "cor": cor,
+                    "piedi": [[a, b, *m] for (a, b), m in sorted(piedi.items())]}
 
 
-def main(out, dal_sito, comuni=(), scarica=scarica, oggi=None, minimo=100):
-    errore, tutto = "", None
-    try:
-        t = scarica(TRENORD)
+def main(out, dal_sito, comuni=(), scarica=scarica, oggi=None, minimo=1000):
+    oggi = oggi or date.today()
+    guai, tutto, file = [], None, {}
+    for nome, u in (("Trenitalia", TRENITALIA), ("Trenord", TRENORD), ("metropolitana", MILANO)):
         try:
-            m = scarica(MILANO)
+            file[nome] = scarica(u)
         except Exception as x:
-            print(f"::warning::Metropolitana non aggiornata: {x}")
-            m = None
-        i, f = prepara(t, m, oggi or date.today(), comuni)
-        if len(f) < minimo:
-            raise ValueError(f"solo {len(f)} stazioni")
-        tutto = {"i": i, "f": f}
-        if not m:
-            errore = "metropolitana non aggiornata"
+            guai.append(nome)
+            print(f"::warning::{nome}: orari non aggiornati: {type(x).__name__}: {x}"[:300])
+    try:
+        i, r = prepara([(file[n], n == "Trenord") for n in ("Trenitalia", "Trenord") if n in file], file.get("metropolitana"), oggi, comuni)
+        if len(r["cor"]) < minimo:
+            raise ValueError(f"solo {len(r['cor'])} corse")
+        tutto = {"i": i, "r": r}
     except Exception as x:
-        errore = f"{type(x).__name__}: {x}"[:160]
-        print(f"::warning::Treni non aggiornati: {errore}")
-    if errore:                               # meglio i dati di prima, se ci sono
+        guai.append(f"{type(x).__name__}: {x}"[:160])
+        print(f"::warning::Treni non aggiornati: {guai[-1]}")
+    if guai:                               # meglio i dati completi di prima, finche' coprono ancora una settimana
         try:
-            b = dal_sito("tm_tutto.json.gz")
-            tutto = json.loads(gzip.decompress(b)) if b else tutto
+            b = dal_sito("tm_italia.json.gz")
+            v = json.loads(gzip.decompress(b)) if b else None
+            if v and (not tutto or date.fromisoformat(v["i"]["da"]) + timedelta(GIORNI - 8) >= oggi and len(v["r"]["cor"]) > len(tutto["r"]["cor"])):
+                tutto = v
         except Exception as x:
             print(f"Treni gia' pubblicati non riletti: {x}")
     testo = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+    i, r = (tutto["i"], tutto["r"]) if tutto else ({"staz": [], "mete": []}, {"cor": []})
     if tutto:
-        for s, x in tutto["f"].items():
-            (out / f"tr_{s}.json").write_text(testo(x), "utf-8")
-        (out / "tm_tutto.json.gz").write_bytes(gzip.compress(testo(tutto).encode(), 9))
-    i = tutto["i"] if tutto else {"staz": [], "mete": []}
-    (out / "tm_indice.json").write_text(testo({**i, "errore": errore}), "utf-8")
-    print(f"Treni: {len(i['staz'])} stazioni verso Milano, {len(i['mete'])} mete, {len(i.get('porte', []))} stazioni di arrivo")
+        (out / "tm_rete.json").write_text(testo(r), "utf-8")
+        (out / "tm_italia.json.gz").write_bytes(gzip.compress(testo(tutto).encode(), 9))
+    (out / "tm_indice.json").write_text(testo({**i, "corse": len(r["cor"]), "errore": ", ".join(guai)}), "utf-8")
+    print(f"Treni: {len(i['staz'])} stazioni, {len(r['cor'])} corse, {len(i['mete'])} fermate della metropolitana di Milano")
