@@ -328,7 +328,8 @@ def prepara(files, f_metro, oggi, comuni):
     for c in CITTA:
         v = [i for i, s in enumerate(ss) if s[0].startswith(c + " ") and peso[i]]
         if len(v) > 1:
-            citta.append([c, max(v, key=lambda i: (bool(re.search("Centrale|Termini|Maria Novella|Porta Nuova", ss[i][0])), peso[i])), v])
+            m = max(v, key=lambda i: (bool(re.search("Centrale|Termini|Maria Novella|Porta Nuova", ss[i][0])), peso[i]))
+            citta.append([c, m, [i for i in v if dist(ss[i][1:], ss[m][1:]) < 5]])       # solo le stazioni in citta', non quelle di periferia
     reg = tariffari()[1]
     indice = {"da": oggi.isoformat(), "giorni": GIORNI, "tariffe": tariffari()[0], "tariffe_del": TARIFFARI_DEL, "metro": METRO, "metro4": METRO4,
               "staz": [[*s, round(p / GIORNI), int(v in ("MI", "MB")), reg.get(v, 2)] for s, p, v in zip(ss, peso, (prov(s[1:]) for s in ss))], "citta": citta,

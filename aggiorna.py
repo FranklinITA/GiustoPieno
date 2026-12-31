@@ -152,7 +152,7 @@ def aggiungi(storico, giorno, medie):
     return {g: s[g] for g in sorted(s)[-GIORNI_STORICO:]}
 
 
-def main(cartella=None, minimo=5000, prendi=scarica, ev=None, tr=None):
+def main(cartella=None, minimo=5000, prendi=scarica, ev=None, tr=None, tc=None):
     ana, pre = (testo(f, cartella) for f in FILES)
     estr, prezzi = leggi_prezzi(pre)
     oggi = estr.date()
@@ -222,6 +222,11 @@ def main(cartella=None, minimo=5000, prendi=scarica, ev=None, tr=None):
         treni.main(OUT, dal_sito, json.loads((OUT / "indice.json").read_text("utf-8"))["comuni"], **(tr or {}))
     except Exception as x:
         print(f"::warning::Treni saltati: {x}")
+    try:
+        import telecamere
+        telecamere.main(OUT, dal_sito, **(tc or {}))
+    except Exception as x:
+        print(f"::warning::Telecamere saltate: {x}")
 
 
 if __name__ == "__main__":
