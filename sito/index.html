@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pieno Giusto</title>
+<meta name="claude:search" content="App web in italiano per trovare il distributore di carburante più conveniente vicino a te. Si sceglie il carburante e si tocca un pulsante; la pagina calcola la spesa totale contando anche la strada. Aspetto minimale da app, bianco e nero con blu acceso, mappa a cerchi e scheda del risultato. Simile a un comparatore di prezzi benzina.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icona.svg">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0e);--ink:light-dark(#111114,#f5f5f7);--soft:light-dark(#62626b,#a3a3ad);--fill:light-dark(#f1f1f4,#1d1d21);--ring:light-dark(#dcdce3,#303037);--hot:light-dark(#2450f5,#8ba4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08}
+button,input,select{font:inherit;font-size:16px;color:inherit}button,summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.demo{background:var(--fill);color:var(--soft);font-size:14px;text-align:center;padding:8px 16px}
+.app{max-width:1080px;margin:auto;padding:20px 20px 40px;display:grid;gap:24px}
+.logo{font-weight:800;color:var(--hot);margin-bottom:22px}
+h1{font-size:clamp(36px,9.5vw,48px);margin-bottom:22px;text-wrap:balance}
+form{display:grid;gap:12px}fieldset{border:0;padding:0;margin:0 0 6px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fu{display:flex;flex-wrap:wrap;gap:8px}.fu label{position:relative}.fu input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.fu span{display:grid;place-items:center;min-height:46px;padding:0 18px;border-radius:99px;background:var(--fill);font-weight:600}
+.fu input:checked+span{background:var(--ink);color:var(--bg)}.fu input:focus-visible+span{outline:3px solid var(--hot);outline-offset:2px}
+#gps{border:0;border-radius:20px;min-height:62px;background:#2450f5;color:#fff;font-size:18px;font-weight:600;display:flex;justify-content:center;align-items:center;gap:10px}
+#gps:active{transform:scale(.985)}
+.ci{display:flex;background:var(--fill);border-radius:20px;padding:5px}.ci input{flex:1;border:0;background:none;padding:0 15px;min-height:48px;border-radius:16px}
+.ci button{border:0;border-radius:16px;padding:0 18px;background:var(--bg);font-weight:600;min-height:48px}
+summary{list-style:none;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--soft);padding:0 4px}summary::-webkit-details-marker{display:none}
+summary b{color:var(--hot);font-weight:600}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:6px 0}.g label{font-size:14px;color:var(--soft);display:block;margin-bottom:4px}
+.g input,.g select{width:100%;min-height:50px;border:0;border-radius:16px;background:var(--fill);padding:0 14px}.g option{background:var(--bg)}
+#msg{color:var(--soft);margin-bottom:12px}
+#rad{display:block;width:100%;height:auto;background:var(--fill);border-radius:28px 28px 0 0}
+.card{background:#2450f5;color:#fff;border-radius:0 0 28px 28px;padding:22px}
+.card .r{display:flex;justify-content:space-between;align-items:end;gap:14px}.card h2{font-size:26px}
+#bp{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}#bf{font-size:14px;text-align:right;margin-top:4px}
+#bi{margin-top:12px}#br{font-size:22px;font-weight:800;margin-top:16px}
+#bg{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:18px;background:#fff;color:#111114;font-weight:600;font-size:18px;text-decoration:none;margin-top:18px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px}.hd h2{font-size:22px}.hd select{border:0;background:var(--fill);border-radius:99px;min-height:44px;padding:0 14px}.hd option{background:var(--bg)}
+ol{list-style:none;margin:8px 0 0;padding:0}li+li{border-top:1px solid var(--ring)}
+li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:15px 4px;color:inherit;text-decoration:none}li h3{font-size:18px}li p{color:var(--soft);font-size:15px;margin-top:3px}li .n{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}li .old{color:var(--hot)}
+footer{max-width:1080px;margin:auto;padding:0 20px 36px;color:var(--soft);font-size:14px}footer p{max-width:75ch;margin-bottom:6px}footer a{color:inherit}
+@media(min-width:860px){.app{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;padding-top:44px}.sx{position:sticky;top:44px;align-self:start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<p class="demo" id="demo" hidden>Anteprima con prezzi inventati. Prova Milano, Torino o Roma.</p>
+<main class="app">
+<div class="sx"><p class="logo">Pieno Giusto</p><h1>Dove conviene fare il pieno?</h1>
+<form id="f">
+<fieldset><legend class="vh">Carburante</legend><div class="fu" id="fu"></div></fieldset>
+<button type="button" id="gps"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M18 2 11.500 18 9 11 2 8.500z" fill="currentColor"/></svg>Trova vicino a me</button>
+<div class="ci"><label for="com" class="vh">Comune</label><input id="com" list="lc" autocomplete="off" placeholder="Oppure scrivi un comune"><button id="vai">Cerca</button></div><datalist id="lc"></datalist>
+<details><summary><span id="sm"></span><b>Modifica</b></summary><div class="g">
+<div><label for="lit" id="ll">Litri</label><input id="lit" type="number" inputmode="decimal" min="1" max="200" value="40"></div>
+<div><label for="rag">Distanza massima</label><select id="rag"><option value="3">3 km</option><option value="5">5 km</option><option value="10" selected>10 km</option><option value="20">20 km</option></select></div>
+<div><label for="mod">Servizio</label><select id="mod"><option value="">Tutti</option><option value="1">Solo self</option><option value="0">Solo servito</option></select></div>
+<div><label for="con" id="cl">Consumo</label><input id="con" type="number" inputmode="decimal" min="1" max="30" step="0.1" value="6.5"></div>
+</div></details></form></div>
+<div class="dx"><p id="msg" role="status"></p>
+<section id="best" hidden><svg id="rad" viewBox="0 0 360 230" role="img" aria-label="Posizione dei distributori intorno a te"></svg>
+<div class="card"><div class="r"><h2 id="bn"></h2><div><p id="bp"></p><p id="bf"></p></div></div><p id="bi"></p><p id="br"></p><p id="bc"></p><a id="bg" target="_blank" rel="noopener">Portami lì</a></div></section>
+<section id="lst" hidden><div class="hd"><h2>Alternative</h2><select id="ord" aria-label="Ordina per"><option value="t">Convenienza</option><option value="p">Prezzo</option><option value="d">Distanza</option></select></div><ol id="ol"></ol></section></div>
+</main>
+<footer><p id="fd"></p><p>Fonte: <a href="https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti">Ministero delle Imprese e del Made in Italy</a>, licenza <a href="https://www.dati.gov.it/iodl/2.0/">IODL 2.0</a>. I prezzi li comunicano i gestori e possono essere cambiati: controlla sempre il cartello.</p><p>Le distanze sono stime. La tua posizione resta sul tuo dispositivo e non viene salvata.</p></footer>
+<script>/*DEMO*/</script>
+<script>
+{
+const CELLA=.5, $=i=>document.getElementById(i), kg=()=>car()==='metano';
+const FU={benzina:['Benzina',6.5],gasolio:['Diesel',5.5],gpl:['GPL',8.5],metano:['Metano',4.5],hvo:['HVO',5.5]};
+$('fu').innerHTML=Object.entries(FU).map(([k,v],i)=>`<label><input type="radio" name="c" id="c-${k}" value="${k}" ${i?'':'checked'}><span>${v[0]}</span></label>`).join('');
+const car=()=>document.querySelector('[name=c]:checked').value;
+const eur=x=>x.toLocaleString('it-IT',{style:'currency',currency:'EUR'}), pr=x=>x.toLocaleString('it-IT',{minimumFractionDigits:3,maximumFractionDigits:3}), km=x=>x.toLocaleString('it-IT',{maximumFractionDigits:1,minimumFractionDigits:1});
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
+const tit=s=>s.toLowerCase().replace(/(^|[\s'(.\-\/])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+const say=t=>$('msg').textContent=t;
+const cache={};
+const carica=n=>cache[n]??=(window.DEMO?Promise.resolve(DEMO[n]):fetch(`dati/${n}.json`,{cache:n==='indice'?'no-cache':'default'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})).catch(e=>{delete cache[n];throw e});
+let pos=null, giro=0;
+const salva=()=>{try{localStorage.pieno=JSON.stringify({c:car(),lit:$('lit').value,con:$('con').value,rag:$('rag').value,mod:$('mod').value,com:$('com').value})}catch{}};
+const etich=()=>{const k=kg();$('ll').textContent=k?'Chili':'Litri';$('sm').textContent=`${$('lit').value} ${k?'kg':'litri'}, entro ${$('rag').value} km`;$('cl').textContent=`Consumo (${k?'kg':'l'}/100 km)`};
+try{const s=JSON.parse(localStorage.pieno||'{}');if(FU[s.c])$('c-'+s.c).checked=true;for(const k of['lit','con','rag','mod','com'])if(s[k]!=null)$(k).value=s[k]}catch{}
+etich();
+const dist=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const mappa=s=>`https://www.google.com/maps/dir/?api=1&destination=${s.la},${s.lo}`;
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+function radar(ris,b){const cx=180,cy=115,mx=Math.max(...ris.map(x=>x.d/1.3),.5),K=Math.cos(pos.la*Math.PI/180);
+  const q=ris.map(x=>({x:cx+(x.lo-pos.lo)*111*K/mx*140,y:cy-(x.la-pos.la)*111/mx*88,s:x})).sort((a,c)=>(c.s===b)-(a.s===b)||a.s.t-c.s.t), box=[[cx-24,cy-14,cx+24,cy+14]];let o='';
+  for(const m of[1,.66,.33])o+=`<ellipse cx="${cx}" cy="${cy}" rx="${152*m}" ry="${100*m}" fill="none" stroke="var(--ring)" stroke-width="1.500"/>`;
+  let h='';for(const i of q){const B=i.s===b,w=B?29:23,t=B?14:11,X=Math.min(360-w-4,Math.max(w+4,i.x)),Y=Math.min(230-t-4,Math.max(t+4,i.y)),c=[X-w,Y-t,X+w,Y+t];
+    if(!B&&box.some(z=>c[0]<z[2]+2&&c[2]>z[0]-2&&c[1]<z[3]+2&&c[3]>z[1]-2)){o+=`<circle cx="${i.x}" cy="${i.y}" r="4" fill="var(--soft)"/>`;continue}
+    box.push(c);h=`<rect x="${X-w}" y="${Y-t}" width="${2*w}" height="${2*t}" rx="${t}" fill="${B?'#2450f5':'var(--bg)'}"/><text x="${X}" y="${Y+(B?5.5:4.5)}" text-anchor="middle" font-size="${B?16:13}" font-weight="${B?800:600}" fill="${B?'#fff':'var(--ink)'}">${pr(i.s.p)}</text>`+h}
+  $('rad').innerHTML=o+h+`<circle cx="${cx}" cy="${cy}" r="13" fill="var(--ink)" opacity=".15"/><circle cx="${cx}" cy="${cy}" r="6" fill="var(--ink)"/>`}
+let tocco=false;
+async function cerca(){
+  if(!pos)return; const io=++giro, f=car(), L=+$('lit').value, C=+$('con').value, R=+$('rag').value, M=$('mod').value;
+  $('best').hidden=$('lst').hidden=true;
+  if(!(L>0&&L<=200)||!(C>0&&C<=30)){say('Controlla quantità e consumo: servono numeri maggiori di zero.');return}
+  say('Cerco i distributori…');
+  let idx,tutti; try{idx=await carica('indice');
+    const da=R/111, dl=R/(111*Math.cos(pos.la*Math.PI/180)), nomi=[];
+    for(let a=Math.floor((pos.la-da)/CELLA);a<=Math.floor((pos.la+da)/CELLA);a++)for(let b=Math.floor((pos.lo-dl)/CELLA);b<=Math.floor((pos.lo+dl)/CELLA);b++)if(idx.celle.includes(a+'_'+b))nomi.push(a+'_'+b);
+    tutti=(await Promise.all(nomi.map(carica))).flat()}catch{if(io===giro)say('Non riesco a caricare i prezzi. Riprova tra poco.');return}
+  if(io!==giro)return;
+  const oggi=Date.now(), ris=[];
+  for(const [nome,ban,ind,com,prov,la,lo,aut,pp] of tutti){
+    const d=dist(pos.la,pos.lo,la,lo); if(d>R)continue;
+    const q=pp.filter(x=>x[0]===f&&(M===''||x[2]===+M)).sort((a,b)=>a[1]-b[1])[0]; if(!q)continue;
+    const p=q[1], via=d*1.3; ris.push({nome,ban,ind,com,prov,la,lo,aut,p,self:q[2],g:Math.floor((oggi-new Date(q[3]+'T12:00'))/864e5),d:via,t:p*L+2*via*C/100*p})}
+  if(!ris.length){say(`Nessun distributore con ${FU[f][0]} entro ${R} km. Prova ad allargare la distanza.`);return}
+  const o=$('ord').value, fuori=ris.filter(x=>!x.aut), b=(fuori.length?fuori:ris).reduce((a,x)=>x.t<a.t?x:a), media=ris.reduce((a,x)=>a+x.t,0)/ris.length, u=kg()?'kg':'litri';
+  say(`${ris.length===1?'Trovato 1 distributore':`Trovati ${ris.length} distributori`} vicino a ${pos.n}.`);
+  const nm=s=>s.ban&&!/pompe bianche/i.test(s.ban)?s.ban:tit(s.nome), dove=s=>`${tit(s.ind)}, ${tit(s.com)} (${s.prov})`;
+  const nota=s=>[s.self?'self':'servito',s.aut&&'in autostrada: verifica di poterci arrivare'].filter(Boolean).join(', ');
+  $('bf').textContent=`€/${kg()?'kg':'l'} ${b.self?'self':'servito'}`;$('bp').textContent=pr(b.p);
+  $('bn').textContent=nm(b);$('bi').textContent=`${dove(b)}, a circa ${km(b.d)} km${b.aut?'. In autostrada: verifica di poterci arrivare':''}${b.g>8?`. Prezzo comunicato ${b.g} giorni fa`:''}`;
+  const r=media-b.t;$('br').textContent=ris.length>1&&r>=.01?`Risparmi ${eur(r)} sulla media`:'';$('bc').textContent=`Spesa ${eur(b.t)} per ${L.toLocaleString('it-IT')} ${u}, viaggio compreso`;radar(ris,b);
+  $('bg').href=mappa(b);$('best').hidden=false;
+  const alt=ris.filter(x=>x!==b).sort((a,c)=>a[o]-c[o]).slice(0,20);
+  $('ol').replaceChildren(...alt.map(s=>{const li=el('li'),x=el('div'),a=el('a');a.href=mappa(s);a.target='_blank';a.rel='noopener';
+    x.append(el('h3',nm(s)),el('p',`${tit(s.ind)}, ${km(s.d)} km, ${nota(s)}`),el('p',`Spesa totale ${eur(s.t)}`));if(s.g>8)x.append(el('p',`Prezzo comunicato ${s.g} giorni fa`,'old'));a.append(x,el('span',pr(s.p),'n'));li.append(a);return li}));
+  $('lst').hidden=!alt.length;if(tocco&&innerWidth<860)$('msg').scrollIntoView({behavior:'smooth'});tocco=false;
+}
+$('gps').onclick=()=>{tocco=true;if(!navigator.geolocation||window.DEMO){say(window.DEMO?'Nell’anteprima il GPS è spento: scrivi Milano, Torino o Roma.':'Questo browser non dà la posizione: scrivi il comune.');return}
+  say('Cerco la tua posizione…');navigator.geolocation.getCurrentPosition(p=>{pos={la:p.coords.latitude,lo:p.coords.longitude,n:'te'};cerca()},e=>say(e.code===1?'Posizione non autorizzata: scrivi il comune.':'Posizione non trovata: scrivi il comune.'),{enableHighAccuracy:true,timeout:12000,maximumAge:60000})};
+async function comune(){const q=norm($('com').value);if(!q){say('Scrivi il nome di un comune.');return}
+  let i;try{i=await carica('indice')}catch{say('Non riesco a caricare i prezzi. Riprova tra poco.');return}
+  const c=i.comuni.find(x=>norm(x[0]+' '+x[1])===q)||i.comuni.find(x=>norm(x[0])===q)||i.comuni.find(x=>norm(x[0]).startsWith(q));
+  if(!c){pos=null;giro++;$('best').hidden=$('lst').hidden=true;say('Comune non trovato, o senza distributori. Prova con uno vicino.');return}
+  pos={la:c[2],lo:c[3],n:`${tit(c[0])} (${c[1]})`};salva();cerca()}
+$('f').onsubmit=e=>{e.preventDefault();tocco=true;$('com').blur();comune()};
+$('f').addEventListener('change',e=>{if(e.target.name==='c'){$('con').value=FU[car()][1];}etich();salva();if(e.target.id!=='com')cerca()});
+$('ord').onchange=cerca;
+carica('indice').then(i=>{$('fd').textContent=window.DEMO?'Dati di esempio.':`${i.n.toLocaleString('it-IT')} distributori, prezzi estratti il ${i.data.split('-').reverse().join('/')}.`;
+  $('lc').append(...i.comuni.map(c=>{const o=el('option');o.value=`${tit(c[0])} (${c[1]})`;return o}));if(window.DEMO){$('demo').hidden=false;if(!$('com').value)$('com').value='Milano (MI)';comune()}}).catch(()=>say('Non riesco a caricare i prezzi. Riprova tra poco.'));
+}
+</script>
+</body></html>
