@@ -152,7 +152,7 @@ def aggiungi(storico, giorno, medie):
     return {g: s[g] for g in sorted(s)[-GIORNI_STORICO:]}
 
 
-def main(cartella=None, minimo=5000, prendi=scarica):
+def main(cartella=None, minimo=5000, prendi=scarica, ev=None):
     ana, pre = (testo(f, cartella) for f in FILES)
     estr, prezzi = leggi_prezzi(pre)
     oggi = estr.date()
@@ -212,6 +212,11 @@ def main(cartella=None, minimo=5000, prendi=scarica):
         "comuni": sorted([c, p, round(statistics.median(x[0] for x in v), 4), round(statistics.median(x[1] for x in v), 4)]
                          for (c, p), v in comuni.items())})
     print(f"{n} distributori, {len(comuni)} comuni, dati del {estr:%d/%m/%Y}")
+    try:
+        import colonnine
+        colonnine.main(OUT, dal_sito, **(ev or {}))
+    except Exception as x:                 # le colonnine non devono mai bloccare i carburanti
+        print(f"::warning::Colonnine saltate: {x}")
 
 
 if __name__ == "__main__":
