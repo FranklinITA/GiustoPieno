@@ -207,6 +207,16 @@ def main(cartella=None, minimo=5000, prendi=scarica, ev=None, tr=None, tc=None, 
     scrivi("storico.json", storico)
     for z in medie:                        # un file piccolo per provincia, letto dalla pagina
         scrivi(f"zona_{re.sub('[^A-Z]', '', z)}.json", [[g, m[z]] for g, m in storico.items() if z in m])
+    quanti, punti = defaultdict(lambda: defaultdict(int)), defaultdict(list)
+    for i, z in dove.items():
+        for f in {k[0] for k in prezzi[i]} if i in prezzi else ():
+            quanti[z][f] += 1
+    for (c, z), v in comuni.items():
+        punti[z] += v
+    # classifica delle province: [sigla, lat, lon, {carburante: [prezzo medio, distributori]}]
+    scrivi("province.json", {"data": estr.strftime("%Y-%m-%d"), "p": [
+        [z, round(statistics.median(x[0] for x in punti[z]), 3), round(statistics.median(x[1] for x in punti[z]), 3), {f: [m, quanti[z][f]] for f, m in medie[z].items()}]
+        for z in sorted(medie) if z != "IT" and punti.get(z)]})
     scrivi("indice.json", {
         "data": estr.strftime("%Y-%m-%d"), "n": n, "medie": medie["IT"], "celle": sorted(celle),
         "comuni": sorted([c, p, round(statistics.median(x[0] for x in v), 4), round(statistics.median(x[1] for x in v), 4)]

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GiustoPieno Airport</title>
+<meta name="description" content="Devi andare a prendere qualcuno in aeroporto? Scopri a che ora uscire di casa.">
+<link rel="icon" href="icona.svg" type="image/svg+xml"><link rel="icon" href="icona-180.png?v=2" type="image/png" sizes="180x180"><link rel="manifest" href="manifest.json?v=2"><link rel="apple-touch-icon" sizes="180x180" href="icona-180.png?v=2"><meta name="apple-mobile-web-app-title" content="GiustoPieno"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#101013" media="(prefers-color-scheme:dark)">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101013);--ink:light-dark(#111114,#f5f5f7);--soft:light-dark(#5c5c66,#a8a8b3);--fill:light-dark(#f1f1f5,#212127);--ring:light-dark(#dedee6,#35353d);--hot:light-dark(#2450f5,#8ba4ff);--tint:light-dark(#e8edff,#1c2547)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.1}h1{font-size:30px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+main{max-width:520px;margin:auto;padding:26px 18px 50px;display:grid;gap:20px}
+form{display:grid;gap:18px}label,.q{display:block;font-weight:600;margin-bottom:7px}
+select,.ci,#ora{width:100%;border:0;border-radius:16px;background:var(--fill);min-height:54px;padding:0 14px}#ora{font-size:24px;font-weight:800}option{background:var(--bg)}
+.ci{display:flex;padding:5px}.ci input{flex:1;border:0;background:none;padding:0 10px;border-radius:12px}.ci button{border:0;border-radius:12px;background:var(--bg);color:var(--hot);font-weight:600;padding:0 16px}
+.tre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tre button{border:0;border-radius:16px;background:var(--fill);min-height:60px;font-weight:600;padding:4px}.tre small{display:block;font-weight:400;font-size:13px}.tre [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.big{border:0;border-radius:18px;min-height:58px;background:#2450f5;color:#fff;font-size:18px;font-weight:600;width:100%;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.s,#msg{color:var(--soft);font-size:15px}#msg:empty{display:none}
+.card{scroll-margin-top:76px;background:#2450f5;color:#fff;border-radius:24px;padding:22px 20px;display:grid;gap:6px}#parti{font-size:clamp(72px,24vw,112px);font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}#conto{font-size:21px;font-weight:600}
+.card .big{background:#fff;color:#111114;margin-top:14px}.due{display:grid;grid-template-columns:1fr 1fr;gap:8px}.due>*{border:0;min-height:50px;border-radius:14px;background:#ffffff26;color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+#passi{list-style:none;margin:0;padding:0;display:grid;font-variant-numeric:tabular-nums}#passi li{display:flex;gap:16px;padding:12px 0;border-top:1px solid var(--ring)}#passi b{font-weight:800;width:52px;flex:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;height:64px;padding:0 14px;background:var(--bg);border-bottom:1px solid var(--ring)}.bar .mar{display:flex;align-items:center;gap:7px;font-weight:800;font-size:17px;letter-spacing:-.02em;color:inherit;text-decoration:none;min-height:44px}.bar .mar img{width:28px;height:28px;border-radius:8px;flex:none}.bar nav{display:flex;background:var(--fill);border-radius:99px;padding:3px;flex:none}.bar nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:99px;color:var(--soft);font-weight:600;font-size:15px;text-decoration:none}.bar nav [aria-current]{background:#2450f5;color:#fff}@media(max-width:479px){.bar .mar span{display:none}}@media(max-width:359px){.bar nav a{padding:0 8px;font-size:14px}}@media(min-width:900px){.bar{padding:0 26px;position:sticky;top:0;z-index:1200}.bar .mar{font-size:21px}.bar nav a{padding:0 22px;font-size:16px}}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pc select{width:100%;min-height:52px;border:0;border-radius:16px;background:var(--fill);color:inherit;padding:0 12px;font-weight:600;text-overflow:ellipsis}.pc select:disabled{opacity:.55}#gps{width:100%;border:0;border-radius:16px;min-height:48px;margin-top:8px;background:var(--tint,var(--fill));color:var(--hot);font-weight:600}</style>
+</head>
+<body>
+<header class="bar"><a class="mar" href="./" aria-label="GiustoPieno, pagina iniziale"><img src="icona.svg" alt=""><span>GiustoPieno</span></a><nav aria-label="Servizi GiustoPieno"><a href="./">Auto</a><a href="truck.html">Truck</a><a href="airport.html" aria-current="page">Airport</a><a href="treno.html">Treno</a></nav></header>
+<main>
+<h1>A che ora parto per l’aeroporto?</h1>
+<form id="f">
+<div><label for="ae">Aeroporto</label><select id="ae"></select></div>
+<div><label for="ora">Il volo atterra alle</label><input id="ora" type="time" required></div>
+<div><p class="q">Parto da</p><input id="da" type="hidden"><button type="button" id="gps">Usa la mia posizione</button></div>
+<div><p class="q" id="uq">Chi arriva ha</p><div class="tre" id="us" role="group" aria-labelledby="uq"><button type="button" data-u="15">Solo zaino<small>esce in 15 min</small></button><button type="button" data-u="30">Valigia<small>esce in 30 min</small></button><button type="button" data-u="45">Extra Europa<small>esce in 45 min</small></button></div></div>
+<button class="big">Dimmi quando partire</button>
+</form>
+<p id="msg" role="status"></p>
+<section class="card" id="ris" hidden><h2 id="tit">Parti alle</h2><p id="parti"></p><p id="conto"></p><p id="strada"></p><p id="costo"></p>
+<a class="big" id="nav" target="_blank" rel="noopener">Portami lì</a><div class="due"><button type="button" id="cal">Mettimi la sveglia</button><a id="volo" target="_blank" rel="noopener">Controlla il volo</a></div>
+<p style="margin-top:12px">Il volo è in ritardo?</p><div class="due"><button type="button" data-r="15">+15 min</button><button type="button" data-r="30">+30 min</button></div></section>
+<div id="dvb" hidden></div>
+<section id="det" hidden><ol id="passi"></ol><p class="s" id="nota"></p></section>
+</main>
+<script src="pedaggi.js"></script><script src="comuni.js"></script><script src="auto.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),AE=[['Milano Malpensa T1',45.6278,8.7112],['Milano Malpensa T2',45.649,8.7196],['Milano Linate',45.461,9.279],['Bergamo Orio al Serio',45.665,9.699],['Torino Caselle',45.1916,7.6426],['Alghero',40.631,8.295],['Ancona',43.608,13.356],['Bari',41.134,16.764],['Bologna',44.53,11.293],['Brindisi',40.658,17.939],['Cagliari',39.254,9.06],['Catania',37.47,15.065],['Comiso',36.996,14.609],['Firenze',43.802,11.201],['Genova',44.415,8.841],['Lamezia Terme',38.908,16.244],['Napoli',40.885,14.282],['Olbia',40.901,9.515],['Palermo',38.187,13.109],['Perugia',43.097,12.504],['Pescara',42.437,14.185],['Pisa',43.699,10.4],['Reggio Calabria',38.075,15.653],['Roma Ciampino',41.8,12.59],['Roma Fiumicino',41.795,12.252],['Salerno',40.62,14.913],['Trapani',37.906,12.496],['Treviso',45.654,12.204],['Trieste',45.821,13.485],['Venezia',45.5035,12.338],['Verona',45.402,10.906]];
+const MARGINE=15;
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim(),tit=s=>s.toLowerCase().replace(/(^|[\s'(.\-\/])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+const say=t=>$('msg').textContent=t,hh=d=>d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}),dur=m=>m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?` ${m%60} min`:''}`;
+$('ae').append(...AE.map(a=>new Option(a[0])));
+let m={};try{m=JSON.parse(localStorage.airport||'{}')}catch{}
+let esce=[15,30,45].includes(m.esce)?m.esce:30,qui=null,r=null,giro=0,ult=0;if(AE.some(a=>a[0]===m.ae))$('ae').value=m.ae;if(m.da)$('da').value=m.da;
+const salva=()=>{try{localStorage.airport=JSON.stringify({ae:$('ae').value,da:qui?m.da||'':$('da').value,esce})}catch{}};
+const segna=()=>{for(const b of document.querySelectorAll('[data-u]'))b.setAttribute('aria-pressed',+b.dataset.u===esce)};segna();
+for(const b of document.querySelectorAll('[data-u]'))b.onclick=()=>{esce=+b.dataset.u;segna();salva();if(r){r.esce=esce;mostra()}};
+let ind=null;const indice=()=>ind??=fetch('dati/indice.json').then(x=>{if(!x.ok)throw 0;return x.json()}).catch(e=>{ind=null;throw e});
+scegliComune($('da'),'Parto da',indice(),norm,tit);
+const via=()=>{giro++;r=null;spesa();$('ris').hidden=$('det').hidden=true};
+$('da').oninput=()=>{qui=null;via()};$('ae').onchange=via;$('ora').onchange=()=>{if(r&&$('ora').value){r.arr=quando($('ora').value);mostra()}};
+// orario scritto: oggi, oppure domani se e' gia' passato da piu' di tre ore
+function quando(v){const[h,n]=v.split(':'),d=new Date;d.setHours(+h,+n,0,0);if(Date.now()-d>108e5)d.setDate(d.getDate()+1);return d}
+$('gps').onclick=()=>{if(!navigator.geolocation)return say('Questo browser non dà la posizione: scegli il comune.');say('Cerco la tua posizione…');navigator.geolocation.getCurrentPosition(p=>{via();qui={la:p.coords.latitude,lo:p.coords.longitude};$('da').value='La mia posizione';say('Parti da dove sei ora.')},()=>say('Posizione non disponibile: scegli il comune.'),{enableHighAccuracy:true,timeout:12000})};
+$('f').onsubmit=async e=>{e.preventDefault();document.activeElement?.blur();via();const io=giro;let p=qui;
+  if(!p){const q=norm($('da').value);if(!q)return say('Scegli provincia e comune, oppure tocca “Usa la mia posizione”.');try{const i=await indice(),c=i.comuni.find(x=>norm(x[0]+' '+x[1])===q)||i.comuni.find(x=>norm(x[0])===q)||i.comuni.find(x=>norm(x[0]).startsWith(q));if(c)p={la:c[2],lo:c[3]}}catch{return say('Non riesco a cercare il comune. Riprova tra poco.')}if(io!==giro)return;if(!p)return say('Comune non trovato: prova con uno vicino.')}
+  salva();const a=AE[$('ae').selectedIndex];say('Calcolo la strada…');let min,km,ped=null,stima=false,F=null;try{F=(await indice()).medie}catch{}if(io!==giro)return;
+  try{const att=ult+1100-Date.now();if(att>0)await new Promise(f=>setTimeout(f,att));if(io!==giro)return;ult=Date.now();const x=await fetch(`https://routing.openstreetmap.de/routed-car/route/v1/driving/${p.lo.toFixed(5)},${p.la.toFixed(5)};${a[2]},${a[1]}?overview=false&steps=true`,{signal:AbortSignal.timeout?.(12000)}),j=await x.json();if(j.code!=='Ok')throw 0;min=Math.max(1,Math.ceil(j.routes[0].duration/60));km=j.routes[0].distance/1000;ped=pedaggio(j.routes[0])}
+  catch{const R=Math.PI/180,y=(a[1]-p.la)*111,z=(a[2]-p.lo)*111*Math.cos(p.la*R);km=Math.hypot(y,z)*1.3;min=Math.ceil(km/60*60)+5;stima=true}
+  if(io!==giro)return;say('');r={arr:quando($('ora').value),esce,min,km,ped,F,stima,a};mostra();$('ris').scrollIntoView({behavior:'smooth',block:'start'})};
+const giorno=d=>{const g=Math.round((new Date(d).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5);return g===0?'':g===1?'domani':g===-1?'ieri':d.toLocaleDateString('it-IT')};
+function calcola(){const fuori=+r.arr+r.esce*6e4;return{fuori,parti:fuori-(MARGINE+r.min)*6e4,li:fuori-MARGINE*6e4}}
+function conto(){if(!r)return;const{parti,fuori}=calcola(),m=Math.ceil((parti-Date.now())/6e4),tardi=m<=0;$('tit').textContent=tardi?'Parti adesso! L’ora giusta era':`Parti ${giorno(new Date(parti))} alle`.replace('  ',' ');$('parti').textContent=hh(new Date(parti));
+  const arrivo=Date.now()+r.min*6e4;$('conto').textContent=!tardi?`Tra ${dur(m)}`:`Se esci ora arrivi alle ${hh(new Date(arrivo))}${arrivo>fuori?`, circa ${dur(Math.ceil((arrivo-fuori)/6e4))} dopo l’uscita`:', in tempo'}`;$('cal').disabled=tardi;$('cal').style.opacity=tardi?.5:1}
+function mostra(){const{fuori,parti,li}=calcola();$('ris').hidden=$('det').hidden=false;conto();$('strada').textContent=`${r.stima?'Circa ':''}${dur(r.min)} di strada, ${Math.round(r.km)} km fino a ${r.a[0]}`;{const CO=Object.fromEntries(['benzina','gasolio','gpl','metano','hvo'].map(k=>[k,consumo(k)]));let c='benzina';try{const p=JSON.parse(localStorage.pieno||'{}').c;if(CO[p])c=p}catch{}const e=x=>x.toLocaleString('it-IT',{style:'currency',currency:'EUR'}),b=r.F?.[c]?2*r.km*CO[c]/100*r.F[c]:0;r.sp=b?{carb:b/2,f:c,ped:r.ped?.euro||0}:null;spesa();$('costo').textContent=b?`Andata e ritorno: circa ${e(b)} di ${{benzina:'benzina',gasolio:'gasolio',gpl:'GPL',metano:'metano',hvo:'HVO'}[c]}${r.ped?.euro?` e ${e(2*r.ped.euro)} di pedaggio stimato`:''}, parcheggio escluso`:''}
+  $('passi').replaceChildren(...[[parti,'Esci di casa'],[r.arr,'Il volo atterra'],[li,`Arrivi in aeroporto, con ${MARGINE} minuti di margine`],[fuori,'Chi aspetti dovrebbe uscire']].sort((x,y)=>x[0]-y[0]).map(([d,t])=>{const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent=hh(new Date(d));s.textContent=t;li.append(b,s);return li}));
+  $('nota').textContent=`${r.stima?'La strada vera non è disponibile ora: il tempo è una stima approssimativa. ':''}Il traffico non è considerato: prima di uscire apri il navigatore. I tempi per uscire dall’aeroporto sono indicativi. Controlla sempre il volo sul sito dell’aeroporto.`;
+  $('nav').href=`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`Aeroporto ${r.a[0].replace(/ T(\d)$/,' Terminal $1')}`)}`;$('volo').href=`https://www.google.com/search?q=${encodeURIComponent(`arrivi aeroporto ${r.a[0].replace(/ T(\d)$/,' terminal $1')} tempo reale`)}`}
+const spesa=dividi($('dvb'),()=>r?.sp?{da:qui?'casa':$('da').value.replace(/ \(.*/,''),a:`aeroporto ${r.a[0]}`,...r.sp,avviso:'Parcheggio escluso.'}:null);
+for(const b of document.querySelectorAll('[data-r]'))b.onclick=()=>{r.arr=new Date(+r.arr+b.dataset.r*6e4);$('ora').value=hh(r.arr);mostra()};
+$('cal').onclick=()=>{const z=d=>new Date(d).toISOString().replace(/[-:]|\.\d+/g,''),{parti,li}=calcola(),t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GiustoPieno//Airport//IT','BEGIN:VEVENT',`UID:${Date.now()}@giustopieno`,`DTSTAMP:${z(Date.now())}`,`DTSTART:${z(parti)}`,`DTEND:${z(li)}`,`SUMMARY:Parti per ${r.a[0]}`,'DESCRIPTION:Prima di uscire controlla se il volo è in orario.','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Tra 15 minuti parti per l’aeroporto: controlla il volo','TRIGGER:-PT15M','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:È ora di partire','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n'),l=document.createElement('a');l.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));l.download='partenza-aeroporto.ics';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),6e4);say('Apri il file e aggiungilo al calendario. Se il volo cambia orario, rifallo.')};
+setInterval(conto,1e4);document.addEventListener('visibilitychange',conto);
+}
+</script>
+</body></html>
