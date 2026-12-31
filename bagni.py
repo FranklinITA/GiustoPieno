@@ -14,9 +14,9 @@ area["ISO3166-1"="IT"][admin_level=2]->.i;
 out center tags;"""
 
 
-def scarica():
+def scarica(domanda=DOMANDA, cosa="Bagni"):
     for u in SERVER:
-        p = subprocess.run(["curl", "-fsS", "--max-time", "300", "-A", CHI_SIAMO, "--data-urlencode", "data=" + DOMANDA, u], capture_output=True)
+        p = subprocess.run(["curl", "-fsS", "--max-time", "300", "-A", CHI_SIAMO, "--data-urlencode", "data=" + domanda, u], capture_output=True)
         try:
             if p.returncode == 0:
                 j = json.loads(p.stdout)
@@ -24,7 +24,7 @@ def scarica():
                     return j
         except ValueError:
             pass
-        print(f"Bagni non scaricati da {u}: {p.stderr.decode(errors='replace').strip()[:150]}")
+        print(f"{cosa} non scaricati da {u}: {p.stderr.decode(errors='replace').strip()[:150]}")
     raise RuntimeError("elenco non scaricabile")
 
 
