@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GiustoPieno Treno</title>
+<meta name="description" content="Vai a Milano: ti conviene l’auto o il treno? Confronta costo e tempo.">
+<link rel="icon" href="icona.svg">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101013);--ink:light-dark(#111114,#f5f5f7);--soft:light-dark(#5c5c66,#a8a8b3);--fill:light-dark(#f1f1f5,#212127);--ring:light-dark(#dedee6,#35353d);--hot:light-dark(#2450f5,#8ba4ff);--tint:light-dark(#e8edff,#1c2547)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.1}h1{font-size:30px}h2{font-size:22px}
+button,input,select{font:inherit;color:inherit}button,summary{cursor:pointer}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+main{max-width:560px;margin:auto;padding:26px 18px 50px;display:grid;gap:22px}form{display:grid;gap:16px}label,.q{display:block;font-weight:600;margin-bottom:7px}
+select,.in{width:100%;border:0;border-radius:16px;background:var(--fill);min-height:54px;padding:0 14px}option{background:var(--bg)}.due{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pe{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.pe button{border:0;border-radius:16px;background:var(--fill);min-height:50px;font-weight:600}.pe [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.eu{display:flex;align-items:center;background:var(--fill);border-radius:16px;padding-right:14px}.eu input{flex:1;background:none}.s{color:var(--soft);font-size:15px}#msg:empty{display:none}
+.big{border:0;border-radius:18px;min-height:58px;background:#2450f5;color:#fff;font-size:18px;font-weight:600;width:100%}
+#ris{display:grid;gap:22px;scroll-margin-top:76px}.ver{background:#2450f5;color:#fff;border-radius:24px;padding:22px 20px;display:grid;gap:8px}.ver h2{font-size:32px}.ver p{font-size:17px}
+.sf{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sf div{border:2px solid var(--ring);border-radius:22px;padding:16px;display:grid;gap:2px;align-content:start}.sf .vin{border-color:#2450f5;background:var(--tint)}.sf b{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.1}.num{font-variant-numeric:tabular-nums}
+ol{list-style:none;margin:10px 0 0;padding:0}ol li{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;border-top:1px solid var(--ring);padding:13px 0;align-items:baseline}ol b{font-size:20px;font-weight:800}ol span{color:var(--soft);font-size:15px}ol .av{color:light-dark(#a5480b,#ffb27d);font-weight:600}
+.rit{background:var(--fill);border-radius:22px;padding:18px;display:grid;gap:4px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--hot)}.inf p{color:var(--soft);padding-bottom:10px}.inf summary{color:var(--ink)}.inf{border-top:1px solid var(--ring);padding-top:10px}.inf a{color:var(--hot)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;height:64px;padding:0 14px;background:var(--bg);border-bottom:1px solid var(--ring)}.bar .mar{display:flex;align-items:center;gap:7px;font-weight:800;font-size:17px;letter-spacing:-.02em;color:inherit;text-decoration:none;min-height:44px}.bar .mar img{width:28px;height:28px;border-radius:8px;flex:none}.bar nav{display:flex;background:var(--fill);border-radius:99px;padding:3px;flex:none}.bar nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:99px;color:var(--soft);font-weight:600;font-size:15px;text-decoration:none}.bar nav [aria-current]{background:#2450f5;color:#fff}@media(max-width:479px){.bar .mar span{display:none}}@media(max-width:359px){.bar nav a{padding:0 8px;font-size:14px}}@media(min-width:900px){.bar{padding:0 26px;position:sticky;top:0;z-index:1200}.bar .mar{font-size:21px}.bar nav a{padding:0 22px;font-size:16px}}
+</style>
+</head>
+<body>
+<header class="bar"><a class="mar" href="./" aria-label="GiustoPieno, pagina iniziale"><img src="icona.svg" alt=""><span>GiustoPieno</span></a><nav aria-label="Servizi GiustoPieno"><a href="./">Auto</a><a href="truck.html">Truck</a><a href="airport.html">Airport</a><a href="treno.html" aria-current="page">Treno</a></nav></header>
+<main>
+<h1>Milano: auto o treno?</h1>
+<form id="f">
+<div><label for="da">Parto dalla stazione di</label><input class="in" id="da" list="ls" autocomplete="off" placeholder="Per esempio Trecate" required><datalist id="ls"></datalist></div>
+<div><label for="a">Vado a Milano, zona</label><input class="in" id="a" list="lm" autocomplete="off" placeholder="Per esempio Duomo" required><datalist id="lm"></datalist></div>
+<div class="due"><div><label for="g">Quando</label><select id="g"></select></div><div><label for="o">Dalle ore</label><input class="in" id="o" type="time" required></div></div>
+<div><p class="q" id="pq">In quanti siete?</p><div class="pe" role="group" aria-labelledby="pq"><button type="button" data-p="1">1</button><button type="button" data-p="2">2</button><button type="button" data-p="3">3</button><button type="button" data-p="4">4</button><button type="button" data-p="5">5</button></div></div>
+<div><label for="x">Parcheggio, pedaggio e Area C</label><div class="eu"><input class="in" id="x" type="number" inputmode="decimal" min="0" max="300" step="any" placeholder="0" aria-describedby="xs"><span>€</span></div><p class="s" id="xs" style="margin-top:6px">Mettili tu, per tutta la giornata: spesso decidono loro.</p></div>
+<details><summary>Altre scelte</summary><div class="due"><div><label for="c">La tua auto va a</label><select id="c"><option value="benzina">Benzina</option><option value="gasolio">Diesel</option><option value="gpl">GPL</option><option value="metano">Metano</option><option value="hvo">HVO</option></select></div><div><label for="b">Biglietto, se lo sai</label><div class="eu"><input class="in" id="b" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="Stima"><span>€</span></div></div></div><p class="s" style="margin-top:6px">Il biglietto è a persona, solo andata, metropolitana compresa.</p></details>
+<button class="big">Confronta</button>
+</form>
+<p class="s" id="msg" role="status"></p>
+<section id="ris" hidden>
+<div class="ver"><h2 id="v1"></h2><p id="v2"></p><p id="v3"></p></div>
+<div class="sf num"><div id="ca"><h3>Auto</h3><b id="ea"></b><p id="ta"></p><p class="s" id="na"></p></div><div id="ct"><h3>Treno</h3><b id="et"></b><p id="tt"></p><p class="s" id="nt"></p></div></div>
+<p class="s">Andata e ritorno, per tutti i passeggeri.</p>
+<section><h2>I prossimi treni</h2><ol class="num" id="ol"></ol></section>
+<section class="rit num"><h2>Ultimo rientro</h2><p id="r1"></p><p class="s" id="r2"></p></section>
+</section>
+<section class="inf">
+<details><summary>Come facciamo i conti</summary><p>Auto: strada andata e ritorno, consumo medio e prezzo medio italiano del carburante di oggi, più le spese che scrivi tu. Traffico, usura e ricerca del parcheggio non sono compresi. Treno: biglietto ordinario di seconda classe stimato sulla distanza, più il biglietto della metropolitana se serve (2,20 €, o 2,60 € da Rho Fiera). Nelle province di Milano e Monza il biglietto è a zone e comprende già la metro. Le tariffe sono quelle in vigore dal 1° settembre 2026: controlla il prezzo prima di comprare. Con abbonamenti o sconti paghi meno.</p></details>
+<details><summary>Quanto sono precisi gli orari?</summary><p><span id="fd"></span> Sono orari programmati: ritardi, cancellazioni e scioperi non si vedono. Prima di partire controlla su <a href="https://www.trenord.it/">trenord.it</a>. Mostriamo solo i treni Trenord diretti a Milano. I tempi in metropolitana sono medie, attesa compresa.</p></details>
+<details><summary>Fonti</summary><p>Orari dei treni: Trenord e <a href="https://www.dati.lombardia.it/d/3z4k-mxz9">Regione Lombardia</a>, licenza CC BY 4.0. Metropolitana: <a href="https://dati.comune.milano.it/dataset/ds929-orari-del-trasporto-pubblico-locale-nel-comune-di-milano-in-formato-gtfs">Comune di Milano e AMAT</a>, licenza CC BY 4.0, dati rielaborati. Carburanti: Ministero delle Imprese e del Made in Italy. Strada: OpenStreetMap e FOSSGIS, a cui vengono inviate la stazione di partenza e la zona di arrivo. GiustoPieno è indipendente da questi enti.</p></details>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),CO={benzina:6.5,gasolio:5.5,gpl:8.5,metano:4.5,hvo:5.5};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim(),say=t=>$('msg').textContent=t;
+const eur=x=>x.toLocaleString('it-IT',{style:'currency',currency:'EUR'}),hm=m=>{m=(Math.round(m)%1440+1440)%1440;return`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`},dur=m=>m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?` ${m%60} min`:''}`;
+const cache={},carica=n=>cache[n]??=fetch(`dati/${n}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete cache[n];throw e});
+let I=null,pers=1,giro=0,ult=0,esito=null;const strade={};
+{let m={},p={};try{m=JSON.parse(localStorage.treno||'{}');p=JSON.parse(localStorage.pieno||'{}')}catch{}for(const k of['da','a','x','b'])if(m[k])$(k).value=m[k];if(CO[m.c||p.c])$('c').value=m.c||p.c;if(m.p>=1&&m.p<=5)pers=m.p}
+const segna=()=>{for(const b of document.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',+b.dataset.p===pers)};segna();
+for(const b of document.querySelectorAll('[data-p]'))b.onclick=()=>{pers=+b.dataset.p;segna();salva();mostra()};
+const salva=()=>{try{localStorage.treno=JSON.stringify({da:$('da').value,a:$('a').value,x:$('x').value,b:$('b').value,c:$('c').value,p:pers})}catch{}};
+const giornoN=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.parse(I.da+'T00:00Z'))/864e5);
+{const d=new Date;$('o').value=hm(d.getHours()*60+d.getMinutes());for(let i=0;i<7;i++){const g=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);$('g').append(new Option(i===0?'Oggi':i===1?'Domani':g.toLocaleDateString('it-IT',{weekday:'long',day:'numeric'}),i))}}
+$('g').onchange=()=>{if(+$('g').value&&!$('o').dataset.t)$('o').value='08:00'};$('o').oninput=()=>$('o').dataset.t=1;
+carica('tm_indice').then(i=>{I=i;if(!i.staz.length)throw 0;$('ls').append(...i.staz.map(s=>new Option('',s[1])));$('lm').append(...i.mete.map(m=>{const o=new Option('',m[0]);o.label=m[1]==='treno'?'stazione dei treni':m[1];return o}));$('fd').textContent=`Orari preparati il ${i.da.split('-').reverse().join('/')}.`}).catch(()=>{I=null;say('Gli orari dei treni non sono disponibili ora. Riprova più tardi.')});
+const cerca=(v,l,k)=>{const q=norm(v);return q?[x=>x===q,x=>x.startsWith(q),x=>x.includes(q)].reduce((r,f)=>r??(l.findIndex(z=>f(norm(z[k])))+1||null),null):null};
+const dist=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+// corse attive nel giorno n (dal primo giorno del file), comprese quelle partite la sera prima e arrivate dopo mezzanotte
+function* attive(v,n,ieri=true){for(const k of ieri?[n-1,n]:[n])if(k>=0&&k<I.giorni)for(const x of v)if(x[3]>>k&1)yield[x,(k-n)*1440]}
+function andate(T,n,t0,meta){const v=[];for(const[[dep,li,ff],o]of attive(T.a,n)){if(dep+o<t0)continue;let m=null;for(const[g,arr]of ff){const p=I.pm[g][meta];if(p&&(!m||arr+p[0]<m.t))m={t:arr+p[0],arr,g,min:p[0],via:p[1]}}if(m)v.push({dep:dep+o,li,...m,t:m.t+o,arr:m.arr+o})}
+  v.sort((a,b)=>a.dep-b.dep||a.t-b.t);return v.filter((x,i)=>!v.slice(i+1).some(y=>y.t<=x.t)).slice(0,4)}
+function rientro(T,n,meta){let m=null;for(const[[arr,li,ff],o]of attive(T.r,n,false))for(const[g,dep]of ff){const p=I.pm[g][meta];if(p&&(!m||dep-p[0]>m.via0||dep-p[0]===m.via0&&arr<m.arr))m={via0:dep-p[0],dep,arr,g,li,via:p[1]}}return m}
+const tariffa=k=>(I.tariffe.find(x=>k<=x[0])||I.tariffe.at(-1))[1];
+$('f').onsubmit=async e=>{e.preventDefault();document.activeElement?.blur();$('ris').hidden=true;esito=null;const io=++giro;if(!I)return say('Gli orari dei treni non sono disponibili ora. Riprova più tardi.');
+  const s=cerca($('da').value,I.staz,1),m=cerca($('a').value,I.mete,0);if(!s)return say('Stazione non trovata tra quelle con treni diretti per Milano. Prova con una vicina.');if(!m)return say('Zona non trovata: scegli una fermata della metropolitana o una stazione di Milano.');
+  const S=I.staz[s-1],M=I.mete[m-1];$('da').value=S[1];$('a').value=M[0];salva();const d=new Date;d.setDate(d.getDate()+ +$('g').value);const n=giornoN(d);if(n<0||n>=I.giorni)return say('Gli orari sono troppo vecchi per questo giorno. Riprova più tardi.');
+  const[h,q]=$('o').value.split(':');say('Confronto…');let T,F;try{[T,F]=await Promise.all([carica('tr_'+S[0]),carica('indice')])}catch{if(io===giro)say('Non riesco a caricare gli orari. Riprova tra poco.');return}
+  if(io!==giro)return;const v=andate(T,n,+h*60+ +q,m-1);let R=strade[s+'_'+m];
+  if(!R){try{const att=ult+1100-Date.now();if(att>0)await new Promise(f=>setTimeout(f,att));if(io!==giro)return;ult=Date.now();const x=await fetch(`https://routing.openstreetmap.de/routed-car/route/v1/driving/${S[3]},${S[2]};${M[3]},${M[2]}?overview=false`,{signal:AbortSignal.timeout?.(12000)}),j=await x.json();if(j.code!=='Ok')throw 0;R=strade[s+'_'+m]={km:j.routes[0].distance/1000,min:Math.ceil(j.routes[0].duration/60)}}
+    catch{const k=dist(S[2],S[3],M[2],M[3])*1.3;R={km:k,min:Math.ceil(k)+10,st:1}}}
+  if(io!==giro)return;esito={S,M,T,F,v,R,rit:rientro(T,n,m-1),g:$('g').selectedOptions[0].text};say(v.length?'':'Dopo quest’ora non ci sono più treni diretti: prova un orario prima o un altro giorno.');mostra();if(v.length)$('ris').scrollIntoView({behavior:'smooth',block:'start'})};
+for(const k of['x','b','c'])$(k).addEventListener('change',()=>{salva();mostra()});for(const k of['da','a','g','o'])$(k).addEventListener('input',()=>{giro++;esito=null;$('ris').hidden=true});
+const nomeP=g=>I.porte[g],poi=x=>x.via?`scendi a ${nomeP(x.g)}, poi ${x.via.replaceAll('+',' e ')}`:x.min?`scendi a ${nomeP(x.g)}, poi ${x.min} min a piedi`:`scendi a ${nomeP(x.g)}`;
+function mostra(){if(!esito||!esito.v.length)return;const{S,M,T,F,v,R,rit,g}=esito,t=v[0],c=$('c').value,pz=F.medie[c],ex=Math.max(0,+$('x').value||0),bi=$('b').value!==''?+$('b').value:null;
+  const stima=S[4]?Math.max(I.metro,tariffa(T.km[t.g])):tariffa(T.km[t.g])+(t.via?(/^Rho/.test(nomeP(t.g))?I.metro4:I.metro):0),una=bi??stima,ct=una*2*pers,ben=2*R.km*CO[c]/100*pz,ca=ben+ex,dd=ca-ct,tt=t.t-t.dep,dt=tt-R.min;
+  const tr=Math.abs(dd)<.5?dt<=0:dd>0,ris=Math.abs(dd),tempo=x=>Math.abs(x)<3?'e il tempo è quasi lo stesso':x>0?`ma ci metti ${dur(x)} in più`:`e ci metti ${dur(-x)} in meno`;
+  $('v1').textContent=ris<.5?'Costano quasi uguale':tr?'Ti conviene il treno':ex===0?'L’auto, se parcheggi gratis':'Ti conviene l’auto';$('v2').textContent=ris<.5?`In treno ${Math.abs(dt)<3?'il tempo è quasi lo stesso':dt>0?`ci metti ${dur(dt)} in più`:`ci metti ${dur(-dt)} in meno`}.`:`Spendi circa ${eur(ris)} in meno ${tempo(tr?dt:-dt)}.`;
+  $('v3').hidden=!(ex===0||!tr&&dd<0);$('v3').textContent=dd<0?(ex===0?`Se parcheggio, pedaggio e Area C superano ${eur(ris)}, conviene il treno.`:`Se parcheggio e pedaggi salgono di altri ${eur(ris)}, conviene il treno.`):'E non hai ancora contato parcheggio, pedaggio e Area C.';
+  $('ca').className=tr?'':'vin';$('ct').className=tr?'vin':'';$('ea').textContent=eur(ca);$('ta').textContent=`circa ${dur(R.min)} ad andare`;$('na').textContent=`${eur(ben)} di carburante, ${Math.round(R.km*2)} km${ex?`, ${eur(ex)} di altre spese`:''}${R.st?'. Strada stimata':', senza traffico'}`;
+  $('et').textContent=eur(ct);$('tt').textContent=`circa ${dur(tt)} ad andare`;$('nt').textContent=`${eur(una)} a viaggio${pers>1?' a testa':''}${bi===null?', stimato':''}${t.via&&bi===null?', metro compresa':''}`;
+  $('ol').replaceChildren(...v.map(x=>{const li=document.createElement('li'),b=document.createElement('b'),d=document.createElement('div'),s=document.createElement('span'),e=document.createElement('div');b.textContent=hm(x.dep);d.textContent=`Arrivi a ${M[0]} verso le ${hm(x.t)}`;s.textContent=`${x.li==='BUS'?'':x.li+', '}${poi(x)}`;e.append(d,s);if(x.li==='BUS'){const w=document.createElement('span');w.className='av';w.textContent='Bus sostitutivo: ';e.insertBefore(w,s)}li.append(b,e);return li}));
+  if(rit){$('r1').textContent=`Lascia ${M[0]} entro le ${hm(rit.via0)}`;$('r2').textContent=`${rit.via?`Metro ${rit.via.split('+').reverse().join(' e ')}, poi `:''}${rit.li==='BUS'?'bus sostitutivo':'treno '+rit.li} delle ${hm(rit.dep)} da ${nomeP(rit.g)}. A ${S[1]} alle ${hm(rit.arr)}. ${g==='Oggi'||g==='Domani'?g:'Quel giorno'} è l’ultimo diretto: tieniti un margine.`}else{$('r1').textContent='Nessun treno diretto per tornare quel giorno.';$('r2').textContent=''}
+  $('ris').hidden=false}
+}
+</script>
+</body></html>
