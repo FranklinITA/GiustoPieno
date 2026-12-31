@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GiustoPieno</title>
+<title>GiustoPieno Auto</title>
 <meta name="description" content="Trova il distributore o la colonnina che ti conviene davvero: prezzi ufficiali, viaggio compreso, vicino a te o sul tuo tragitto.">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icona.svg">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -17,8 +17,6 @@ h2{font-size:22px}button,input,select{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .s{color:var(--soft);font-size:14px}.num{font-variant-numeric:tabular-nums}
 #mw{position:relative;height:42vh;min-height:270px;background:var(--fill);isolation:isolate}#map{position:absolute;inset:0;background:var(--fill)}
-.logo{position:absolute;z-index:500;top:14px;left:14px;background:var(--bg);border-radius:99px;padding:9px 16px 9px 10px;font-weight:800;display:flex;gap:8px;align-items:center;box-shadow:0 2px 12px #0003}
-.logo img{width:26px;height:26px;border-radius:8px}
 .pan{position:relative;z-index:2;background:var(--bg);border-radius:26px 26px 0 0;margin-top:-26px;padding:24px 18px 40px;display:grid;gap:16px;align-content:start}
 .pan h1{font-size:30px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--fill);border-radius:16px;padding:4px}.seg button{border:0;background:none;border-radius:13px;min-height:44px;font-weight:600;color:var(--soft)}.seg [aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 5px #0002}
@@ -45,7 +43,7 @@ form{display:grid;gap:12px}.q{display:block;font-weight:600;margin-bottom:7px}.e
 .leaflet-container{font:inherit}.leaflet-popup-content{font-size:15px;color:#111114}.leaflet-popup-content a{color:#2450f5;font-weight:600}
 @media(prefers-color-scheme:dark){.leaflet-tile-pane{filter:invert(.92) hue-rotate(180deg) brightness(.95) contrast(.88) saturate(.7)}}
 @media(max-width:899px){.ok h1,.ok .seg,.ok .tr,.ok #fm,.ok form details{display:none}}#cam{flex:none;border:0;background:var(--fill);border-radius:99px;min-height:44px;padding:0 16px;font-weight:600;color:var(--hot);white-space:nowrap}.pan:not(.ok) #cam{display:none}
-@media(min-width:900px){#cam{display:none}body{display:grid;grid-template-columns:440px minmax(0,1fr)}#mw{grid-column:2;grid-row:1;position:sticky;top:0;height:100vh}.pan{grid-column:1;grid-row:1;border-radius:0;margin:0;padding:30px 26px 50px}}
+@media(min-width:900px){#cam{display:none}body{display:grid;grid-template-columns:440px minmax(0,1fr)}.bar{grid-column:1/-1}#mw{grid-column:2;grid-row:2;position:sticky;top:64px;height:calc(100vh - 64px)}.pan{grid-column:1;grid-row:2;border-radius:0;margin:0;padding:30px 26px 50px}}
 .fr::after{content:"";width:9px;height:9px;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg)}
 dialog{border:0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));width:100%;max-width:480px;margin:auto auto 0;border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}
 dialog h2{font-size:25px;padding-right:44px}#dx{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:99px;background:var(--fill);font-size:22px;line-height:1}#dp{font-size:30px;font-weight:800;margin-top:12px}
@@ -63,11 +61,12 @@ dialog h2{font-size:25px;padding-right:44px}#dx{position:absolute;top:12px;right
 #an{border:1px solid var(--ring);border-radius:22px;padding:18px}#an .to{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin:10px 0 2px}#ap{font-size:34px;font-weight:800;line-height:1;letter-spacing:-.03em}#ab{border-radius:99px;padding:6px 13px;font-weight:800;font-size:17px;background:var(--fill)}#ab.giu{background:light-dark(#dff3da,#17381a);color:light-dark(#1f6a15,#8fe07f)}#ab.su{background:light-dark(#fde3e2,#451b1c);color:light-dark(#a51d24,#ff9d98)}
 #ar{flex:none;border:0;border-radius:99px;min-height:44px;padding:0 16px;background:var(--tint);color:var(--hot);font-weight:600}#as text.bp{font-size:18px;font-weight:800;fill:var(--bg)}#as text.bd{font-size:13px;fill:var(--bg);opacity:.85}#ag{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}#ag button{border:0;border-radius:99px;min-height:44px;background:var(--fill);font-weight:600}#ag [aria-pressed=true]{background:var(--ink);color:var(--bg)}#as{display:block;width:100%;height:230px;margin-top:4px;touch-action:pan-y;cursor:crosshair}#as{border-radius:12px}#as:focus:not(:focus-visible){outline:none}#an .hd{margin-top:10px;min-height:44px}#as text{font-size:13px;fill:var(--soft);font-variant-numeric:tabular-nums}
 .ve3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ve3 button{border:0;border-radius:16px;background:var(--fill);min-height:56px;font-weight:600;padding:4px}.ve3 small{display:block;font-size:13px;font-weight:400}.ve3 [aria-pressed=true]{background:var(--ink);color:var(--bg)}.ele .soloc,body:not(.ele) .soloe{display:none!important}
-.air{display:block;background:var(--tint);color:inherit;border-radius:22px;padding:18px;text-decoration:none}.air b{display:block;font-size:19px;font-weight:800;line-height:1.2}.air span{color:var(--hot);font-weight:600}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;height:64px;padding:0 14px;background:var(--bg);border-bottom:1px solid var(--ring)}.bar .mar{display:flex;align-items:center;gap:7px;font-weight:800;font-size:17px;letter-spacing:-.02em;color:inherit;text-decoration:none;min-height:44px}.bar .mar img{width:28px;height:28px;border-radius:8px;flex:none}.bar nav{display:flex;background:var(--fill);border-radius:99px;padding:3px;flex:none}.bar nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:99px;color:var(--soft);font-weight:600;font-size:15px;text-decoration:none}.bar nav [aria-current]{background:#2450f5;color:#fff}@media(max-width:374px){.bar .mar span{display:none}}@media(min-width:900px){.bar{padding:0 26px;position:sticky;top:0;z-index:1200}.bar .mar{font-size:21px}.bar nav a{padding:0 22px;font-size:16px}}
 </style>
 </head>
 <body>
-<div id="mw"><div id="map" role="region" aria-label="Mappa dei distributori"></div><p class="logo"><img src="icona.svg" alt="">GiustoPieno</p><div id="rt" hidden><div><b id="rn"></b><span id="ri" class="num" role="status"></span></div><button type="button" id="rv">Naviga</button><button type="button" id="rx" aria-label="Togli il percorso">×</button></div></div>
+<header class="bar"><a class="mar" href="./"><img src="icona.svg" alt=""><span>GiustoPieno</span></a><nav aria-label="Servizi GiustoPieno"><a href="./" aria-current="page">Auto</a><a href="truck.html">Truck</a><a href="airport.html">Airport</a></nav></header>
+<div id="mw"><div id="map" role="region" aria-label="Mappa dei distributori"></div><div id="rt" hidden><div><b id="rn"></b><span id="ri" class="num" role="status"></span></div><button type="button" id="rv">Naviga</button><button type="button" id="rx" aria-label="Togli il percorso">×</button></div></div>
 <main class="pan" id="pan">
 <h1 id="h1">Dove conviene fare il pieno?</h1>
 <div class="seg"><button type="button" id="m0" aria-pressed="true">Vicino a me</button><button type="button" id="m1" aria-pressed="false">Sul tragitto</button></div>
@@ -96,7 +95,6 @@ dialog h2{font-size:25px;padding-right:44px}#dx{position:absolute;top:12px;right
 </div>
 <section id="prs" hidden><h2>I tuoi preferiti</h2><ul class="li" id="pl"></ul></section>
 <section class="sal"><h2>Il tuo salvadanaio</h2><p class="v num" id="st"></p><p class="s" id="sd"></p><ul id="sl"></ul></section>
-<a class="air" href="airport.html"><b>Vai a prendere qualcuno in aeroporto?</b><span>Scopri a che ora partire</span></a>
 <section class="inf">
 <details><summary>Come funziona</summary><p>Scegli quanti euro vuoi mettere. Per ogni distributore calcoliamo quanti litri ti danno e togliamo quelli che consumi per arrivarci: vince quello che ti lascia più carburante nel serbatoio. Se però per andarci fai più di un chilometro in più e il vantaggio è sotto i 50 centesimi, ti consigliamo il più vicino. Per il viaggio usiamo un consumo medio ogni 100 km: 6,5 litri a benzina, 5,5 diesel e HVO, 8,5 GPL, 4,5 kg a metano. Sulla mappa il verde indica i prezzi più bassi della tua ricerca, l’arancione quelli medi e il rosso i più alti. Se ci sono troppi distributori vicini vedi solo il cerchietto: ingrandisci e si apre la finestrina. I distributori in autostrada compaiono in elenco ma non vengono consigliati, se ce n’è un altro.</p></details>
 <details><summary>Quanto sono precisi i prezzi?</summary><p><span id="fd"></span> Possono essere cambiati: controlla sempre il cartello. Le distanze sono stimate in linea d’aria e aumentate del 30%. Fonte: <a href="https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti">Ministero delle Imprese e del Made in Italy</a>, licenza <a href="https://www.dati.gov.it/iodl/2.0/">IODL 2.0</a>.</p></details>
