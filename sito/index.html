@@ -30,11 +30,11 @@ form{display:grid;gap:12px}.q{display:block;font-weight:600;margin-bottom:7px}.e
 .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g label{font-size:14px;color:var(--soft);display:block;margin-bottom:4px}.g input,.g select{width:100%;min-height:48px;border:0;border-radius:14px;background:var(--fill);padding:0 12px}option{background:var(--bg)}
 #msg{color:var(--soft)}#ris{display:grid;gap:28px}
 .card{background:#2450f5;color:#fff;border-radius:24px;padding:20px}.card .r{display:flex;justify-content:space-between;gap:12px;align-items:start}.card h2{font-size:25px;overflow-wrap:anywhere}.card .r>div{flex:none}.card .p{font-size:42px;font-weight:800;line-height:1;letter-spacing:-.03em;text-align:right}
-.card .v{font-size:20px;font-weight:800;margin:16px 0 2px}.card a{background:#fff;color:#111114;margin-top:16px}.due{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.due button{border:0;min-height:48px;border-radius:14px;background:#ffffff26;color:#fff;font-weight:600}
-.sf{display:grid;gap:8px;margin-top:14px}.sf div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.sf div{background:var(--fill);border-radius:18px;padding:13px 15px}.sf .w{background:var(--tint)}.sf b{font-weight:800}
+.card .v{font-size:20px;font-weight:800;margin:16px 0 2px}.card .big{background:#fff;color:#111114;margin-top:16px}.due{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.due button{border:0;min-height:48px;border-radius:14px;background:#ffffff26;color:#fff;font-weight:600}
+.sf{display:grid;gap:8px;margin-top:14px}.sf button{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 12px;align-items:center;width:100%;text-align:left;border:0;background:var(--fill);border-radius:18px;padding:13px 15px}.sf .w{background:var(--tint)}.sf b{font-weight:800}
 .zo{background:var(--tint);border-radius:22px;padding:18px}.zo .v{font-size:26px;font-weight:800;margin:6px 0 2px}.zo svg{display:block;width:100%;height:64px;margin-top:12px;overflow:visible}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}.hd select{border:0;background:var(--fill);border-radius:99px;min-height:44px;padding:0 12px}
-.li li+li{border-top:1px solid var(--ring)}.li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;color:inherit;text-decoration:none}.li h3{font-size:17px}.li .num{font-size:21px;font-weight:800;text-align:right}
+.li li+li{border-top:1px solid var(--ring)}.li button{width:100%;border:0;background:none;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:13px 0;color:inherit;text-decoration:none}.li h3{font-size:17px}.li .num{font-size:21px;font-weight:800;text-align:right}
 .sal{background:var(--fill);border-radius:22px;padding:18px}.sal .v{font-size:36px;font-weight:800;letter-spacing:-.03em}.sal li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--ring);padding:4px 0}.sal button{border:0;background:none;color:var(--hot);min-height:44px;font-weight:600}
 .inf{display:grid;gap:4px;border-top:1px solid var(--ring);padding-top:12px}.inf summary{color:var(--ink);font-weight:600}.inf p{color:var(--soft);padding-bottom:10px}.inf a{color:var(--hot)}
 .pin{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;background:#fff;color:#111114;border-radius:99px;padding:5px 10px;font:600 13px Figtree,sans-serif;box-shadow:0 2px 7px #0005}.pin.c{background:#d9e2ff}.pin.b{background:#2450f5;color:#fff;font-size:17px;font-weight:800;padding:8px 14px}
@@ -43,6 +43,12 @@ form{display:grid;gap:12px}.q{display:block;font-weight:600;margin-bottom:7px}.e
 @media(prefers-color-scheme:dark){.leaflet-tile-pane{filter:invert(.92) hue-rotate(180deg) brightness(.95) contrast(.88) saturate(.7)}}
 @media(max-width:899px){.ok h1,.ok .seg,.ok .tr,.ok #fm,.ok form details{display:none}}#cam{border:0;background:var(--fill);border-radius:99px;min-height:44px;padding:0 16px;font-weight:600;color:var(--hot);white-space:nowrap}.pan:not(.ok) #cam{display:none}
 @media(min-width:900px){#cam{display:none}body{display:grid;grid-template-columns:440px minmax(0,1fr)}#mw{grid-column:2;grid-row:1;position:sticky;top:0;height:100vh}.pan{grid-column:1;grid-row:1;border-radius:0;margin:0;padding:30px 26px 50px}}
+.fr::after{content:"";width:9px;height:9px;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg)}
+dialog{border:0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));width:100%;max-width:480px;margin:auto auto 0;border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}
+dialog h2{font-size:25px;padding-right:44px}#dx{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:99px;background:var(--fill);font-size:22px;line-height:1}#dp{font-size:30px;font-weight:800;margin-top:12px}
+.nav{display:grid;gap:8px;margin-top:18px}.nav .due{margin:0}.nav .due a,#dm{display:flex;align-items:center;justify-content:center;min-height:52px;border:0;border-radius:16px;background:var(--fill);color:inherit;font-weight:600;text-decoration:none}
+.pin.s{background:#111114;color:#fff;border:2px solid #fff;font-size:16px;padding:7px 13px}
+@media(min-width:900px){dialog{margin:auto;border-radius:26px}}
 </style>
 </head>
 <body>
@@ -63,7 +69,7 @@ form{display:grid;gap:12px}.q{display:block;font-weight:600;margin-bottom:7px}.e
 </div></details></form>
 <div class="hd"><p id="msg" role="status"></p><button type="button" id="cam">Cambia ricerca</button></div>
 <div id="ris" hidden>
-<section class="card"><div class="r"><h2 id="bn"></h2><div><p class="p num" id="bp"></p><p id="bf" style="text-align:right;font-size:14px"></p></div></div><p id="bi" style="margin-top:8px"></p><p class="v num" id="bv"></p><p class="num" id="br"></p><a class="big" id="bg" target="_blank" rel="noopener">Portami lì</a><div class="due"><button id="fat">Ho fatto benzina</button><button id="pre"></button></div></section>
+<section class="card"><div class="r"><h2 id="bn"></h2><div><p class="p num" id="bp"></p><p id="bf" style="text-align:right;font-size:14px"></p></div></div><p id="bi" style="margin-top:8px"></p><p class="v num" id="bv"></p><p class="num" id="br"></p><button class="big" id="bg">Portami lì</button><div class="due"><button id="fat">Ho fatto benzina</button><button id="pre"></button></div></section>
 <section id="sfs"><h2>Conviene spostarsi?</h2><p class="s" id="sft"></p><div class="sf" id="sf"></div></section>
 <section class="zo" id="zo" hidden><h2 id="zt"></h2><p class="v num" id="zv"></p><p id="zd"></p><svg id="zs" role="img"></svg><p class="s" id="zn"></p></section>
 <section id="als"><div class="hd"><h2>Alternative</h2><select id="ord" aria-label="Ordina per"><option value="t">Convenienza</option><option value="p">Prezzo</option><option value="d">Strada in più</option></select></div><ol class="li" id="ol"></ol></section>
@@ -71,11 +77,13 @@ form{display:grid;gap:12px}.q{display:block;font-weight:600;margin-bottom:7px}.e
 <section id="prs" hidden><h2>I tuoi preferiti</h2><ul class="li" id="pl"></ul></section>
 <section class="sal"><h2>Il tuo salvadanaio</h2><p class="v num" id="st"></p><p class="s" id="sd"></p><ul id="sl"></ul></section>
 <section class="inf">
-<details><summary>Come funziona</summary><p>Scegli quanti euro vuoi mettere. Per ogni distributore calcoliamo quanti litri ti danno e togliamo quelli che consumi per arrivarci: vince quello che ti lascia più carburante nel serbatoio. Per il viaggio usiamo un consumo medio ogni 100 km: 6,5 litri a benzina, 5,5 diesel e HVO, 8,5 GPL, 4,5 kg a metano. I distributori in autostrada compaiono in elenco ma non vengono consigliati, se ce n’è un altro.</p></details>
+<details><summary>Come funziona</summary><p>Scegli quanti euro vuoi mettere. Per ogni distributore calcoliamo quanti litri ti danno e togliamo quelli che consumi per arrivarci: vince quello che ti lascia più carburante nel serbatoio. Se però il vantaggio è sotto i 50 centesimi, ti consigliamo il più vicino. Per il viaggio usiamo un consumo medio ogni 100 km: 6,5 litri a benzina, 5,5 diesel e HVO, 8,5 GPL, 4,5 kg a metano. I distributori in autostrada compaiono in elenco ma non vengono consigliati, se ce n’è un altro.</p></details>
 <details><summary>Quanto sono precisi i prezzi?</summary><p><span id="fd"></span> Possono essere cambiati: controlla sempre il cartello. Le distanze sono stimate in linea d’aria e aumentate del 30%. Fonte: <a href="https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti">Ministero delle Imprese e del Made in Italy</a>, licenza <a href="https://www.dati.gov.it/iodl/2.0/">IODL 2.0</a>.</p></details>
 <details><summary>I tuoi dati</summary><p>Preferiti, salvadanaio e impostazioni restano solo su questo dispositivo. La posizione esatta non viene salvata né inviata a noi. La mappa arriva da OpenStreetMap, che riceve il tuo indirizzo IP e la zona visualizzata; caratteri e mappa arrivano anche da Google Fonts e unpkg.</p></details>
 </section>
 </main>
+<dialog id="dl" aria-labelledby="dn"><button id="dx" aria-label="Chiudi">×</button><h2 id="dn"></h2><p id="di" style="margin-top:6px"></p><p class="num" id="dp"></p><p class="s" id="ds"></p>
+<div class="nav"><a class="big" id="dg" target="_blank" rel="noopener">Portami con Google Maps</a><div class="due"><a id="dw" target="_blank" rel="noopener">Waze</a><a id="da2" target="_blank" rel="noopener">Mappe Apple</a></div><button id="dm">Vedi sulla mappa</button></div></dialog>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 {
@@ -89,10 +97,11 @@ const say=t=>$('msg').textContent=t,data=g=>g.split('-').reverse().join('/');
 const leggi=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch{return d}},scrivi=(k,v)=>{try{localStorage[k]=JSON.stringify(v);return true}catch{return false}};
 const cache={},carica=n=>cache[n]??=fetch(`dati/${n}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete cache[n];throw e});
 const dist=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
-const vai=s=>`https://www.google.com/maps/dir/?api=1&destination=${s.la},${s.lo}`,link=(s,t)=>{const a=el('a',t);a.href=vai(s);a.target='_blank';a.rel='noopener';return a};
+const vai=s=>`https://www.google.com/maps/dir/?api=1&destination=${s.la},${s.lo}`;
 const nm=s=>s.ban&&!/pompe bianche/i.test(s.ban)?s.ban:tit(s.nome),dove=s=>`${tit(s.ind)}, ${tit(s.com)}`;
-let tr=false,pos=null,arr=null,giro=0,tocco=false,ris=[],best=null,risp=0;
+let tr=false,pos=null,arr=null,giro=0,tocco=false,ris=[],best=null,ott=null,risp=0;
 
+const SOGLIA=.5; // euro: sotto questo risparmio si consiglia il piu' vicino
 let map=null,strato;
 try{map=L.map('map',{zoomControl:false}).setView([42.3,12.3],5);L.control.zoom({position:'topright'}).addTo(map);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);strato=L.layerGroup().addTo(map);map.on('zoomend',()=>pin())}catch(e){map=null;console.warn('Mappa non disponibile',e)}
@@ -101,16 +110,24 @@ function pin(){if(!map)return;strato.clearLayers();if(!ris.length)return;
   if(arr)L.polyline([[pos.la,pos.lo],[arr.la,arr.lo]],{color:'#2450f5',weight:4,opacity:.5,dashArray:'8 10'}).addTo(strato);
   for(const x of arr?[pos,arr]:[pos])L.marker([x.la,x.lo],{icon:ico('me'),interactive:false}).addTo(strato);
   const pp=ris.map(s=>s.p),lo=Math.min(...pp),soglia=lo+(Math.max(...pp)-lo)/4,box=[];
-  for(const s of [best,...ris.filter(x=>x!==best).sort((a,b)=>a.t-b.t)].slice(0,250)){const B=s===best,q=map.latLngToLayerPoint([s.la,s.lo]),w=B?38:30,h=B?40:30,c=[q.x-w,q.y-h,q.x+w,q.y];
+  for(const s of [best,...(scelto&&scelto!==best?[scelto]:[]),...ris.filter(x=>x!==best&&x!==scelto).sort((a,b)=>a.t-b.t)].slice(0,250)){const S=s===scelto,B=s===best||S,q=map.latLngToLayerPoint([s.la,s.lo]),w=B?38:30,h=B?40:30,c=[q.x-w,q.y-h,q.x+w,q.y];
     const libero=B||!box.some(z=>c[0]<z[2]&&c[2]>z[0]&&c[1]<z[3]&&c[3]>z[1]);if(libero)box.push(c);
-    const m=L.marker([s.la,s.lo],{icon:libero?ico('pin'+(B?' b':s.p<=soglia?' c':''),pr(s.p)):ico('dot'),zIndexOffset:B?2000:libero?1000:0,title:nm(s),alt:`${nm(s)}, ${pr(s.p)} euro`});
-    const d=el('div');d.append(el('b',nm(s)),el('br'),el('span',`${dove(s)}. ${pr(s.p)} €, ${s.self?'self':'servito'}. Ti restano ${utili(s)}, viaggio tolto. `),el('br'),link(s,'Portami lì'));m.bindPopup(d).addTo(strato)}}
+    const m=L.marker([s.la,s.lo],{icon:libero?ico('pin'+(S?' s':B?' b':s.p<=soglia?' c':''),pr(s.p)):ico('dot'),zIndexOffset:B?2000:libero?1000:0,title:nm(s),alt:`${nm(s)}, ${pr(s.p)} euro`});
+    m.on('click',()=>scheda(s));m.addTo(strato)}}
 function inquadra(){if(!map)return;const v=[best,...[...ris].sort((a,b)=>a.t-b.t).slice(0,12)].map(s=>[s.la,s.lo]).concat([[pos.la,pos.lo]],arr?[[arr.la,arr.lo]]:[]);map.fitBounds(v,{paddingTopLeft:[45,70],paddingBottomRight:[45,innerWidth<900?50:40],maxZoom:15,animate:false});pin()}
 
+const strada=s=>tr?(s.d<.1?'sulla strada':`${km(s.d)} km in più`):`circa ${km(s.d)} km`;
+let sc=null,scelto=null;
+function scheda(s){sc=s;$('dn').textContent=nm(s);$('di').textContent=dove(s);$('dp').textContent=s.p?`${pr(s.p)} €/${kg()?'kg':'l'}`:'';
+  $('ds').textContent=[s.p&&(s.self?'self':'servito'),s.d!=null&&strada(s),s.aut&&'in autostrada: verifica di poterci arrivare',s.g>8&&`prezzo comunicato ${s.g} giorni fa`].filter(Boolean).join(', ');
+  $('dg').href=vai(s);$('dw').href=`https://waze.com/ul?ll=${s.la},${s.lo}&navigate=yes`;$('da2').href=`https://maps.apple.com/?daddr=${s.la},${s.lo}&dirflg=d`;$('dm').hidden=!map||!ris.includes(s);$('dl').showModal()}
+$('dx').onclick=()=>$('dl').close();$('dl').onclick=e=>{if(e.target===$('dl'))$('dl').close()};
+$('dm').onclick=()=>{$('dl').close();scelto=sc;map.setView([sc.la,sc.lo],16,{animate:false});pin();if(innerWidth<900)scrollTo({top:0,behavior:'smooth'})};
+$('bg').onclick=()=>scheda(best);
 const etich=()=>{let pre=false;for(const b of document.querySelectorAll('[data-e]')){const x=b.dataset.e===$('eu').value;pre||=x;b.setAttribute('aria-pressed',x)}$('al').value=pre?'':$('eu').value;$('al').parentNode.setAttribute('aria-pressed',!pre);$('rl').textContent=tr?'Strada in più':'Distanza massima';$('sm').textContent=`${tr?'Al massimo':'Entro'} ${$('rag').value} km${tr?' in più':''}, ${['self e servito','solo servito','solo self'][$('mod').value===''?0:+$('mod').value+1]}`};
 const campi=['eu','rag','mod','com','da','aa'],salva=()=>scrivi('pieno',Object.fromEntries([['c',car()],...campi.map(k=>[k,$(k).value])]));
 {const s=leggi('pieno',{});if(FU[s.c])$('c-'+s.c).checked=true;for(const k of campi)if(s[k]!=null)$(k).value=s[k]}etich();
-function via(){giro++;ris=[];best=null;$('ris').hidden=true;$('pan').classList.remove('ok');pin()}
+function via(){giro++;ris=[];best=ott=scelto=null;$('ris').hidden=true;$('pan').classList.remove('ok');pin()}
 $('cam').onclick=()=>$('pan').classList.remove('ok');
 function modo(t){tr=t;$('m0').setAttribute('aria-pressed',!t);$('m1').setAttribute('aria-pressed',t);$('vic').hidden=t;$('tra').hidden=!t;pos=arr=null;via();say('');etich()}
 $('m0').onclick=()=>modo(false);$('m1').onclick=()=>modo(true);
@@ -126,21 +143,20 @@ async function cerca(){if(!pos)return;via();const io=giro,f=car(),E=+$('eu').val
     const q=pp.filter(x=>x[0]===f&&(M===''||x[2]===+M)).sort((a,b)=>a[1]-b[1])[0];if(!q)continue;
     r.push({nome,ban,ind,com,prov,la,lo,aut,p:q[1],self:q[2],g:Math.floor((Date.now()-new Date(q[3]+'T12:00'))/864e5),d,d0,l:E/q[1],t:(arr?1:2)*d*C/100-E/q[1]})}
   if(!r.length){say(`Nessun distributore con ${FU[f][0]} ${tr?'su questo tragitto':`entro ${R} km`}. Prova ad allargare la distanza.`);return}
-  ris=r;const fuori=r.filter(x=>!x.aut);best=(fuori.length?fuori:r).reduce((a,x)=>x.t<a.t?x:a);
+  ris=r;const fuori=r.filter(x=>!x.aut);ott=(fuori.length?fuori:r).reduce((a,x)=>x.t<a.t?x:a);const viz=(fuori.length?fuori:r).reduce((a,x)=>(tr?x.d<a.d:x.d0<a.d0)?x:a);best=(viz.t-ott.t)*ott.p<SOGLIA?viz:ott;
   say(tr?`${r.length} distributori tra ${pos.n} e ${arr.n}.`:`${r.length} distributori vicino a ${pos.n}.`);$('ris').hidden=false;$('pan').classList.add('ok');mostra(E);inquadra();zona();
   if(tocco&&innerWidth<900)scrollTo({top:0,behavior:'smooth'});tocco=false}
-const strada=s=>tr?(s.d<.1?'sulla strada':`${km(s.d)} km in più`):`circa ${km(s.d)} km`;
 const un=()=>kg()?'kg':'litri',utili=s=>`${nf(2)(-s.t)} ${un()}`,perde=s=>(s.t-best.t)*best.p,persi=s=>perde(s)>=.005?`perdi ${eur(perde(s))}`:perde(s)<=-.005?`guadagni ${eur(-perde(s))}`:'stessa resa';
 function mostra(E){const b=best,acc=ris.filter(x=>!x.aut||x===b),vic=acc.reduce((a,x)=>(tr?x.d<a.d:x.d0<a.d0)?x:a),bas=acc.reduce((a,x)=>x.p<a.p||x.p===a.p&&x.t<a.t?x:a),pv=tr?'più comodo':'più vicino';risp=vic===b?0:Math.max(0,perde(vic));
   $('bn').textContent=nm(b);$('bp').textContent=pr(b.p);$('bf').textContent=`€/${kg()?'kg':'l'} ${b.self?'self':'servito'}`;
   $('bi').textContent=`${dove(b)}, ${strada(b)}${b.aut?'. In autostrada: verifica di poterci arrivare':''}${b.g>8?`. Prezzo comunicato ${b.g} giorni fa`:''}`;
-  $('bv').textContent=`Con ${eur(E).replace(',00','')} metti ${nf(2)(b.l)} ${un()}`;$('br').textContent=vic===b?`È anche il ${pv}: non serve spostarsi`:risp>=.01?`Risparmi ${eur(risp)} rispetto al ${pv}`:`Rende come il ${pv}`;
-  $('bg').href=vai(b);$('fat').disabled=false;$('fat').textContent='Ho fatto benzina';stella();
-  const righe=[['Il più conveniente',b]];if(vic!==b)righe.push([tr?'Il più comodo':'Il più vicino',vic]);if(bas!==b&&bas!==vic)righe.push(['Prezzo più basso',bas]);
+  $('bv').textContent=`Con ${eur(E).replace(',00','')} metti ${nf(2)(b.l)} ${un()}`;const alt=-perde(ott);$('br').textContent=vic!==b?`Risparmi ${eur(risp)} rispetto al ${pv}`:alt>=.005?`È il ${pv}. Altrove risparmi solo ${eur(alt)}: non conviene spostarsi`:`È anche il ${pv}: non serve spostarsi`;
+  $('fat').disabled=false;$('fat').textContent='Ho fatto benzina';stella();
+  const righe=[['Il consigliato',b]];if(ott!==b)righe.push(['Il più conveniente',ott]);if(vic!==b)righe.push([tr?'Il più comodo':'Il più vicino',vic]);if(bas!==b&&bas!==vic&&bas!==ott)righe.push(['Prezzo più basso',bas]);
   $('sfs').hidden=righe.length<2;$('sft').textContent=`${kg()?'Chili':'Litri'} che ti restano con ${eur(E).replace(',00','')}, tolti quelli usati per il viaggio`;
-  $('sf').replaceChildren(...righe.map(([t,s])=>{const d=el('div',null,s===b?'w':''),x=el('span');x.append(el('b',t),el('br'),el('span',`${nm(s)}, ${pr(s.p)} €, ${strada(s)}`,'s'));const y=el('span',null,'num');y.style.textAlign='right';y.append(el('b',utili(s)),el('br'),el('span',s===b?'':persi(s),'s'));d.append(x,y);return d}));elenco()}
-function elenco(){const o=$('ord').value,v=ris.filter(x=>x!==best).sort((a,c)=>a[o]-c[o]).slice(0,15);$('als').hidden=!v.length;$('ol').replaceChildren(...v.map(s=>riga(s,`${strada(s)}, ${s.self?'self':'servito'}${s.aut?', in autostrada':''}${s.g>8?`, prezzo di ${s.g} giorni fa`:''}. Rispetto al migliore ${persi(s)}`)))}
-function riga(s,sotto){const li=el('li'),a=link(s),x=el('div');x.append(el('h3',nm(s)),el('p',dove(s),'s'),el('p',sotto,'s'));a.append(x,el('span',s.p?pr(s.p):'–','num'));li.append(a);return li}
+  $('sf').replaceChildren(...righe.map(([t,s])=>{const d=el('button',null,s===b?'w fr':'fr'),x=el('span');d.type='button';d.onclick=()=>scheda(s);x.append(el('b',t),el('br'),el('span',`${nm(s)}, ${pr(s.p)} €, ${strada(s)}`,'s'));const y=el('span',null,'num');y.style.textAlign='right';y.append(el('b',utili(s)),el('br'),el('span',s===b?'':persi(s),'s'));d.append(x,y);return d}));elenco()}
+function elenco(){const o=$('ord').value,v=ris.filter(x=>x!==best).sort((a,c)=>a[o]-c[o]).slice(0,15);$('als').hidden=!v.length;$('ol').replaceChildren(...v.map(s=>riga(s,`${strada(s)}, ${s.self?'self':'servito'}${s.aut?', in autostrada':''}${s.g>8?`, prezzo di ${s.g} giorni fa`:''}. Rispetto al consigliato ${persi(s)}`)))}
+function riga(s,sotto){const li=el('li'),a=el('button',null,'fr'),x=el('div');a.type='button';a.onclick=()=>scheda(s);x.append(el('h3',nm(s)),el('p',dove(s),'s'),el('p',sotto,'s'));a.append(x,el('span',s.p?pr(s.p):'–','num'));li.append(a);return li}
 $('ord').onchange=()=>best&&elenco();
 
 async function zona(){const io=giro,f=car(),v=ris.reduce((a,x)=>x.d0<a.d0?x:a);$('zo').hidden=true;let z,it;try{[z,it]=await Promise.all([carica('zona_'+v.prov.toUpperCase().replace(/[^A-Z]/g,'')),carica('indice')])}catch{return}
