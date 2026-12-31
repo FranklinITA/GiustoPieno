@@ -60,6 +60,8 @@ dialog h2{font-size:25px;padding-right:44px}#dx{position:absolute;top:12px;right
 #sv,#inv{border:0;border-radius:16px;min-height:50px;background:var(--tint);color:var(--hot);font-weight:600;width:100%}#inv{background:var(--fill);min-height:44px}
 .ma{border:0;margin:14px 0 8px;padding:0}.ma legend{font-size:14px;color:var(--soft);margin-bottom:6px;padding:0}.ma div{display:flex;flex-wrap:wrap;gap:6px}.ma button{border:0;border-radius:99px;min-height:44px;padding:0 15px;background:var(--fill);font-weight:600;font-size:15px}.ma [aria-pressed=true]{background:var(--ink);color:var(--bg)}#ns{border:0;background:none;color:var(--hot);font-weight:600;min-height:44px;padding:0}
 @media(max-width:899px){.ok #tg{display:none}}
+#an{border:1px solid var(--ring);border-radius:22px;padding:18px}#an .to{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin:10px 0 2px}#ap{font-size:34px;font-weight:800;line-height:1;letter-spacing:-.03em}#ab{border-radius:99px;padding:6px 13px;font-weight:800;font-size:17px;background:var(--fill)}#ab.giu{background:light-dark(#dff3da,#17381a);color:light-dark(#1f6a15,#8fe07f)}#ab.su{background:light-dark(#fde3e2,#451b1c);color:light-dark(#a51d24,#ff9d98)}
+#ag{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}#ag button{border:0;border-radius:99px;min-height:44px;background:var(--fill);font-weight:600}#ag [aria-pressed=true]{background:var(--ink);color:var(--bg)}#as{display:block;width:100%;height:190px;margin-top:12px;touch-action:pan-y;cursor:crosshair}#as text{font-size:13px;fill:var(--soft);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -83,6 +85,7 @@ dialog h2{font-size:25px;padding-right:44px}#dx{position:absolute;top:12px;right
 <div id="ris" hidden>
 <section class="card"><p class="et" id="be"></p><div class="r"><h2 id="bn"></h2><div><p class="p num" id="bp"></p><p id="bf" style="text-align:right;font-size:14px"></p></div></div><p id="bi" style="margin-top:8px"></p><p class="v num" id="bv"></p><p class="num" id="bk"></p><p class="num" id="br" style="margin-top:8px"></p><button class="big" id="bg">Portami lì</button><div class="due"><button id="fat">Ho fatto benzina</button><button id="pre"></button></div><button type="button" class="sm" id="nas">Non mostrarmi più questo distributore</button></section>
 <button type="button" id="sv" hidden>Salva questo tragitto</button>
+<section id="an" hidden><h2>Andamento del prezzo</h2><p class="s" id="at"></p><div class="to"><p class="num" id="ap"></p><p class="num" id="ab"></p></div><p id="ad"></p><div id="ag"><button type="button" data-g="7">7 giorni</button><button type="button" data-g="30">30 giorni</button><button type="button" data-g="90">90 giorni</button></div><svg id="as" role="img"></svg><p class="s num" id="ao"></p></section>
 <section id="sfs"><h2>Conviene spostarsi?</h2><p class="s" id="sft"></p><div class="sf" id="sf"></div></section>
 <section class="zo" id="zo" hidden><h2 id="zt"></h2><p class="v num" id="zv"></p><p id="zd"></p><svg id="zs" role="img"></svg><p class="s" id="zn"></p></section>
 <section id="als"><div class="hd"><h2>Alternative</h2><select id="ord" aria-label="Ordina per"><option value="t">Convenienza</option><option value="p">Prezzo</option><option value="d">Strada in più</option></select></div><ol class="li" id="ol"></ol></section>
@@ -92,6 +95,7 @@ dialog h2{font-size:25px;padding-right:44px}#dx{position:absolute;top:12px;right
 <section class="inf">
 <details><summary>Come funziona</summary><p>Scegli quanti euro vuoi mettere. Per ogni distributore calcoliamo quanti litri ti danno e togliamo quelli che consumi per arrivarci: vince quello che ti lascia più carburante nel serbatoio. Se però per andarci fai più di un chilometro in più e il vantaggio è sotto i 50 centesimi, ti consigliamo il più vicino. Per il viaggio usiamo un consumo medio ogni 100 km: 6,5 litri a benzina, 5,5 diesel e HVO, 8,5 GPL, 4,5 kg a metano. Sulla mappa il verde indica i prezzi più bassi della tua ricerca, l’arancione quelli medi e il rosso i più alti. Se ci sono troppi distributori vicini vedi solo il cerchietto: ingrandisci e si apre la finestrina. I distributori in autostrada compaiono in elenco ma non vengono consigliati, se ce n’è un altro.</p></details>
 <details><summary>Quanto sono precisi i prezzi?</summary><p><span id="fd"></span> Possono essere cambiati: controlla sempre il cartello. Le distanze sono stimate in linea d’aria e aumentate del 30%. Fonte: <a href="https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti">Ministero delle Imprese e del Made in Italy</a>, licenza <a href="https://www.dati.gov.it/iodl/2.0/">IODL 2.0</a>.</p></details>
+<details><summary>Da dove arriva lo storico?</summary><p>Ogni giorno registriamo il prezzo comunicato da ogni distributore. I giorni precedenti all’apertura del sito vengono da un <a href="https://github.com/LucaDDDD/benzina-data">archivio pubblico</a> degli stessi dati del Ministero. Il verde indica un prezzo sceso, il rosso un prezzo salito: è quello che è già successo, non una previsione.</p></details>
 <details><summary>I tuoi dati</summary><p>Preferiti, tragitti, salvadanaio e impostazioni restano solo su questo dispositivo. La posizione non viene salvata. Quando scegli un distributore, partenza e arrivo vengono inviati al server dei percorsi di FOSSGIS, un’associazione tedesca, che li registra nei suoi log. La mappa arriva da OpenStreetMap, che riceve il tuo indirizzo IP e la zona visualizzata; caratteri e mappa arrivano anche da Google Fonts e unpkg.</p></details>
 </section>
 </main>
@@ -160,6 +164,28 @@ async function scegli(s){senza();const io=turno;scelto=s;carta();segna();$('rn')
       q=strade[pt]={g:j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]),k:j.routes[0].distance/1000,m:Math.max(1,Math.round(j.routes[0].duration/60))}}
     if(io!==turno)return;disegna(q.g);const h=Math.floor(q.m/60);$('ri').textContent=`${km(q.k)} km, ${h?`${h} h ${q.m%60} min`:`${q.m} min`}${arr?' in tutto':' di strada'}`}
   catch{if(io===turno)$('ri').textContent='Percorso non disponibile ora: usa Naviga.'}}
+// storico del distributore scelto: i file hanno solo i cambiamenti di prezzo, [giorno, prezzo, giorno, prezzo...]
+let ga=30,serie=null,turnoA=0;
+const gg=n=>{const d=new Date(Date.UTC(2026,0,1+n));return`${String(d.getUTCDate()).padStart(2,'0')}/${String(d.getUTCMonth()+1).padStart(2,'0')}`};
+async function andamento(){const io=++turnoA,s=scelto,f=car();serie=null;$('an').hidden=true;let z;try{z=await carica('storia_'+Math.floor(s.la/CELLA)+'_'+Math.floor(s.lo/CELLA))}catch{return}
+  if(io!==turnoA)return;const x=z.s[chiave(s)]?.[f+s.self];if(!x)return;serie={x,a:z.a,da:Math.max(z.da,x[0]),s};$('an').hidden=false;grafico()}
+const alGiorno=n=>{const{x}=serie;let v=x[1];for(let i=0;i<x.length&&x[i]<=n;i+=2)v=x[i+1];return v};
+let vista=null;
+function grafico(){if(!serie||$('an').hidden)return;const{a,da,s}=serie,u=kg()?'kg':'l',n0=Math.max(da,a-ga),ora=alGiorno(a),pri=alGiorno(n0),pc=(ora-pri)/pri*100,c=(ora-pri)*100,gio=a-n0;
+  for(const b of document.querySelectorAll('[data-g]'))b.setAttribute('aria-pressed',+b.dataset.g===ga);
+  $('at').textContent=`${nm(s)}, ${FU[car()][0].toLowerCase().replace('gpl','GPL').replace('hvo','HVO')} ${s.self?'self':'servito'}`;$('ap').textContent=`${pr(ora)} €/${u}`;
+  const fer=Math.abs(c)<.05;$('ab').className='num '+(fer?'':c<0?'giu':'su');$('ab').textContent=fer?'= 0,0%':`${c<0?'▼ −':'▲ +'}${km(Math.abs(pc))}%`;
+  const W=$('as').clientWidth||340,H=190,L=46,R=10,T=14,B=26;$('as').setAttribute('viewBox',`0 0 ${W} ${H}`);
+  if(gio<1){$('ad').textContent='Lo storico è appena partito.';$('as').style.display='none';$('ao').textContent='Il grafico si riempie giorno dopo giorno.';vista=null;return}$('as').style.display='';
+  $('ad').textContent=fer?`Stabile ${gio<2?'da ieri':`negli ultimi ${gio} giorni`}`:`${km(Math.abs(c))} centesimi ${c<0?'in meno':'in più'} ${gio<2?'da ieri':`in ${gio} giorni`}`;
+  const v=[];for(let n=n0;n<=a;n++)v.push([n,alGiorno(n)]);const pp=v.map(q=>q[1]),mi=Math.min(...pp),ma=Math.max(...pp),mg=Math.max((ma-mi)*.15,.006),lo=mi-mg,hi=ma+mg,X=n=>L+(n-n0)/gio*(W-L-R),Y=q=>T+(hi-q)/(hi-lo)*(H-T-B),col=fer?'var(--hot)':c<0?'light-dark(#2f8f22,#7ed56d)':'light-dark(#cf2f38,#ff8a84)';
+  let d=`M${X(n0)} ${Y(v[0][1])}`;for(let i=1;i<v.length;i++)d+=`H${X(v[i][0])}V${Y(v[i][1])}`;const g=ma-mi<.0005?[mi]:[mi,ma];
+  $('as').innerHTML=g.map(q=>`<line x1="${L}" x2="${W-R}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(--ring)" stroke-dasharray="3 5"/><text x="${L-7}" y="${Y(q)+4}" text-anchor="end">${pr(q)}</text>`).join('')+`<path d="${d}V${H-B}H${L}Z" fill="${col}" opacity=".13"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.500" stroke-linejoin="round"/><circle cx="${X(a)}" cy="${Y(ora)}" r="5" fill="${col}"/><text x="${L}" y="${H-6}">${gg(n0)}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${gg(a)}</text><g id="ac" visibility="hidden"><line y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-width="1"/><circle r="5" fill="var(--ink)"/></g>`;
+  const ul=q=>v.findLast(w=>w[1]===q)[0],rip=ma-mi<.0005?'Prezzo sempre uguale nel periodo.':`Minimo ${pr(mi)} (${gg(ul(mi))}), massimo ${pr(ma)} (${gg(ul(ma))}).`;$('ao').textContent=rip;$('as').setAttribute('aria-label',`${$('ad').textContent}. ${rip}`);vista={v,X,Y,n0,gio,L,R,W,rip}}
+function punta(e){if(!vista)return;const{v,X,Y,gio,L,R,W}=vista,b=$('as').getBoundingClientRect(),i=Math.max(0,Math.min(v.length-1,Math.round((e.clientX-b.left-L)/(W-L-R)*gio))),[n,q]=v[i],g=$('ac');g.setAttribute('visibility','visible');g.children[0].setAttribute('x1',X(n));g.children[0].setAttribute('x2',X(n));g.children[1].setAttribute('cx',X(n));g.children[1].setAttribute('cy',Y(q));$('ao').textContent=`${gg(n)}: ${pr(q)} €`}
+$('as').onpointermove=$('as').onpointerdown=punta;$('as').onpointerleave=()=>{if(vista){$('ac').setAttribute('visibility','hidden');$('ao').textContent=vista.rip}};
+for(const b of document.querySelectorAll('[data-g]'))b.onclick=()=>{ga=+b.dataset.g;grafico()};
+addEventListener('resize',grafico);
 function segna(){for(const b of document.querySelectorAll('#sf button,#ol button'))b.setAttribute('aria-pressed',b.st===scelto)}
 const etich=()=>{let pre=false;for(const b of document.querySelectorAll('[data-e]')){const x=b.dataset.e===$('eu').value;pre||=x;b.setAttribute('aria-pressed',x)}$('al').value=pre?'':$('eu').value;$('al').parentNode.setAttribute('aria-pressed',!pre);$('rl').textContent=tr?'Strada in più':'Distanza massima';$('sm').textContent=`${tr?'Al massimo':'Entro'} ${$('rag').value} km${tr?' in più':''}, ${marche.length?'solo '+marche.map(x=>MK[x]).join(', ')+', ':''}${['self e servito','solo servito','solo self'][$('mod').value===''?0:+$('mod').value+1]}`};
 const campi=['eu','rag','mod','com','da','aa'],salva=()=>scrivi('pieno',Object.fromEntries([['c',car()],...campi.map(k=>[k,$(k).value])]));
@@ -191,7 +217,7 @@ function carta(){const b=scelto,E=+$('eu').value,pv=tr?'più comodo':'più vicin
   $('bv').textContent=`Con ${eur(E).replace(',00','')} metti ${nf(2)(b.l)} ${un()}`;
   $('bk').textContent=`Ci fai circa ${(Math.round(b.l/FU[car()][1]*10)*10).toLocaleString('it-IT')} km`;
   $('br').textContent=b!==best?`Rispetto al consigliato ${persi(b)}, viaggio compreso`:vic!==b?`Risparmi ${eur(risp)} rispetto al ${pv}`:alt>=.005?`È il ${pv}. Altrove risparmi solo ${eur(alt)}: non conviene spostarsi`:`È anche il ${pv}: non serve spostarsi`;
-  $('fat').disabled=false;$('fat').textContent='Ho fatto benzina';stella()}
+  $('fat').disabled=false;$('fat').textContent='Ho fatto benzina';stella();andamento()}
 function mostra(E){const b=best,acc=ris.filter(x=>!x.aut||x===b),bas=acc.reduce((a,x)=>x.p<a.p||x.p===a.p&&x.t<a.t?x:a);vic=acc.reduce((a,x)=>(tr?x.d<a.d:x.d0<a.d0)?x:a);carta();
   const righe=[['Il consigliato',b]];if(ott!==b)righe.push(['Il più conveniente',ott]);if(vic!==b)righe.push([tr?'Il più comodo':'Il più vicino',vic]);if(bas!==b&&bas!==vic&&bas!==ott)righe.push(['Prezzo più basso',bas]);
   $('sfs').hidden=righe.length<2;$('sft').textContent=`${kg()?'Chili':'Litri'} che ti restano con ${eur(E).replace(',00','')}, tolti quelli usati per il viaggio`;
