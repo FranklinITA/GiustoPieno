@@ -9,6 +9,7 @@ SITO = "https://www.piattaformaunicanazionale.it"
 API = "https://api.pun.piattaformaunicanazionale.it"
 AGENTE = "GiustoPieno/1.0 (+https://github.com/FranklinITA/GiustoPieno)"
 CELLA = 0.5
+VERSIONE = 2      # da aumentare quando cambia il modo di leggere i dati: obbliga a riscaricarli
 ORE = 20          # sotto questa eta' si riusano i dati gia' pubblicati
 MINIMO = 10000    # colonnine: sotto, i dati sono sospetti
 
@@ -24,9 +25,9 @@ LISTINI = {
     "A2A": {"ac": .65, "dc": .72, "hpc": .90, "da": 150},         # newsauto.it, 19/12/2026
     "Ionity": {"hpc": .85, "da": 100},                            # senza registrazione, newsauto.it
 }
-NOMI = [("Enel", r"\bENEL\b|^ENX$"), ("Ewiva", r"EWIVA"), ("Plenitude", r"PLENITUDE|BE\s*CHARGE"), ("A2A", r"\bA2A\b"),
+NOMI = [("Enel", r"\bENEL\b|^ENX$"), ("Ewiva", r"EWIVA"), ("Plenitude", r"PLENITUDE|BE\s*CHARGE|^BEC$"), ("A2A", r"\bA2A\b"),
         ("Ionity", r"IONITY"), ("Tesla", r"\bTESLA\b"), ("Free To X", r"FREE\s*TO\s*X"), ("Atlante", r"\bATLANTE\b"),
-        ("Electra", r"\bELECTRA\b"), ("Duferco", r"DUFERCO"), ("Neogy", r"NEOGY"), ("Powy", r"\bPOWY\b"), ("Repower", r"REPOWER")]
+        ("Electra", r"\bELECTRA\b"), ("Duferco", r"DUFERCO"), ("Neogy", r"NEOGY"), ("Powy", r"\bPOWY\b|THEF\s*CHARGING"), ("Repower", r"REPOWER")]
 PRESE = {"IEC_62196_T2": "Tipo 2", "IEC_62196_T2_COMBO": "CCS", "CHADEMO": "CHAdeMO", "TESLA_S": "Tesla", "TESLA_R": "Tesla",
          "NACS": "Tesla", "IEC_62196_T1": "Tipo 1", "IEC_62196_T1_COMBO": "CCS 1", "IEC_62196_T3A": "Tipo 3A",
          "IEC_62196_T3C": "Tipo 3C", "DOMESTIC_F": "Schuko", "DOMESTIC_L": "presa italiana"}
@@ -181,12 +182,12 @@ def main(out, dal_sito, scarica=scarica, minimo=MINIMO, adesso=None):
         dati = json.loads(gzip.decompress(b)) if b else None
     except Exception as x:
         print(f"Colonnine gia' pubblicate non rilette: {x}")
-    if not dati or adesso.timestamp() - dati["t"] > ORE * 3600:
+    if not dati or dati.get("v") != VERSIONE or adesso.timestamp() - dati["t"] > ORE * 3600:
         try:
             siti = prepara(scarica(), adesso.date())
             if len(siti) < minimo:
                 raise ValueError(f"solo {len(siti)} colonnine")
-            dati = {"t": int(adesso.timestamp()), "data": adesso.strftime("%Y-%m-%d"), "siti": siti}
+            dati = {"v": VERSIONE, "t": int(adesso.timestamp()), "data": adesso.strftime("%Y-%m-%d"), "siti": siti}
         except Exception as x:
             errore = f"{type(x).__name__}: {x}"[:160]
             print(f"::warning::Colonnine non aggiornate: {errore}")
