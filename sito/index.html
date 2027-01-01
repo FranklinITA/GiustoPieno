@@ -105,13 +105,14 @@ dialog h2{font-size:25px;padding-right:44px}#dx{position:absolute;top:12px;right
 <div class="cc"><p class="q">Oppure scegli un comune</p><input id="com" type="hidden"><button id="vai">Cerca qui</button></div></div>
 <div id="tra" class="tr" hidden><div class="cc"><p class="q">Parto da</p><input id="da" type="hidden"></div><div class="cc"><p class="q">Arrivo a</p><input id="aa" type="hidden"></div><button type="button" id="inv">Inverti andata e ritorno</button><button class="big" id="vat">Trova lungo la strada</button></div>
 <details><summary><span id="sm"></span><b>Modifica</b></summary><div class="g">
-<div><label for="rag" id="rl">Distanza massima</label><select id="rag"><option value="3">3 km</option><option value="5">5 km</option><option value="10" selected>10 km</option><option value="20">20 km</option></select></div>
+<div><label for="rag" id="rl">Distanza massima</label><select id="rag"><option value="3">3 km</option><option value="5">5 km</option><option value="10" selected>10 km</option><option value="20">20 km</option><option value="50">50 km</option></select></div>
 <div class="soloe"><label for="prs2">Presa</label><select id="prs2"><option value="">Tutte</option><option>Tipo 2</option><option>CCS</option><option>CHAdeMO</option></select></div>
 <div class="soloc"><label for="mod">Servizio</label><select id="mod"><option value="">Tutti</option><option value="1">Solo self</option><option value="0">Solo servito</option></select></div>
 </div><fieldset class="ma soloc"><legend>Solo questi marchi (nessuno scelto: tutti)</legend><div id="mk"></div></fieldset><button type="button" id="ns" hidden></button></details></form>
 <div class="hd"><p id="msg" role="status"></p><button type="button" id="cam">Cambia ricerca</button></div>
 <div id="ris" hidden>
 <section class="card"><p class="et" id="be"></p><div class="r"><h2 id="bn"></h2><div><p class="pz" id="bp"></p><p id="bf" style="text-align:right;font-size:14px"></p></div></div><p id="bi" style="margin-top:8px"></p><p id="bx" style="margin-top:8px" hidden></p><p class="num" id="br"></p><button class="big" id="bg">Portami lì</button><div class="due"><button id="pre"></button></div><button type="button" class="sm" id="nas">Non mostrarmi più questo posto</button></section>
+<section id="tap" hidden><h2>Le soste lungo il viaggio</h2><p class="s" id="tas"></p><ol class="li" id="tao"></ol></section>
 <section id="als"><h2 id="oh"></h2><p class="leg" id="le"></p><div class="or" role="group" aria-label="Ordina l’elenco"><button type="button" data-o="t">Conviene</button><button type="button" data-o="p">Prezzo</button><button type="button" data-o="d">Vicinanza</button></div><ol class="li" id="ol"></ol><button type="button" id="piu" hidden></button></section>
 <div id="dvb" hidden></div>
 <button type="button" id="sv" hidden>Salva questo tragitto</button>
@@ -123,7 +124,7 @@ dialog h2{font-size:25px;padding-right:44px}#dx{position:absolute;top:12px;right
 <section class="inf">
 <details><summary>Come funziona</summary><p>Per ogni distributore facciamo il conto su un rifornimento da 30 €: quanti litri ti danno, meno quelli che consumi per arrivarci. Vince quello che ti lascia più carburante nel serbatoio. Se però per andarci fai più di un chilometro in più e il vantaggio è sotto i 50 centesimi, ti consigliamo il più vicino. Per il viaggio usiamo un consumo medio ogni 100 km: 6,5 litri a benzina, 5,5 diesel e HVO, 8,5 GPL, 4,5 kg a metano. Sulla mappa e nell’elenco il verde indica i prezzi più bassi della tua ricerca, l’arancione quelli medi e il rosso i più alti. Se ci sono troppi distributori vicini vedi solo il cerchietto: ingrandisci e si apre la finestrina. I distributori in autostrada compaiono in elenco ma non vengono consigliati, se ce n’è un altro.</p></details>
 <details><summary>Metti GiustoPieno sul telefono</summary><p>iPhone: apri questa pagina con Safari, tocca i tre puntini in basso e poi Condividi (su alcuni iPhone vedi subito Condividi, il quadrato con la freccia in su), scorri fino a “Aggiungi alla schermata Home” e tocca “Aggiungi”. Android: in Chrome tocca i tre puntini in alto, poi “Aggiungi a schermata Home” (o “Installa e crea scorciatoia”) e “Aggiungi”. È gratis e non passa dagli store.</p></details>
-<details><summary>Quanto sono precisi i prezzi?</summary><p><span id="fd"></span> Possono essere cambiati: controlla sempre il cartello. Le distanze sono stimate in linea d’aria e aumentate del 30%. Fonte: <a href="https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti">Ministero delle Imprese e del Made in Italy</a>, licenza <a href="https://www.dati.gov.it/iodl/2.0/">IODL 2.0</a>.</p></details>
+<details><summary>Quanto sono precisi i prezzi?</summary><p><span id="fd"></span> Possono essere cambiati: controlla sempre il cartello. Vicino a te le distanze sono stimate in linea d’aria e aumentate del 30%. Sul tragitto seguiamo la strada vera, in tutta Italia, e per i distributori che convengono di più calcoliamo i chilometri in più veri. Fonte: <a href="https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti">Ministero delle Imprese e del Made in Italy</a>, licenza <a href="https://www.dati.gov.it/iodl/2.0/">IODL 2.0</a>.</p></details>
 <details><summary>Parcheggi, strisce bianche e blu</summary><p><span id="kq"></span>I parcheggi vengono da <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, licenza ODbL, e l’elenco si aggiorna ogni settimana. Mostriamo solo quelli pubblici di cui si sa se sono gratuiti o a pagamento: ne mancano molti, soprattutto lungo le strade. Il colore sulla mappa dice se si paga, non la vernice per terra. Il prezzo del singolo parcheggio c’è solo se qualcuno lo ha segnato. Per Milano, Roma, Torino, Bologna, Genova e Novara trovi anche le tariffe delle strisce blu prese dalle pagine ufficiali, controllate il <span id="kdl"></span>. Le tariffe possono cambiare: prima di pagare guarda il parcometro o il cartello.</p></details>
 <details><summary>Servizi igienici pubblici</summary><p>I servizi igienici vengono da <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, licenza ODbL, e l’elenco si aggiorna ogni settimana. Lo compilano volontari: ne mancano, e qualcuno può essere chiuso. Se ne conosci uno, puoi aggiungerlo tu su openstreetmap.org e dopo qualche giorno apparirà anche qui.</p></details>
 <details><summary>La mappa</summary><p>È un globo in 3D: allontanati per vedere la Terra, avvicinati per vedere le strade e i palazzi. Con sole e luna passi dal giorno alla notte, con 3D la inclini. Strade e nomi: <a href="https://openfreemap.org">OpenFreeMap</a>, © <a href="https://www.openmaptiles.org/">OpenMapTiles</a>, dati di <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Luci delle città: NASA EOSDIS GIBS. Foto di giorno: EOxCloudless di EOX IT Services (dati Copernicus Sentinel 2016 e 2017), licenza <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Se il tuo telefono non regge il 3D vedi la mappa classica.</p></details>
@@ -131,12 +132,12 @@ dialog h2{font-size:25px;padding-right:44px}#dx{position:absolute;top:12px;right
 <details><summary>Telecamere</summary><p>Quelle della A22 sono dati aperti dell’Open Data Hub Alto Adige, forniti da Autostrada del Brennero. Quando apri una telecamera, l’immagine arriva direttamente dal sito di Autobrennero. Le altre si aprono sui siti di chi le gestisce.</p></details>
 <details><summary>Colonnine elettriche</summary><p><span id="fe"></span> Quasi nessun gestore comunica il prezzo della singola colonnina. Quando c’è lo trovi scritto “dichiarato dal gestore”. Altrimenti, per Enel, Ewiva, Plenitude, A2A e Ionity mostriamo il listino a consumo senza abbonamento, con “circa” davanti (per Enel è quello di giorno). Per tutte le altre scriviamo che il prezzo non si conosce. Prima di ricaricare controlla sempre sulla colonnina o nell’app: con un abbonamento o un’altra app puoi pagare diversamente. Non sappiamo se una colonnina è libera in questo momento. Per il viaggio contiamo 18 kWh ogni 100 km. Fonte: <a href="https://www.piattaformaunicanazionale.it/">Piattaforma Unica Nazionale</a>, MASE e GSE. GiustoPieno è indipendente e non è collegato a questi enti.</p></details>
 <details><summary>Da dove arriva lo storico?</summary><p>Ogni giorno registriamo il prezzo comunicato da ogni distributore. I giorni precedenti all’apertura del sito vengono da un <a href="https://github.com/LucaDDDD/benzina-data">archivio pubblico</a> degli stessi dati del Ministero. Il verde indica un prezzo sceso, il rosso un prezzo salito: è quello che è già successo, non una previsione.</p></details>
-<details><summary>I tuoi dati</summary><p>Preferiti, tragitti e impostazioni restano solo su questo dispositivo. La posizione non viene salvata. Quando scegli un distributore, partenza e arrivo vengono inviati al server dei percorsi di FOSSGIS, un’associazione tedesca, che li registra nei suoi log. La mappa arriva da OpenStreetMap, che riceve il tuo indirizzo IP e la zona visualizzata; caratteri e mappa arrivano anche da Google Fonts e unpkg.</p></details>
+<details><summary>I tuoi dati</summary><p>Preferiti, tragitti e impostazioni restano solo su questo dispositivo. La posizione non viene salvata. Quando cerchi sul tragitto o scegli un distributore, la partenza, l’arrivo e i distributori da confrontare vengono inviati al server dei percorsi di FOSSGIS, un’associazione tedesca, che li registra nei suoi log. La mappa arriva da OpenStreetMap, che riceve il tuo indirizzo IP e la zona visualizzata; caratteri e mappa arrivano anche da Google Fonts e unpkg.</p></details>
 </section>
 </main>
 <dialog id="dl" aria-labelledby="dn"><button id="dx" aria-label="Chiudi">×</button><h2 id="dn"></h2><p id="di" style="margin-top:6px"></p><p class="num" id="dp"></p><p class="s" id="ds"></p>
 <div class="nav"><a class="big" id="dg" target="_blank" rel="noopener">Portami con Google Maps</a><div class="due"><a id="dw" target="_blank" rel="noopener">Waze</a><a id="da2" target="_blank" rel="noopener">Mappe Apple</a></div></div></dialog>
-<script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script><script src="mappa.js"></script><script src="comuni.js"></script><script src="pedaggi.js"></script><script src="sosta.js"></script><script src="auto.js"></script>
+<script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script><script src="mappa.js?v=4"></script><script src="comuni.js?v=4"></script><script src="pedaggi.js?v=4"></script><script src="sosta.js?v=4"></script><script src="auto.js?v=4"></script>
 <script>
 {
 const CELLA=.5,$=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
@@ -151,9 +152,12 @@ const cache={},carica=n=>cache[n]??=fetch(`dati/${n}.json`,{cache:'no-cache'}).t
 const dist=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 const vai=s=>`https://www.google.com/maps/dir/?api=1&destination=${s.la},${s.lo}`;
 const nm=s=>s.ban&&!/pompe bianche/i.test(s.ban)?s.ban:tit(s.nome),dove=s=>`${tit(s.ind)}, ${tit(s.com)}`;
-let tr=false,pos=null,arr=null,giro=0,tocco=false,ris=[],best=null,ott=null,risp=0;
+// comuni di tutta Italia: quelli con distributori e quelli senza
+let luoghi=null;const comuniTutti=()=>luoghi??=Promise.all([carica('indice'),carica('comuni').catch(()=>({c:[]}))]).then(([i,a])=>({comuni:i.comuni.concat(a.c)})).catch(e=>{luoghi=null;throw e});
+let tr=false,lin=null,pos=null,arr=null,giro=0,tocco=false,ris=[],best=null,ott=null,risp=0;
 
 const QUANTO=30; // euro: il rifornimento su cui si fa il confronto
+const TAPPA=250; // km: nei viaggi lunghi si propone una sosta per ogni pezzo di strada
 const POCO=1; // km: se la strada in piu' e' cosi' poca, si consiglia comunque il piu' conveniente
 const SOGLIA=.5; // euro: sotto questo risparmio si consiglia il piu' vicino
 const MK={eni:'Eni',ip:'IP',q8:'Q8',esso:'Esso',tamoil:'Tamoil',bianche:'Pompe bianche',altri:'Altri'};
@@ -173,7 +177,7 @@ let soglie=[0,0];
 const colore=s=>!s.p?'gr':s.p<=soglie[0]?'ve':s.p<=soglie[1]?'ar':'ro',PAR={ve:'prezzo basso',ar:'prezzo medio',ro:'prezzo alto',gr:'prezzo non noto'};
 function calcola(){const pp=ris.filter(s=>s.p).map(s=>s.p).sort((a,b)=>a-b);soglie=[pp[Math.floor((pp.length-1)/3)],pp[Math.floor((pp.length-1)*2/3)]]}
 function pin(){if(!map)return;strato.clearLayers();if(!ris.length)return;
-  if(arr&&$('rt').hidden)L.polyline([[pos.la,pos.lo],[arr.la,arr.lo]],{color:'#2450f5',weight:4,opacity:.5,dashArray:'8 10',interactive:false}).addTo(strato);
+  if(arr&&$('rt').hidden)L.polyline(lin?lin.g:[[pos.la,pos.lo],[arr.la,arr.lo]],lin?{color:'#2450f5',weight:5,opacity:.6,interactive:false}:{color:'#2450f5',weight:4,opacity:.5,dashArray:'8 10',interactive:false}).addTo(strato);
   for(const x of arr?[pos,arr]:[pos])L.marker([x.la,x.lo],{icon:ico('me'),interactive:false}).addTo(strato);
   const box=[],tutte=map.getZoom()>=15;
   for(const s of [scelto,...(best!==scelto?[best]:[]),...ris.filter(x=>x!==best&&x!==scelto).sort((a,b)=>a.t-b.t)].slice(0,400)){const S=s===scelto,q=map.latLngToLayerPoint([s.la,s.lo]),w=S?55:41,h=S?90:68,c=[q.x-w,q.y-h,q.x+w,q.y+10];
@@ -260,7 +264,7 @@ for(const b of['bb','tb','vb'])$(b).addEventListener('click',()=>{$('pp').hidden
 $('pq').onclick=()=>{if(!navigator.geolocation){$('pm').textContent='Questo browser non dà la posizione: sposta la mappa.';return}$('pm').textContent='Cerco la tua posizione…';navigator.geolocation.getCurrentPosition(p=>{io={la:p.coords.latitude,lo:p.coords.longitude};map.fitBounds([[io.la-.003,io.lo-.003],[io.la+.003,io.lo+.003]],{padding:[20,20],maxZoom:17,animate:false});mostra()},()=>{$('pm').textContent='Posizione non disponibile: sposta la mappa dove ti serve.'},{enableHighAccuracy:true,timeout:12000,maximumAge:60000})};
 map?.on('moveend',mostra);
 carica('parcheggi').then(i=>{if(i.celle.length)$('kq').textContent=`In elenco ci sono ${i.bianche.toLocaleString('it-IT')} parcheggi gratuiti e ${i.blu.toLocaleString('it-IT')} a pagamento. `}).catch(()=>{})}
-const strada=s=>tr?(s.d<.1?'sulla strada':`${km(s.d)} km in più`):`circa ${km(s.d)} km`;
+const strada=s=>tr?(s.d<.1?'sulla strada':`${km(s.d)} km in più`)+(s.at!=null&&lin?.k>40?`, a ${Math.round(s.at)} km dalla partenza`:''):`circa ${km(s.d)} km`;
 let sc=null,scelto=null;
 function scheda(s){sc=s;$('dn').textContent=nm(s);$('di').textContent=dove(s);$('dp').textContent=s.p?`${s.fo===2?'circa ':''}${pr(s.p)} €/${um()}`:ev()?'Prezzo non noto':'';
   $('ds').textContent=[(s.p||s.kw)&&serv(s),s.d!=null&&strada(s),s.aut&&`${ev()?'forse ':''}in autostrada: verifica di poterci arrivare`,s.g>8&&`prezzo comunicato ${s.g} giorni fa`].filter(Boolean).join(', ');
@@ -270,6 +274,20 @@ $('nas').onclick=()=>{if(!scrivi('nascosti',[...new Set([...leggi('nascosti',[])
 $('bg').onclick=()=>$('rt').hidden?scegli(scelto):scheda(scelto);$('rv').onclick=()=>scheda(scelto);$('rx').onclick=()=>{senza();if(best){scelto=best;carta();segna();inquadra()}};
 // percorso sulle strade vere: server FOSSGIS, una richiesta alla volta e solo quando si sceglie
 const strade={};let ultima=0,turno=0;
+const osrm=async(u,serve)=>{const ora=Date.now(),att=Math.max(0,ultima+1100-ora);ultima=ora+att;if(att)await new Promise(f=>setTimeout(f,att));if(!serve())return null;
+  const x=await fetch('https://routing.openstreetmap.de/routed-car/'+u,{signal:AbortSignal.timeout?.(30000)});if(!x.ok)throw Error(x.status);const j=await x.json();if(j.code!=='Ok')throw Error(j.code);return j};
+const co=x=>`${x.lo.toFixed(5)},${x.la.toFixed(5)}`;
+// strada vera tra partenza e arrivo: punti ogni 250 metri con i km gia' fatti, messi in una griglia di un decimo di grado
+const vie={};async function strVera(a,b,serve){const c=`${co(a)};${co(b)}`;if(vie[c])return vie[c];const j=await osrm(`route/v1/driving/${c}?overview=full&geometries=polyline`,serve);if(!j)return null;
+  const t=j.routes[0].geometry,g=[];let i=0,y=0,x=0;const leggiN=()=>{let b,s=0,r=0;do{b=t.charCodeAt(i++)-63;r|=(b&31)<<s;s+=5}while(b>31);return r&1?~(r>>1):r>>1};while(i<t.length){y+=leggiN();x+=leggiN();g.push([y/1e5,x/1e5])}
+  const q=new Map,passo=.25,celle=new Set;let k=0,ult=-1;const metti=(la,lo,km)=>{const n=Math.floor(la*10)+'_'+Math.floor(lo*10);(q.get(n)||q.set(n,[]).get(n)).push([la,lo,km])};
+  g.forEach((p,n)=>{if(!n){metti(p[0],p[1],0);ult=0;return}const s=g[n-1],d=dist(s[0],s[1],p[0],p[1]);while(ult+passo<=k+d&&d){ult+=passo;const f=(ult-k)/d;metti(s[0]+(p[0]-s[0])*f,s[1]+(p[1]-s[1])*f,ult)}k+=d});const fine=g.at(-1);metti(fine[0],fine[1],k);
+  const ogni=Math.ceil(g.length/4000);return vie[c]={g:g.filter((_,n)=>n%ogni===0||n===g.length-1),q,k:j.routes[0].distance/1000,f:j.routes[0].distance/1000/(k||1)}}
+/** distanza in linea d'aria dalla strada e km dalla partenza, oppure null se e' piu' lontano di m km */
+const vicino=(l,la,lo,m)=>{const a=Math.ceil(m/11.1),b=Math.ceil(m/(11.1*Math.cos(la*Math.PI/180))),y=Math.floor(la*10),x=Math.floor(lo*10);let r=null;for(let i=-a;i<=a;i++)for(let j=-b;j<=b;j++)for(const p of l.q.get((y+i)+'_'+(x+j))||[]){const d=dist(la,lo,p[0],p[1]);if(d<=m&&(!r||d<r[0]))r=[d,p[2]*l.f]}return r};
+// km in piu' veri, con una sola richiesta: partenza -> distributore -> arrivo, meno la strada diretta
+async function deviazioni(v,serve){const n=v.length,N=[...Array(n+2).keys()],j=await osrm(`table/v1/driving/${[pos,...v,arr].map(co).join(';')}?sources=${N.slice(0,-1).join(';')}&destinations=${N.slice(1).join(';')}&annotations=distance`,serve);if(!j)return null;
+  const M=j.distances,D=M[0][n];return v.map((_,i)=>M[0][i]==null||M[i+1][n]==null||D==null?null:Math.max(0,M[0][i]+M[i+1][n]-D)/1000)}
 function senza(){turno++;$('rt').hidden=true;if(map)rotta.clearLayers()}
 function disegna(g){if(!map)return;rotta.clearLayers();const o={interactive:false,lineJoin:'round',lineCap:'round'};
   if(g){L.polyline(g,{...o,color:'#fff',weight:10,opacity:.95}).addTo(rotta);L.polyline(g,{...o,color:'#2450f5',weight:6}).addTo(rotta)}
@@ -277,8 +295,7 @@ function disegna(g){if(!map)return;rotta.clearLayers();const o={interactive:fals
   map.fitBounds(g||[[pos.la,pos.lo],[scelto.la,scelto.lo],...(arr?[[arr.la,arr.lo]]:[])],{paddingTopLeft:[60,120],paddingBottomRight:[40,125],maxZoom:16,animate:false});pin()}
 async function scegli(s){senza();const io=turno;scelto=s;carta();segna();$('rn').textContent=nm(s);$('ri').textContent='Calcolo il percorso…';$('rt').hidden=false;if(innerWidth<900)scrollTo({top:0,behavior:'smooth'});disegna();
   const pt=[pos,s,...(arr?[arr]:[])].map(x=>`${x.lo.toFixed(5)},${x.la.toFixed(5)}`).join(';');
-  try{let q=strade[pt];if(!q){const att=ultima+1100-Date.now();if(att>0)await new Promise(f=>setTimeout(f,att));if(io!==turno)return;ultima=Date.now();
-      const x=await fetch(`https://routing.openstreetmap.de/routed-car/route/v1/driving/${pt}?overview=full&geometries=geojson${arr?'&steps=true':''}`,{signal:AbortSignal.timeout?.(12000)});if(!x.ok)throw Error(x.status);const j=await x.json();if(j.code!=='Ok')throw Error(j.code);
+  try{let q=strade[pt];if(!q){const j=await osrm(`route/v1/driving/${pt}?overview=full&geometries=geojson${arr?'&steps=true':''}`,()=>io===turno);if(!j||io!==turno)return;
       q=strade[pt]={g:j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]),k:j.routes[0].distance/1000,m:Math.max(1,Math.round(j.routes[0].duration/60)),ped:arr?pedaggio(j.routes[0]).euro:0}}
     if(io!==turno)return;disegna(q.g);const h=Math.floor(q.m/60);$('ri').textContent=`${km(q.k)} km, ${h?`${h} h ${q.m%60} min`:`${q.m} min`}${arr?' in tutto':' di strada'}`;velox(q.g,()=>io===turno);giroQ={s,q};spesa()}
   catch{if(io===turno)$('ri').textContent='Percorso non disponibile ora: usa Naviga.'}}
@@ -314,14 +331,14 @@ $('as').onkeydown=e=>{const p={ArrowLeft:-1,ArrowRight:1}[e.key];if(p&&vista){e.
 $('ar').onclick=grafico;
 for(const b of document.querySelectorAll('[data-g]'))b.onclick=()=>{ga=+b.dataset.g;grafico()};
 {let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;grafico()}})}
-function segna(){for(const b of document.querySelectorAll('#ol button'))b.setAttribute('aria-pressed',b.st===scelto)}
+function segna(){for(const b of document.querySelectorAll('#ol button,#tao button'))b.setAttribute('aria-pressed',b.st===scelto)}
 let vel=leggi('velocita',0);
 function vesti(){const e=ev();document.body.classList.toggle('ele',e);$('h1').textContent=e?'Dove conviene ricaricare?':'Dove conviene fare il pieno?';for(const b of document.querySelectorAll('[data-w]'))b.setAttribute('aria-pressed',+b.dataset.w===vel)}
 for(const b of document.querySelectorAll('[data-w]'))b.onclick=()=>{vel=+b.dataset.w;scrivi('velocita',vel);vesti();cerca()};
 const etich=()=>{$('rl').textContent=tr?'Strada in più':'Distanza massima';$('sm').textContent=`${tr?'Al massimo':'Entro'} ${$('rag').value} km${tr?' in più':''}, ${ev()?($('prs2').value?'presa '+$('prs2').value:'tutte le prese'):(marche.length?'solo '+marche.map(x=>MK[x]).join(', ')+', ':'')+['self e servito','solo servito','solo self'][$('mod').value===''?0:+$('mod').value+1]}`;vesti()};
 const campi=['rag','mod','prs2','com','da','aa'],salva=()=>scrivi('pieno',Object.fromEntries([['c',car()],...campi.map(k=>[k,$(k).value])]));
 {const s=leggi('pieno',{});if(FU[s.c])$('c-'+s.c).checked=true;for(const k of campi)if(s[k]!=null)$(k).value=s[k]}etich();
-function via(){giroQ=null;giro++;senza();ris=[];best=ott=scelto=null;$('ris').hidden=true;$('pan').classList.remove('ok');pin()}
+function via(){giroQ=null;lin=null;giro++;senza();ris=[];best=ott=scelto=null;$('ris').hidden=true;$('pan').classList.remove('ok');pin()}
 $('cam').onclick=()=>$('pan').classList.remove('ok');
 function modo(t){tr=t;$('m0').setAttribute('aria-pressed',!t);$('m1').setAttribute('aria-pressed',t);$('vic').hidden=t;$('tra').hidden=!t;pos=arr=null;via();say('');etich()}
 $('m0').onclick=()=>modo(false);$('m1').onclick=()=>modo(true);
@@ -330,20 +347,27 @@ $('m0').onclick=()=>modo(false);$('m1').onclick=()=>modo(true);
 function gruppo(x,E){const P=$('prs2').value;const v=x[6].filter(g=>g[0]>=vel&&(!P||g[2]===P)).map(([kw,dc,pre,n,ko,p,fo,att,mi,so])=>({kw,dc,pre,n,ko:ko>=n,rotti:ko,p,fo,att,mi,so,l:p?Math.max(0,E-att)/p:0}));
   return v.sort((a,b)=>a.ko-b.ko||b.l-a.l||b.kw-a.kw)[0]}
 async function cerca(){if(!pos)return;via();const io=giro,f=car(),E=QUANTO,C=consumo(f),R=+$('rag').value,M=$('mod').value;
-  say(`Cerco ${cose()==="colonnine"?"le colonnine":"i distributori"}…`);
+  const serve=()=>io===giro,chi=cose()==='colonnine'?'le colonnine':'i distributori';let L0=null,nota='';
+  if(arr){say('Calcolo la strada…');try{L0=await strVera(pos,arr,serve)}catch{if(serve()&&dist(pos.la,pos.lo,arr.la,arr.lo)>150){say('Il servizio dei percorsi non risponde ora. Riprova tra un minuto.');return}nota=' La strada vera non è disponibile ora: questi sono vicini alla linea retta.'}if(!serve())return}
+  const largo=R/2.6;say(`Cerco ${chi}${L0?` lungo ${Math.round(L0.k).toLocaleString('it-IT')} km di strada`:''}…`);
   let tutti;try{const pre=ev()?'ev_':'',idx=await carica(pre+'indice'),nomi=new Set,passi=arr?Math.ceil(dist(pos.la,pos.lo,arr.la,arr.lo)/8)+1:0,rr=arr?R+8:R;
-    for(let i=0;i<=passi;i++){const k=passi?i/passi:0,la=pos.la+(arr?(arr.la-pos.la)*k:0),lo=pos.lo+(arr?(arr.lo-pos.lo)*k:0),x=rr/111,y=rr/(111*Math.cos(la*Math.PI/180));
+    if(L0){const y=largo/111;for(const v of L0.q.values())for(let n=0;n<v.length;n+=8){const[la,lo]=v[n],x=y/Math.cos(la*Math.PI/180)+.03;for(const a of new Set([Math.floor((la-y-.02)/CELLA),Math.floor((la+y+.02)/CELLA)]))for(const b of new Set([Math.floor((lo-x)/CELLA),Math.floor((lo+x)/CELLA)]))if(idx.celle.includes(a+'_'+b))nomi.add(pre+a+'_'+b)}}
+    else for(let i=0;i<=passi;i++){const k=passi?i/passi:0,la=pos.la+(arr?(arr.la-pos.la)*k:0),lo=pos.lo+(arr?(arr.lo-pos.lo)*k:0),x=rr/111,y=rr/(111*Math.cos(la*Math.PI/180));
       for(let a=Math.floor((la-x)/CELLA);a<=Math.floor((la+x)/CELLA);a++)for(let b=Math.floor((lo-y)/CELLA);b<=Math.floor((lo+y)/CELLA);b++)if(idx.celle.includes(a+'_'+b))nomi.add(pre+a+'_'+b)}if(ev()&&!idx.n){if(io===giro)say('I dati delle colonnine non sono ancora disponibili. Riprova più tardi.');return}
     tutti=(await Promise.all([...nomi].map(carica))).flat()}catch{if(io===giro)say('Non riesco a caricare i prezzi. Riprova tra poco.');return}
-  if(io!==giro)return;const nas=new Set(leggi('nascosti',[])),base=arr?dist(pos.la,pos.lo,arr.la,arr.lo):0,r=[];
-  if(ev())for(const x of tutti){const [nome,ind,com,la,lo,aut]=x;if(nas.has(la+'_'+lo))continue;const d0=dist(pos.la,pos.lo,la,lo),d=arr?Math.max(0,d0+dist(la,lo,arr.la,arr.lo)-base)*1.3:d0*1.3;if(arr?d>R:d0>R)continue;
-    const q=gruppo(x,E);if(!q)continue;const via=(arr?1:2)*d*C/100;r.push({nome,ban:nome,ind,com,prov:'',la,lo,aut,ev:1,...q,g:0,d,d0,t:q.p?via-q.l:1e6+d})}
-  else for(const [nome,ban,ind,com,prov,la,lo,aut,pp] of tutti){if(nas.has(la+'_'+lo)||marche.length&&!marche.includes(marca(ban)))continue;const d0=dist(pos.la,pos.lo,la,lo),d=arr?Math.max(0,d0+dist(la,lo,arr.la,arr.lo)-base)*1.3:d0*1.3;if(arr?d>R:d0>R)continue;
+  if(io!==giro)return;const nas=new Set(leggi('nascosti',[])),base=arr?dist(pos.la,pos.lo,arr.la,arr.lo):0,dv=(la,lo,d0)=>{if(!arr)return d0>R?null:[d0*1.3];if(L0){const q=vicino(L0,la,lo,largo);return q&&[q[0]*2.6,q[1]]}const d=Math.max(0,d0+dist(la,lo,arr.la,arr.lo)-base)*1.3;return d>R?null:[d]};let r=[];
+  if(ev())for(const x of tutti){const [nome,ind,com,la,lo,aut]=x;if(nas.has(la+'_'+lo))continue;const d0=dist(pos.la,pos.lo,la,lo),dd=dv(la,lo,d0);if(!dd)continue;const[d,at]=dd;
+    const q=gruppo(x,E);if(!q)continue;const via=(arr?1:2)*d*C/100;r.push({nome,ban:nome,ind,com,prov:'',la,lo,aut,ev:1,...q,g:0,d,d0,at,t:q.p?via-q.l:1e6+d})}
+  else for(const [nome,ban,ind,com,prov,la,lo,aut,pp] of tutti){if(nas.has(la+'_'+lo)||marche.length&&!marche.includes(marca(ban)))continue;const d0=dist(pos.la,pos.lo,la,lo),dd=dv(la,lo,d0);if(!dd)continue;const[d,at]=dd;
     const q=pp.filter(x=>x[0]===f&&(M===''||x[2]===+M)).sort((a,b)=>a[1]-b[1])[0];if(!q)continue;
-    r.push({nome,ban,ind,com,prov,la,lo,aut,p:q[1],self:q[2],g:Math.floor((Date.now()-new Date(q[3]+'T12:00'))/864e5),d,d0,l:E/q[1],t:(arr?1:2)*d*C/100-E/q[1]})}
+    r.push({nome,ban,ind,com,prov,la,lo,aut,p:q[1],self:q[2],g:Math.floor((Date.now()-new Date(q[3]+'T12:00'))/864e5),d,d0,at,l:E/q[1],t:(arr?1:2)*d*C/100-E/q[1]})}
   if(!r.length){say(ev()?`Nessuna colonnina così ${tr?'su questo tragitto':`entro ${R} km`}. Prova con un’altra velocità o allarga la distanza.`:`Nessun distributore con ${FU[f][0]} ${tr?'su questo tragitto':`entro ${R} km`}. ${marche.length?'Prova ad aggiungere altri marchi o ad':'Prova ad'} allargare la distanza.`);return}
-  ris=r;calcola();const sani=r.filter(x=>!x.ko),noti=sani.filter(x=>x.p),base1=ev()?(noti.length?noti:sani.length?sani:r):r,fuori=base1.filter(x=>!x.aut);ott=(fuori.length?fuori:base1).reduce((a,x)=>x.t<a.t?x:a);const viz=(fuori.length?fuori:base1).reduce((a,x)=>(tr?x.d<a.d:x.d0<a.d0)?x:a);best=scelto=ott.p&&ott.d-viz.d>POCO&&(viz.t-ott.t)*ott.p<SOGLIA?viz:ott;
-  const quante=ev()?(r.length===1?'1 colonnina':`${r.length} colonnine`):`${r.length} distributori`;say(quante+(tr?` tra ${pos.n} e ${arr.n}.`:` vicino a ${pos.n}.`)+(ev()?` Prezzo indicato per ${r.filter(x=>x.p).length}.`:''));$('sv').hidden=!tr||salvato();$('ris').hidden=false;$('pan').classList.add('ok');mostra(E);inquadra();zona();
+  ris=r;calcola();ris=[];const quantiT=r.length;
+  // i migliori di ogni pezzo di strada: per loro si chiedono i km in piu' veri
+  if(L0){const n=Math.max(1,Math.ceil(L0.k/TAPPA)),per=Math.floor(90/n),pezzi=Array.from({length:n},()=>[]);for(const x of[...r].sort((a,b)=>a.t-b.t)){const p=pezzi[Math.min(n-1,Math.floor(x.at/L0.k*n))];if(p.length<per)p.push(x)}const v=pezzi.flat();
+    say('Controllo le deviazioni…');try{const d=await deviazioni(v,serve);if(!serve())return;v.forEach((x,i)=>{const k=d[i];x.via=k!=null&&k<=R;if(x.via){x.t+=(k-x.d)*(x.ev&&!x.p?1:C/100);x.d=k}});const ok=v.filter(x=>x.via);if(ok.length)r=ok;else nota=' Le deviazioni sono stimate.'}catch{if(!serve())return;nota=' Le deviazioni sono stimate.'}}
+  ris=r;lin=L0;const sani=r.filter(x=>!x.ko),noti=sani.filter(x=>x.p),base1=ev()?(noti.length?noti:sani.length?sani:r):r,fuori=base1.filter(x=>!x.aut);ott=(fuori.length?fuori:base1).reduce((a,x)=>x.t<a.t?x:a);const viz=(fuori.length?fuori:base1).reduce((a,x)=>(tr?x.d<a.d:x.d0<a.d0)?x:a);best=scelto=ott.p&&ott.d-viz.d>POCO&&(viz.t-ott.t)*ott.p<SOGLIA?viz:ott;
+  const quante=ev()?(quantiT===1?'1 colonnina':`${quantiT} colonnine`):quantiT===1?'1 distributore':`${quantiT.toLocaleString('it-IT')} distributori`;say(quante+(tr?` tra ${pos.n} e ${arr.n}${L0?`, ${Math.round(L0.k).toLocaleString('it-IT')} km`:''}.${r.length<quantiT?` Ecco i ${r.length} che convengono di più.`:''}${nota}`:` vicino a ${pos.n}.`)+(ev()?` Prezzo indicato per ${r.filter(x=>x.p).length}.`:''));$('sv').hidden=!tr||salvato();$('ris').hidden=false;$('pan').classList.add('ok');mostra(E);inquadra();zona();
   if(tocco&&innerWidth<900)scrollTo({top:0,behavior:'smooth'});tocco=false}
 const un=()=>ev()?'kWh':kg()?'kg':'litri',perde=s=>(s.t-best.t)*best.p,persi=s=>!s.p||!best.p?'':perde(s)>=.005?`perdi ${eur(perde(s))}`:perde(s)<=-.005?`guadagni ${eur(-perde(s))}`:'stessa resa';
 let vic=null;
@@ -363,8 +387,11 @@ function cartaE(){const b=scelto,pari=vic.p&&b.p;risp=pari?Math.max(0,(vic.t-b.t
   stella();andamento()}
 function mostra(E){const b=best,acc=ris.filter(x=>!x.aut&&!x.ko||x===b),conp=acc.filter(x=>x.p),bas=(conp.length?conp:acc).reduce((a,x)=>x.p<a.p||x.p===a.p&&x.t<a.t?x:a);vic=acc.reduce((a,x)=>(tr?x.d<a.d:x.d0<a.d0)?x:a);carta();
   const F=ev(),et=(x,t)=>x&&tag.set(x,[...(tag.get(x)||[]),t]);tag=new Map;et(b,F?(b.p?'Consigliata':'La più vicina'):'Consigliato');if(vic!==b||!F||b.p)et(vic,F?(tr?'la più comoda':'la più vicina'):tr?'il più comodo':'il più vicino');if(bas.p)et(bas,(F?'la più economica':'il più economico')+(ris.some(x=>x.aut&&x.p<bas.p)?' fuori autostrada':''));if(F)et(acc.reduce((a,x)=>x.kw>a.kw||x.kw===a.kw&&x.d<a.d?x:a),'la più potente');
-  spesa();$('oh').textContent=F?(ris.length===1?'Una colonnina':`${ris.length} colonnine`):ris.length===1?'Un distributore':`${ris.length} distributori`;const c=new Set(ris.map(colore));$('le').replaceChildren(...['ve','ar','ro','gr'].filter(x=>c.has(x)).map(x=>{const q=el('span'),i=el('i',null,x);q.append(i,PAR[x].slice(7));return q}));$('le').prepend('Prezzo:');quanti=6;elenco()}
+  spesa();$('oh').textContent=F?(ris.length===1?'Una colonnina':`${ris.length} colonnine`):ris.length===1?'Un distributore':`${ris.length} distributori`;const c=new Set(ris.map(colore));$('le').replaceChildren(...['ve','ar','ro','gr'].filter(x=>c.has(x)).map(x=>{const q=el('span'),i=el('i',null,x);q.append(i,PAR[x].slice(7));return q}));$('le').prepend('Prezzo:');quanti=6;elenco();soste()}
 let tag=new Map,ordine='t',quanti=6;
+// viaggi lunghi: il piu' conveniente di ogni pezzo di circa 250 km, in ordine di strada
+function soste(){const n=lin?Math.ceil(lin.k/TAPPA):0;$('tap').hidden=n<2;if(n<2)return;const v=[];for(let i=0;i<n;i++){const p=ris.filter(x=>!x.ko&&Math.min(n-1,Math.floor(x.at/lin.k*n))===i),f=p.filter(x=>!x.aut),c=f.length?f:p,g=c.filter(x=>x.p);if(c.length)v.push((g.length?g:c).reduce((a,x)=>x.t<a.t?x:a))}
+  $('tap').hidden=v.length<2;$('tas').textContent=`Il più conveniente ogni ${Math.round(lin.k/n)} km circa: fermati dove ti serve.`;$('tao').replaceChildren(...v.sort((a,b)=>a.at-b.at).map(s=>riga(s,`${tit(s.com)}, ${s.d<.1?'sulla strada':km(s.d)+' km in più'}${s.aut?', in autostrada':''}`,colore(s),[`dopo ${Math.round(s.at)} km`])))}
 function elenco(){const o=ordine,v=[...ris].sort((a,c)=>o==='t'&&(c===best)-(a===best)||(a[o]??1e9)-(c[o]??1e9)||a.d-c.d);for(const b of document.querySelectorAll('[data-o]'))b.setAttribute('aria-pressed',b.dataset.o===o);
   $('ol').replaceChildren(...v.slice(0,quanti).map(s=>riga(s,[strada(s),s.ev?`${s.kw} kW`:!s.self&&'servito',s.ko&&'segnalata guasta',s.aut&&(s.ev?'forse in autostrada':'in autostrada'),s.g>8&&`prezzo di ${s.g} giorni fa`].filter(Boolean).join(', '),colore(s),tag.get(s))));$('piu').hidden=v.length<=quanti;$('piu').textContent=`Mostra altri ${Math.min(10,v.length-quanti)}`;segna()}
 function riga(s,sotto,c='',t){const li=el('li'),a=el('button',null,'fr'),x=el('div'),p=el('span',s.p?(s.fo===2?'~':'')+pr(s.p):s.ev&&s.kw?`${s.kw} kW`:'–','pz '+c);a.type='button';a.st=s;a.onclick=()=>ris.includes(s)?scegli(s):scheda(s);if(PAR[c])p.append(el('span',`, ${PAR[c]}`,'vh'));if(t){const q=t.join(', ');x.append(el('p',q[0].toUpperCase()+q.slice(1),'tag'))}x.append(el('h3',nm(s)),el('p',sotto,'s'));a.append(p,x);li.append(a);return li}
@@ -394,7 +421,7 @@ $('inv').onclick=()=>{[$('da').value,$('aa').value]=[$('aa').value,$('da').value
 tragitti();nascosti();
 // spesa del tragitto da dividere tra chi viaggia
 let giroQ=null;
-const spesa=dividi($('dvb'),()=>{const s=scelto;if(!tr||!arr||!s?.p)return null;const v=giroQ?.s===s?giroQ.q:null,k=v?v.k:dist(pos.la,pos.lo,arr.la,arr.lo)*1.3+s.d;
+const spesa=dividi($('dvb'),()=>{const s=scelto;if(!tr||!arr||!s?.p)return null;const v=giroQ?.s===s?giroQ.q:null,k=v?v.k:(lin?lin.k:dist(pos.la,pos.lo,arr.la,arr.lo)*1.3)+s.d;
   return{da:pos.n,a:arr.n,f:car(),carb:k*consumo(car())/100*s.p,ped:v?.ped||0,avviso:v?(v.ped?'Il pedaggio è una stima.':''):'Strada stimata: tocca “Portami lì” per avere quella vera e il pedaggio.'}});
 // classifica delle province
 // scorciatoie in alto
@@ -418,13 +445,13 @@ $('cg').onclick=()=>{for(const b of['bb','tb','vb'])if($(b).getAttribute('aria-p
 $('kx').onclick=()=>{spegni();if(best)inquadra();else map.fitBounds([[36.6,7],[47,18.4]],{animate:false})};
 for(const b of['bb','tb','vb'])$(b).addEventListener('click',()=>{if(colonne)spegni()});
 $('f').addEventListener('change',()=>{classifica()});classifica();
-for(const[c,t]of[['com','Dove cerco'],['da','Partenza'],['aa','Arrivo']])scegliComune($(c),t,carica('indice'),norm,tit);
+for(const[c,t]of[['com','Dove cerco'],['da','Partenza'],['aa','Arrivo']])scegliComune($(c),t,comuniTutti(),norm,tit);
 $('com').addEventListener('scelto',()=>$('f').requestSubmit());
 $('gps').onclick=()=>{tocco=true;if(!navigator.geolocation){say('Questo browser non dà la posizione: scegli il comune.');return}say('Cerco la tua posizione…');navigator.geolocation.getCurrentPosition(p=>{if(tr)return;pos={la:p.coords.latitude,lo:p.coords.longitude,n:'te'};cerca()},e=>say(e.code===1?'Posizione non autorizzata: scegli il comune.':'Posizione non trovata: scegli il comune.'),{enableHighAccuracy:true,timeout:12000,maximumAge:60000})};
-async function trova(t){const q=norm(t);if(!q)return null;const i=await carica('indice'),c=i.comuni.find(x=>norm(x[0]+' '+x[1])===q)||i.comuni.find(x=>norm(x[0])===q)||i.comuni.find(x=>norm(x[0]).startsWith(q));return c&&{la:c[2],lo:c[3],n:tit(c[0])}}
+async function trova(t){const q=norm(t);if(!q)return null;const i=await comuniTutti(),c=i.comuni.find(x=>norm(x[0]+' '+x[1])===q)||i.comuni.find(x=>norm(x[0])===q)||i.comuni.find(x=>norm(x[0]).startsWith(q));return c&&{la:c[2],lo:c[3],n:tit(c[0])}}
 $('f').onsubmit=async e=>{e.preventDefault();document.activeElement?.blur();salva();const t=tr;try{
   if(!t){const c=await trova($('com').value);if(tr!==t)return;if(!c){pos=null;via();say('Scegli prima la provincia e poi il comune.');return}pos=c;arr=null}
-  else{const [a,b]=await Promise.all([trova($('da').value),trova($('aa').value)]);if(tr!==t)return;const no=x=>{pos=arr=null;via();say(x)};if(!a)return no('Scegli provincia e comune di partenza.');if(!b)return no('Scegli provincia e comune di arrivo.');const D=dist(a.la,a.lo,b.la,b.lo);if(D<1)return no('Partenza e arrivo coincidono: usa “Vicino a me”.');if(D>150)return no('Tragitto troppo lungo per una stima seria: resta entro 150 km.');pos=a;arr=b}
+  else{const [a,b]=await Promise.all([trova($('da').value),trova($('aa').value)]);if(tr!==t)return;const no=x=>{pos=arr=null;via();say(x)};if(!a)return no('Scegli provincia e comune di partenza.');if(!b)return no('Scegli provincia e comune di arrivo.');const D=dist(a.la,a.lo,b.la,b.lo);if(D<1)return no('Partenza e arrivo coincidono: usa “Vicino a me”.');pos=a;arr=b}
   tocco=true;cerca()}catch{say('Non riesco a caricare i prezzi. Riprova tra poco.')}};
 $('f').addEventListener('change',e=>{if(e.target.name==='c')preferiti();etich();salva();if(!['com','da','aa'].includes(e.target.id))cerca()});
 carica('indice').then(i=>{$('fd').textContent=`${i.n.toLocaleString('it-IT')} distributori, prezzi estratti il ${data(i.data)}.`;}).catch(()=>say('Non riesco a caricare i prezzi. Riprova tra poco.'));
@@ -432,5 +459,5 @@ preferiti();
 carica('ev_indice').then(i=>{$('fe').textContent=i.n?`${i.n.toLocaleString('it-IT')} colonnine, dati del ${data(i.data)}: ${i.dichiarati.toLocaleString('it-IT')} con il prezzo dichiarato e ${i.listino.toLocaleString('it-IT')} con quello di listino (dicembre 2026).`:'I dati delle colonnine non sono ancora disponibili.'}).catch(()=>{$('fe').textContent='I dati delle colonnine non sono ancora disponibili.'});
 }
 </script>
-<script src="piede.js"></script>
+<script src="piede.js?v=4"></script>
 </body></html>
