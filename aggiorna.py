@@ -152,7 +152,7 @@ def aggiungi(storico, giorno, medie):
     return {g: s[g] for g in sorted(s)[-GIORNI_STORICO:]}
 
 
-def main(cartella=None, minimo=5000, prendi=scarica, ev=None, tr=None, tc=None, bg=None, vx=None):
+def main(cartella=None, minimo=5000, prendi=scarica, ev=None, tr=None, tc=None, bg=None, vx=None, pk=None):
     ana, pre = (testo(f, cartella) for f in FILES)
     estr, prezzi = leggi_prezzi(pre)
     oggi = estr.date()
@@ -247,6 +247,11 @@ def main(cartella=None, minimo=5000, prendi=scarica, ev=None, tr=None, tc=None, 
         autovelox.main(OUT, dal_sito, **(vx or {}))
     except Exception as x:
         print(f"::warning::Autovelox saltati: {x}")
+    try:
+        import parcheggi
+        parcheggi.main(OUT, dal_sito, **(pk or {}))
+    except Exception as x:
+        print(f"::warning::Parcheggi saltati: {x}")
 
 
 if __name__ == "__main__":
