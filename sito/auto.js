@@ -1,14 +1,6 @@
-// Cose comuni ad Auto, Airport e Treno: il consumo vero ricavato dal diario dei pieni e la divisione della spesa.
+// Cose comuni ad Auto, Aerei e Treni: i consumi medi ogni 100 km e la divisione della spesa.
 const CONSUMI={benzina:6.5,gasolio:5.5,gpl:8.5,metano:4.5,hvo:5.5,elettrica:18},NOMI={benzina:'benzina',gasolio:'diesel',gpl:'GPL',metano:'metano',hvo:'HVO',elettrica:'ricarica'};
-const leggiDiario=()=>{try{const v=JSON.parse(localStorage.diario||'[]');return Array.isArray(v)?v.filter(x=>x&&CONSUMI[x.f]&&x.l>0&&x.km>0&&x.e>=0&&/^\d{4}-\d\d-\d\d$/.test(x.g)):[]}catch{return[]}};
-/** Tra due pieni fino all'orlo i litri messi sono quelli consumati. Si usano gli ultimi cinque intervalli credibili; null se non bastano i dati. */
-function consumoVero(f,v=leggiDiario()){let da=null,litri=0,rotto=false;const t=[];
-  for(const x of[...v].sort((a,b)=>a.km-b.km)){if(x.f!==f){if(da!==null)rotto=true;continue}
-    if(da!==null)litri+=x.l;if(!x.p)continue;
-    if(da!==null&&!rotto){const km=x.km-da,c=litri/km*100;if(km>=30&&c>CONSUMI[f]*.35&&c<CONSUMI[f]*2.5)t.push([litri,km])}
-    da=x.km;litri=0;rotto=false}
-  const u=t.slice(-5),k=u.reduce((a,x)=>a+x[1],0);return k?{c:u.reduce((a,x)=>a+x[0],0)/k*100,km:k,n:u.length}:null}
-const consumo=f=>consumoVero(f)?.c??CONSUMI[f];
+const consumo=f=>CONSUMI[f];
 
 /** Riquadro "Dividi la spesa". dati() restituisce {da,a,carb,ped,altro,f,stima,avviso} per la sola andata (altro: totale), oppure null. */
 function dividi(box,dati,inizio=2){
